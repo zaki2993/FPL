@@ -16,6 +16,20 @@ Part 3: the player table (the main output).
 One row for each FPL player in each fixture. The FPL columns come from
 vaastav (the FPL API for 2026/27). The FotMob columns start with "fm_".
 
+Part 4: the odds table.
+One row for each FPL fixture, with the opening odds (market average and
+Bet365). 2020/21-2025/26 come from the footP project (leagues_raw.csv),
+2026/27 from football-data.co.uk (E0.csv). Both have the same source.
+The odds are empty when a match has no odds (for example, not played yet).
+
+Part 5: the cup table.
+The cup and European matches of the Premier League clubs (for the rest days).
+2020/21-2025/26 come from the footP project (other_matches.csv), 2026/27 from
+the FotMob fixture lists. Both have the same source. The European qualifiers
+come from the FotMob fixture lists for all seasons (the footP file does not
+have them). The join uses the FotMob team ID. A cancelled or awarded match,
+or a past match that did not finish (postponed), is not used.
+
 Output:
   data/processed/players.csv             the player table, FPL + FotMob
   data/processed/player_ids.csv          the players that connect
@@ -23,6 +37,8 @@ Output:
   data/processed/unmatched_players.csv   the players that do not connect
   data/processed/team_ids.csv            the FPL team ID and the FotMob team ID
   data/processed/match_ids.csv           the FPL fixture ID and the FotMob match ID
+  data/processed/odds.csv                the opening odds of each FPL fixture
+  data/processed/cups.csv                the cup and European matches of the clubs
 """
 import csv
 import glob
@@ -31,7 +47,7 @@ import json
 import os
 import re
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw")
@@ -76,6 +92,39 @@ TEAM_NAMES = {
     "Wolves": "Wolverhampton Wanderers",
 }
 KICKOFF_DIFF = 3600  # seconds. Print a check line if the 2 kickoff times differ by more.
+
+# The odds of the old seasons: the footP project (football-data.co.uk odds, 5 leagues).
+OLD_ODDS = os.path.expanduser("~/projects/footP/extend_leagues/leagues_raw.csv")
+# The football-data team name -> the FPL team name, when they are not the same.
+ODDS_NAMES = {
+    "Man United": "Man Utd",
+    "Tottenham": "Spurs",
+    "Sheffield United": "Sheffield Utd",
+    "Coventry": "Coventry City",
+    "Hull": "Hull City",
+}
+# The odds columns: our column -> (the footP column, the E0.csv column). Opening odds only.
+ODDS = {
+    "avg_home": ("avg_open_home_odds", "AvgH"),
+    "avg_draw": ("avg_open_draw_odds", "AvgD"),
+    "avg_away": ("avg_open_away_odds", "AvgA"),
+    "avg_over25": ("avg_open_over25_odds", "Avg>2.5"),
+    "avg_under25": ("avg_open_under25_odds", "Avg<2.5"),
+    "b365_home": ("b365_open_home_odds", "B365H"),
+    "b365_draw": ("b365_open_draw_odds", "B365D"),
+    "b365_away": ("b365_open_away_odds", "B365A"),
+    "b365_over25": ("b365_open_over25_odds", "B365>2.5"),
+    "b365_under25": ("b365_open_under25_odds", "B365<2.5"),
+}
+ODDS_DAYS = 1  # print a check line if the FPL date and the odds date differ by more
+
+# The cup matches of the old seasons: the footP project (FotMob fixture lists).
+OLD_CUPS = os.path.expanduser("~/projects/footP/extend_leagues/other_matches.csv")
+CUPS = {42: "Champions League", 73: "Europa League", 10216: "Conference League",
+        132: "FA Cup", 133: "EFL Cup"}  # FotMob ID -> name (the same as in fetch.py)
+QUALIFIERS = {10611: "Champions League Qualification", 10613: "Europa League Qualification",
+              10615: "Conference League Qualification"}  # all seasons (the same as in fetch.py)
+CUPS_START = "2020-07-01"  # the cup matches before this date are not used
 
 POSITIONS = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}  # FPL element_type
 # The FPL stats in the player table. Old seasons do not have some of them (empty).
@@ -506,6 +555,157 @@ def player_table(match_rows):
     print(f"Saved {len(rows)} rows. {len(diff)} rows have a minutes difference of more than {MINUTES_DIFF}.")
 
 
+def odds_team(season, name):
+    """The FotMob team name of a football-data team name."""
+    fotmob_name = TEAM_NAMES.get(ODDS_NAMES.get(name, name))
+    if fotmob_name is None:
+        raise ValueError(f"{season}: the odds team '{name}' is not in TEAM_NAMES")
+    return fotmob_name
+
+
+def odds_rows(season):
+    """The odds of a season: {(home, away) FotMob names: row}.
+
+    A row has the date (YYYY-MM-DD), the score ('2 - 1') and the ODDS columns.
+    """
+    if season == CURRENT:
+        path = latest(os.path.join(RAW, "football_data", CURRENT, "*", "E0.csv"))
+        with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+            raw = [r for r in csv.DictReader(f) if r.get("HomeTeam")]  # skip the empty rows
+        rows = [{"home": r["HomeTeam"].strip(), "away": r["AwayTeam"].strip(),
+                 "date": datetime.strptime(r["Date"], "%d/%m/%Y").date().isoformat(),
+                 "score": f"{int(r['FTHG'])} - {int(r['FTAG'])}",
+                 **{col: r[fd].strip() for col, (_, fd) in ODDS.items()}} for r in raw]
+    else:
+        old_season = season.replace("-", "/")  # '2020-21' -> '2020/21'
+        rows = [{"home": r["home_team_name"], "away": r["away_team_name"], "date": r["date_time"][:10],
+                 "score": f"{int(r['home_score'])} - {int(r['away_score'])}",
+                 **{col: "" if r[old] == "NULL" else r[old] for col, (old, _) in ODDS.items()}}
+                for r in read_csv(OLD_ODDS) if r["league"] == "PremierLeague" and r["season"] == old_season]
+
+    out = {}
+    for r in rows:
+        key = (odds_team(season, r["home"]), odds_team(season, r["away"]))
+        if key in out:
+            raise ValueError(f"{season}: 2 odds rows for {key}")
+        for col in ODDS:
+            if r[col] and not float(r[col]) > 1:
+                raise ValueError(f"{season} {key}: the odds {col} = {r[col]} is not more than 1")
+        out[key] = r
+    return out
+
+
+def odds_table():
+    """Make the odds table: one row for each FPL fixture, with the opening odds."""
+    rows = []
+    checks = 0
+    print("season  fixtures  with odds  finished, no odds")
+    for season in SEASONS:
+        teams, fixtures = fpl_data(season)
+        odds = odds_rows(season)
+        used = set()
+        no_odds = 0
+        for fx in fixtures:
+            home, away = teams[str(fx["team_h"])], teams[str(fx["team_a"])]
+            key = (TEAM_NAMES[home], TEAM_NAMES[away])
+            o = odds.get(key)
+            score = fpl_score(fx)
+            row = {"season": season, "fpl_fixture": str(fx["id"]), "gw": fx["event"] or "",
+                   "home": home, "away": away, "kickoff": fx["kickoff_time"] or ""}
+            row.update({col: o[col] if o else "" for col in ODDS})
+            if score and not row["avg_home"]:
+                no_odds += 1
+                checks += 1
+                print(f"Check: {season} fixture {fx['id']} {home} v {away}: finished, but no odds")
+            if o is not None:
+                used.add(key)
+                if score and score != o["score"]:
+                    checks += 1
+                    print(f"Check: {season} fixture {fx['id']}: FPL score {score}, odds score {o['score']}")
+                if fx["kickoff_time"]:
+                    days = abs((kickoff(fx["kickoff_time"]).date() - datetime.fromisoformat(o["date"]).date()).days)
+                    if days > ODDS_DAYS:
+                        checks += 1
+                        print(f"Check: {season} fixture {fx['id']}: FPL date {fx['kickoff_time'][:10]}, "
+                              f"odds date {o['date']}")
+            rows.append(row)
+        extra = odds.keys() - used
+        if extra:
+            raise ValueError(f"{season}: the odds matches {sorted(extra)} have no FPL fixture")
+        with_odds = sum(1 for r in rows if r["season"] == season and r["avg_home"])
+        print(f"{season}  {len(fixtures):8}  {with_odds:9}  {no_odds:17}")
+
+    # The empty odds cells of each column, for each season.
+    for col in ODDS:
+        empty = {s: sum(1 for r in rows if r["season"] == s and r[col] == "") for s in SEASONS}
+        print(f"  {col:13} empty: {empty}")
+
+    write_csv(os.path.join(OUT, "odds.csv"), rows,
+              ["season", "fpl_fixture", "gw", "home", "away", "kickoff", *ODDS])
+    print(f"Saved {len(rows)} fixtures. {checks} check lines.")
+
+
+def cup_rows():
+    """All cup matches: {FotMob match ID: row}. The current season replaces the old file."""
+    out = {}
+    for r in read_csv(OLD_CUPS):
+        out[r["fotmob_match_id"]] = {
+            "match_id": r["fotmob_match_id"], "competition": r["competition"],
+            "kickoff": r["utc_time"], "home_team": r["home_fotmob_id"], "away_team": r["away_fotmob_id"],
+            "home": r["home_fotmob_name"], "away": r["away_fotmob_name"],
+            "finished": r["finished"] == "1", "played": r["cancelled"] == "0" and r["awarded"] == "0"}
+    jobs = [(CURRENT, cup_id, name) for cup_id, name in CUPS.items()]
+    jobs += [(season, cup_id, name) for season in SEASONS for cup_id, name in QUALIFIERS.items()]
+    for season, cup_id, name in jobs:
+        folder = os.path.join(season, "*") if season == CURRENT else season
+        with open(latest(os.path.join(RAW, "fotmob", "cups", folder, f"{cup_id}.json")), encoding="utf-8") as f:
+            matches = json.load(f)
+        for m in matches:
+            status = m["status"]
+            out[str(m["id"])] = {
+                "match_id": str(m["id"]), "competition": name, "kickoff": status.get("utcTime") or "",
+                "home_team": str(m["home"]["id"]), "away_team": str(m["away"]["id"]),
+                "home": m["home"]["name"], "away": m["away"]["name"],
+                "finished": bool(status.get("finished")),
+                "played": not status.get("cancelled") and not status.get("awarded")}
+    return out
+
+
+def cup_table():
+    """Make the cup table: the cup matches of the Premier League clubs."""
+    clubs = {r["fotmob_team"] for r in read_csv(os.path.join(OUT, "team_ids.csv"))}
+    now = datetime.now(timezone.utc)
+    rows = []
+    for r in cup_rows().values():
+        if not (r["home_team"] in clubs or r["away_team"] in clubs):
+            continue
+        if not r["played"] or not r["kickoff"] or r["kickoff"] < CUPS_START:
+            continue
+        del r["played"]
+        start = kickoff(r["kickoff"])
+        if not r["finished"] and start < now:
+            continue  # postponed: the match moves to a new date (a new row)
+        # One time format: '2026-08-21T19:00:00Z' (the old file has '2026-08-21T19:00Z').
+        r["kickoff"] = start.strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows.append(r)
+    rows.sort(key=lambda r: (r["kickoff"], r["match_id"]))
+
+    counts = {}
+    for r in rows:
+        year = r["kickoff"][:4]
+        counts.setdefault(r["competition"], {}).setdefault(year, 0)
+        counts[r["competition"]][year] += 1
+    print("cup matches of the Premier League clubs, for each year:")
+    for name, years in sorted(counts.items()):
+        print(f"  {name:22} {years}")
+    later = sum(1 for r in rows if not r["finished"])
+    write_csv(os.path.join(OUT, "cups.csv"), rows,
+              ["match_id", "competition", "kickoff", "home_team", "away_team", "home", "away", "finished"])
+    print(f"Saved {len(rows)} cup matches ({later} not played yet).")
+
+
 if __name__ == "__main__":
     player_ids()
     player_table(match_ids())
+    odds_table()
+    cup_table()

@@ -1,4 +1,4 @@
-"""Download the raw data: FotMob match pages and vaastav FPL files.
+"""Download the raw data: FotMob match pages, vaastav FPL files and the odds.
 
 Usage:
   python src/fetch.py              download everything that is missing
@@ -13,6 +13,13 @@ files and FPL API data change each week, so each run saves a new copy with
 the date. The FPL API has the newest gameweeks. vaastav is often behind.
 FotMob changes xG some days after a match. Thus the script downloads a match
 page only when the match is 3 or more days old.
+
+The odds come from football-data.co.uk (E0.csv), for the current season only.
+The older seasons are in the footP project (leagues_raw.csv, the same source).
+
+The cup and European matches (for the rest days) come from the FotMob fixture
+lists, for the current season only. The older seasons are in the footP project
+(other_matches.csv, the same source).
 """
 import argparse
 import csv
@@ -45,6 +52,16 @@ FIXTURES_URL = "https://www.fotmob.com/leagues/47/matches?season={label}"
 MATCH_URL = "https://www.fotmob.com/match/{id}"
 VAASTAV_URL = "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/master/data/{season}/{file}"
 FPL_URL = "https://fantasy.premierleague.com/api/{path}"  # the official FPL API, current season only
+ODDS_URL = "https://www.football-data.co.uk/mmz4281/{code}/E0.csv"  # E0 = Premier League
+CUPS_URL = "https://www.fotmob.com/leagues/{id}/matches?season={label}"
+# The cups and European competitions of the English clubs: FotMob ID -> name.
+# The footP file has these cups for the old seasons, and the super cups of August 2026.
+CUPS = {42: "Champions League", 73: "Europa League", 10216: "Conference League",
+        132: "FA Cup", 133: "EFL Cup"}
+# The European qualifiers are separate lists on FotMob. The footP file does not have them,
+# so the script downloads them for all seasons.
+QUALIFIERS = {10611: "Champions League Qualification", 10613: "Europa League Qualification",
+              10615: "Conference League Qualification"}
 
 # The vaastav files, and the columns that each file must have.
 VAASTAV_FILES = {
@@ -53,6 +70,12 @@ VAASTAV_FILES = {
     "teams.csv": ["id", "name", "short_name"],
     "fixtures.csv": ["id", "event", "kickoff_time", "team_h", "team_a"],
 }
+
+# The odds columns that E0.csv must have. "Avg" = the market average. ">2.5" = over 2.5 goals.
+# Only the opening odds. The closing odds (for example AvgCH) come after the FPL deadline.
+ODDS_COLUMNS = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG",
+                "AvgH", "AvgD", "AvgA", "Avg>2.5", "Avg<2.5",
+                "B365H", "B365D", "B365A", "B365>2.5", "B365<2.5"]
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                          "(KHTML, like Gecko) Chrome/130 Safari/537.36"}
@@ -214,6 +237,61 @@ def fetch_fpl():
     save(out, gzip.compress(json.dumps(players).encode("utf-8")))
 
 
+def odds_path():
+    return os.path.join(RAW, "football_data", CURRENT, TODAY, "E0.csv")
+
+
+def fetch_odds():
+    """Save the football-data odds of the current season, one copy each day."""
+    path = odds_path()
+    if os.path.exists(path):
+        return
+    code = CURRENT[2:4] + CURRENT[5:7]  # '2026-27' -> '2627'
+    data = get(ODDS_URL.format(code=code))
+    header = next(csv.reader([data.decode("utf-8-sig", errors="replace").splitlines()[0]]))
+    missing = [c for c in ODDS_COLUMNS if c not in header]
+    if missing:
+        raise ValueError(f"E0.csv has no columns {missing}")
+    save(path, data)
+    wait()
+
+
+def cups_path(season, cup_id):
+    folder = os.path.join(season, TODAY) if season == CURRENT else season
+    return os.path.join(RAW, "fotmob", "cups", folder, f"{cup_id}.json")
+
+
+def fetch_cups():
+    """Save the FotMob fixture lists of the cups and the European qualifiers.
+
+    The cups: the current season only. The qualifiers: all seasons.
+    A season that FotMob does not have (for example, no Conference League
+    before 2021/22) is saved as an empty list.
+    """
+    jobs = [(CURRENT, cup_id, name) for cup_id, name in CUPS.items()]
+    jobs += [(season, cup_id, name) for season in SEASONS for cup_id, name in QUALIFIERS.items()]
+    for season, cup_id, name in jobs:
+        path = cups_path(season, cup_id)
+        if os.path.exists(path):
+            continue
+        want = fotmob_label(season).replace("-", "/")  # '2026/2027'
+        props = next_data(get(CUPS_URL.format(id=cup_id, label=fotmob_label(season))))["props"]["pageProps"]
+        details = props["details"]
+        if details["id"] != cup_id:
+            raise ValueError(f"FotMob gave the competition {details['id']}, not {name} ({cup_id})")
+        if details["selectedSeason"] == want:
+            matches = props["fixtures"]["allMatches"]
+        elif cup_id in QUALIFIERS:
+            print(f"  {name} {want}: not on FotMob (it shows {details['selectedSeason']}), save an empty list")
+            matches = []
+        else:
+            raise ValueError(f"FotMob gave {details['selectedSeason']}, not {name} {want}")
+        if not matches and cup_id in CUPS:
+            raise ValueError(f"{name} {want} has no matches")
+        save(path, json.dumps(matches).encode("utf-8"))
+        wait()
+
+
 def ready(matches):
     """The matches that finished 3 or more days ago."""
     now = datetime.now(timezone.utc)
@@ -256,6 +334,23 @@ def check():
     else:
         print(f"FPL API {CURRENT}: no data")
 
+    files = sorted(glob.glob(os.path.join(RAW, "football_data", CURRENT, "*", "E0.csv")))
+    if files:
+        with open(files[-1], newline="", encoding="utf-8-sig", errors="replace") as f:
+            rows = [r for r in csv.DictReader(f) if r.get("HomeTeam")]
+        print(f"Odds {CURRENT}: {len(rows)} matches ({files[-1].split(os.sep)[-2]})")
+    else:
+        print(f"Odds {CURRENT}: no data")
+
+    counts = {}
+    for season in SEASONS:
+        for cup_id in [*CUPS, *QUALIFIERS] if season == CURRENT else QUALIFIERS:
+            files = sorted(glob.glob(cups_path(season, cup_id).replace(TODAY, "*")))
+            if files:
+                with open(files[-1], encoding="utf-8") as f:
+                    counts[season] = counts.get(season, 0) + len(json.load(f))
+    print(f"Cups and qualifiers (matches): {counts}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Download the raw data.")
@@ -275,6 +370,16 @@ def main():
     except Exception as e:
         errors.append("FPL API")
         print(f"FPL API failed: {e}")
+    try:
+        fetch_odds()
+    except Exception as e:
+        errors.append("odds")
+        print(f"Odds failed: {e}")
+    try:
+        fetch_cups()
+    except Exception as e:
+        errors.append("cups")
+        print(f"Cups failed: {e}")
 
     todo = []
     for season in SEASONS:
