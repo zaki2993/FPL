@@ -23,6 +23,7 @@ The project has 5 parts. Each part uses the output of the part before it.
 |---|---|
 | FotMob match pages (`https://www.fotmob.com/match/{id}`) | Match stats for each player: minutes, goals, assists, xG, xA, shots, tackles, saves, cards and more |
 | vaastav FPL data (`https://github.com/vaastav/Fantasy-Premier-League`) | FPL data for each player and gameweek: FPL points, price, position, bonus, ownership |
+| FPL API (`https://fantasy.premierleague.com/api/`) | The same FPL data, for the current season only. vaastav is often behind, so 2026/27 uses this |
 
 - League: Premier League only (FotMob id 47).
 - Seasons: 2020/21 to 2026/27.
@@ -57,6 +58,7 @@ The project has 5 parts. Each part uses the output of the part before it.
 ```
 data/raw/fotmob/    FotMob match pages (.json.gz), never changed
 data/raw/vaastav/   vaastav CSV files, never changed
+data/raw/fpl_api/   FPL API data of the current season, one copy each day
 data/processed/     tables made from the raw data
 src/                scripts, one script for each part
 models/             saved models
