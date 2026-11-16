@@ -73,6 +73,12 @@ CUP_DAYS = 4  # a cup match within 4 days before or after
 SQUAD_SIZE = 15  # each FPL manager has 15 players
 PRICE_GWS = 3  # the price change over the last 3 gameweeks
 
+# The FPL injury news ("chance of playing next round") at the deadline. AIrsenal saves a
+# copy of the FPL API each day at 09:09 UTC, for 2025/26 (from 12 Sep 2025) and 2026/27.
+AIRSENAL = os.path.expanduser("~/projects/AIrsenal/src/airsenal/data")
+NEWS = {"2025-26": "player_attributes_history_2526.csv", "2026-27": "player_attributes_history_2627.csv"}
+NEWS_DAYS = 3  # a copy that is older than 3 days at the deadline is not used
+
 PLAYER = ["p_min_6", "p_min_shape", "p_start_6", "p_start_shape", "p_60_6", "p_60_shape",
           "p_squad_6", "p_min_last", "p_since_played", "p_squad_last",
           "p_npxg90_10", "p_npxg90_shape", "p_xa90_10", "p_xa90_shape", "p_pen_xg_38",
@@ -85,8 +91,9 @@ TEAM = ["t_xg_for", "t_xg_against", "o_xg_for", "o_xg_against", "t_sot_against",
 MATCH_FACTS = ["m_home", "position", "m_price", "m_rest_days", "m_games_14d", "m_cup_before",
                "m_cup_after", "m_dgw", "m_net_transfers", "m_ownership", "m_price_change",
                "m_days_to_next", "o_rest_days"]
+# "news_chance" is not a model input. The model step uses it after the prediction.
 IDS = ["season", "gw", "fixture", "element", "code", "name", "team", "opponent",
-       "kickoff_time", "minutes", "points"]
+       "kickoff_time", "minutes", "points", "news_chance"]
 
 
 def num(text):
@@ -603,7 +610,35 @@ def player_features(history, row):
     return out
 
 
-# Part 7: the main loop -------------------------------------------------------
+# Part 7: the injury news -----------------------------------------------------
+
+def news_copies():
+    """{(season, code): sorted [(time, chance of playing)]} from the daily FPL API copies.
+
+    An empty chance means that FPL has no news for the player (100%).
+    """
+    out = defaultdict(list)
+    for season, name in NEWS.items():
+        for r in read_csv(os.path.join(AIRSENAL, name)):
+            time = datetime.fromisoformat(r["timestamp"])
+            time = time.replace(tzinfo=timezone.utc) if time.tzinfo is None else time.astimezone(timezone.utc)
+            chance = num(r["chance_of_playing_next_round"])
+            out[(season, r["opta_code"].removeprefix("p"))].append((time, 100.0 if chance is None else chance))
+    for copies in out.values():
+        copies.sort()
+    return out
+
+
+def news_chance(copies, season, code, deadline):
+    """The chance of playing in the last copy before the deadline. None if there is no recent copy."""
+    player = copies.get((season, code), [])
+    i = bisect.bisect_left(player, (deadline,))  # the copies before the deadline
+    if not i or deadline - player[i - 1][0] > timedelta(days=NEWS_DAYS):
+        return None
+    return player[i - 1][1]
+
+
+# Part 8: the main loop -------------------------------------------------------
 
 def deadlines(fixtures):
     """{(season, gw): the deadline} = the first kickoff of the gameweek - 90 minutes."""
@@ -707,6 +742,7 @@ def main():
     league, pyramid, strength = League(teams), PyramidElo(divisions), TeamStrength(matches, teams)
     events = schedule(fixtures)
     times = deadlines(fixtures)
+    copies = news_copies()
 
     # The things to add to the state, in time order: the league matches, the Championship
     # matches (pyramid Elo only) and the player rows.
@@ -757,7 +793,8 @@ def main():
                              "m_days_to_next": facts["next"],
                              "o_rest_days": schedule_facts(events, r["opponent"], start, deadline)["rest"],
                              "m_dgw": 0 if len(order) == 1 else 1 + [f for _, f in order].index(r["fixture"])}
-            row = {c: r[c] for c in IDS}
+            row = {c: r[c] for c in IDS if c != "news_chance"}
+            row["news_chance"] = news_chance(copies, season, r["code"], deadline)
             row.update(cache[ck])
             row.update(player_features(history[r["code"]], r))
 
@@ -778,6 +815,12 @@ def main():
         empty = {s: sum(1 for r in out if r["season"] == s and r[col] is None) for s in SEASONS}
         if any(empty.values()):
             print(f"  {col:18} empty: {empty}")
+    for season in NEWS:
+        rows = [r for r in out if r["season"] == season]
+        news = [r for r in rows if r["news_chance"] is not None]
+        print(f"Injury news {season}: {len(news)} of {len(rows)} rows, "
+              f"from GW{min((int(r['gw']) for r in news), default='-')}, "
+              f"{sum(1 for r in news if r['news_chance'] < 100)} rows with a chance below 100%")
 
     for r in out:
         for col in PLAYER + TEAM + MATCH_FACTS:
