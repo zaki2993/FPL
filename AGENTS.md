@@ -24,6 +24,12 @@ The project has 5 parts. Each part uses the output of the part before it.
 | FotMob match pages (`https://www.fotmob.com/match/{id}`) | Match stats for each player: minutes, goals, assists, xG, xA, shots, tackles, saves, cards and more |
 | vaastav FPL data (`https://github.com/vaastav/Fantasy-Premier-League`) | FPL data for each player and gameweek: FPL points, price, position, bonus, ownership |
 | FPL API (`https://fantasy.premierleague.com/api/`) | The same FPL data, for the current season only. vaastav is often behind, so 2026/27 uses this |
+| AIrsenal (`https://github.com/alan-turing-institute/AIrsenal`) | The FPL injury news ("chance of playing") of each day, for 2025/26 (from GW4) and 2026/27 |
+
+Note: `features.py` reads the injury news directly from a local clone of AIrsenal
+(`~/projects/AIrsenal/src/airsenal/data/player_attributes_history_*.csv`). The files are not in
+`data/raw/`. Without the clone, `features.py` stops with an error. To fix this later, copy the
+files into `data/raw/` with `fetch.py`.
 
 - League: Premier League only (FotMob id 47).
 - Seasons: 2020/21 to 2026/27.
