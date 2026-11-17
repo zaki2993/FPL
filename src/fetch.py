@@ -1,9 +1,10 @@
-"""Download the raw data: FotMob match pages, vaastav FPL files and the odds.
+"""Download the raw data: FotMob match pages, vaastav FPL files, the odds and the FPL news copies.
 
 Usage:
   python src/fetch.py              download everything that is missing
   python src/fetch.py --limit 5    download only 5 match pages (a test)
   python src/fetch.py --check      count the saved files, download nothing
+  python src/fetch.py --fplcache   download only the FPL news copies
 
 The script saves each file one time and never writes over a saved file.
 When you stop and start it again, it continues from the last saved file.
@@ -20,6 +21,16 @@ The older seasons are in the footP project (leagues_raw.csv, the same source).
 The cup and European matches (for the rest days) come from the FotMob fixture
 lists, for the current season only. The older seasons are in the footP project
 (other_matches.csv, the same source).
+
+The FPL news copies come from the fplcache project (github.com/Randdalf/fplcache,
+Unlicense). It saves the FPL API (bootstrap-static) 4 times each day, from April 2021.
+For each gameweek, the script saves the last copy that is before the deadline
+(the first kickoff minus 90 minutes). It saves the file as it is, with the time in
+the name. The copy has the injury news, the status, the set-piece takers and ep_next.
+The script checks that the copy shows the same gameweek as the next one, and that it
+is before the FPL deadline in the copy. When a kickoff moved later, the deadline from
+the kickoffs is too late: the script then takes an older copy.
+2020/21 has copies only from about GW30. 2026/27 is not downloaded (the final test).
 """
 import argparse
 import csv
@@ -27,6 +38,7 @@ import glob
 import gzip
 import http.client
 import json
+import lzma
 import os
 import random
 import re
@@ -76,6 +88,14 @@ VAASTAV_FILES = {
 ODDS_COLUMNS = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG",
                 "AvgH", "AvgD", "AvgA", "Avg>2.5", "Avg<2.5",
                 "B365H", "B365D", "B365A", "B365>2.5", "B365<2.5"]
+
+# The fplcache project: the list of all files (one request), and the raw files.
+FPLCACHE_TREE = "https://api.github.com/repos/Randdalf/fplcache/git/trees/main?recursive=1"
+FPLCACHE_URL = "https://raw.githubusercontent.com/Randdalf/fplcache/main/{path}"
+FPLCACHE_SEASONS = SEASONS[:-1]  # not 2026/27, the final test
+FPLCACHE_PATH = re.compile(r"cache/(\d+)/(\d+)/(\d+)/(\d{2})(\d{2})\.json\.xz$")
+FPLCACHE_TRIES = 8  # go back at most 8 copies (2 days) if the newest copy is too late
+DEADLINE = timedelta(minutes=90)  # the deadline is 90 minutes before the first kickoff (as in features.py)
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                          "(KHTML, like Gecko) Chrome/130 Safari/537.36"}
@@ -292,6 +312,107 @@ def fetch_cups():
         wait()
 
 
+def fplcache_dir(season):
+    return os.path.join(RAW, "fplcache", season)
+
+
+def fplcache_saved(season, gw):
+    """The saved file of a gameweek, or None. The name is GW<number>_<date>_<time>.json.xz (UTC)."""
+    files = glob.glob(os.path.join(fplcache_dir(season), f"GW{gw:02d}_*.json.xz"))
+    return files[0] if files else None
+
+
+def fplcache_deadlines(season):
+    """{gameweek: the deadline} from the vaastav fixtures of the season (the same source as features.py)."""
+    first = {}
+    with open(vaastav_path(season, "fixtures.csv"), newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["event"] and r["kickoff_time"]:
+                gw = int(float(r["event"]))
+                t = datetime.fromisoformat(r["kickoff_time"].replace("Z", "+00:00"))
+                first[gw] = min(first.get(gw, t), t)
+    return {gw: t - DEADLINE for gw, t in first.items()}
+
+
+def fplcache_files():
+    """The sorted list of all the copies in fplcache: [(time in UTC, path)]."""
+    tree = json.loads(get(FPLCACHE_TREE))
+    if tree.get("truncated"):
+        raise ValueError("the fplcache file list is not complete")
+    out = []
+    for item in tree["tree"]:
+        m = FPLCACHE_PATH.search(item["path"])
+        if m:
+            y, mo, d, h, mi = map(int, m.groups())
+            out.append((datetime(y, mo, d, h, mi, tzinfo=timezone.utc), item["path"]))
+    return sorted(out)
+
+
+def check_fplcache(data, gw, taken):
+    """Return None if the copy is good. Return the reason if it is not (for example, it is too late).
+
+    A good copy has the FPL data, shows gw as the next gameweek, and is before the
+    FPL deadline of gw that is in the copy. The kickoff of a match can move later, so
+    the deadline from the kickoffs (90 minutes before the first one) can be too late.
+    """
+    elements, events = data.get("elements"), data.get("events")
+    if not elements or not events or "chance_of_playing_next_round" not in elements[0]:
+        raise ValueError("the copy has no elements or events")
+    next_gw = [e["id"] for e in events if e.get("is_next")]
+    if next_gw != [gw]:
+        return f"the next gameweek is {next_gw}, not {gw}"
+    real = [datetime.fromisoformat(e["deadline_time"].replace("Z", "+00:00")) for e in events if e["id"] == gw]
+    if len(real) != 1 or taken >= real[0]:
+        return f"the copy is not before the FPL deadline {real}"
+    return None
+
+
+def fetch_fplcache():
+    """Save the last copy before the deadline, for each gameweek of the old seasons."""
+    todo = []
+    for season in FPLCACHE_SEASONS:
+        for gw, deadline in sorted(fplcache_deadlines(season).items()):
+            if not fplcache_saved(season, gw):
+                todo.append((season, gw, deadline))
+    if not todo:
+        return
+    files = fplcache_files()
+    wait()
+    first = files[0][0]
+    failed = []
+    for i, (season, gw, deadline) in enumerate(todo, 1):
+        before = [f for f in files if f[0] < deadline]  # strictly before the deadline
+        if not before:
+            print(f"  fplcache {season} GW{gw}: no copy before the deadline (fplcache starts {first:%Y-%m-%d})")
+            continue
+        # Take the last copy that passes the checks. Go back to an older copy if the newest is too late.
+        found = None
+        try:
+            for time_, path in before[::-1][:FPLCACHE_TRIES]:
+                try:
+                    data = get(FPLCACHE_URL.format(path=path))
+                    reason = check_fplcache(json.loads(lzma.decompress(data)), gw, time_)
+                finally:
+                    wait()  # 1 second after each request, also after an error
+                if reason is None:
+                    found = data
+                    break
+                print(f"  fplcache {season} GW{gw}: copy {time_:%Y-%m-%d %H:%M} not used: {reason}")
+        except Exception as e:
+            reason = str(e)
+        if found is None:
+            failed.append((season, gw))
+            print(f"  fplcache {season} GW{gw} failed: {reason}")
+            continue
+        data = found
+        name = f"GW{gw:02d}_{time_:%Y%m%d_%H%M}.json.xz"
+        save(os.path.join(fplcache_dir(season), name), data)
+        if i % 50 == 0 or i == len(todo):
+            print(f"  fplcache {i}/{len(todo)} gameweeks")
+    if failed:
+        raise ValueError(f"{len(failed)} fplcache copies failed: {failed}")
+
+
 def ready(matches):
     """The matches that finished 3 or more days ago."""
     now = datetime.now(timezone.utc)
@@ -342,6 +463,15 @@ def check():
     else:
         print(f"Odds {CURRENT}: no data")
 
+    saved = {}
+    for season in FPLCACHE_SEASONS:
+        try:
+            gws = fplcache_deadlines(season)
+        except OSError:
+            continue
+        saved[season] = f"{sum(bool(fplcache_saved(season, gw)) for gw in gws)} of {len(gws)}"
+    print(f"FPL news copies (gameweeks saved): {saved}")
+
     counts = {}
     for season in SEASONS:
         for cup_id in [*CUPS, *QUALIFIERS] if season == CURRENT else QUALIFIERS:
@@ -356,11 +486,16 @@ def main():
     parser = argparse.ArgumentParser(description="Download the raw data.")
     parser.add_argument("--limit", type=int, help="download only this number of match pages")
     parser.add_argument("--check", action="store_true", help="count the saved files only")
+    parser.add_argument("--fplcache", action="store_true", help="download only the FPL news copies")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be 1 or more")
 
     if args.check:
+        check()
+        return
+    if args.fplcache:
+        fetch_fplcache()
         check()
         return
 
@@ -393,6 +528,12 @@ def main():
         missing = [m["id"] for m in done if not os.path.exists(match_path(season, m["id"]))]
         print(f"{season}: {len(done)} matches ready, {len(missing)} to download")
         todo += [(season, mid) for mid in missing]
+
+    try:
+        fetch_fplcache()
+    except Exception as e:
+        errors.append("FPL news copies")
+        print(f"FPL news copies failed: {e}")
 
     if args.limit is not None:
         todo = todo[:args.limit]
