@@ -29,8 +29,15 @@ The rules:
   transfer in each later gameweek. Only the first gameweek of the plan is used.
   The plan is made again each gameweek.
 
-Not in this version: the chips (wildcard, free hit, bench boost, triple captain)
-and the price changes during the plan.
+The chips (the argument "chip" changes only the first gameweek of the plan):
+  wildcard        unlimited free transfers, the new squad stays
+  free_hit        unlimited free transfers for one gameweek: the plan has only that
+                  gameweek, and the caller goes back to the old squad after it
+  bench_boost     all 15 players score (the bench counts at full points)
+  triple_captain  the captain scores 3 times
+The caller decides when to use a chip.
+
+Not in this version: the price changes during the plan.
 
 Note: this script has no step that makes the predictions of the coming
 gameweek yet (features.py makes rows only for the matches that are played).
@@ -49,6 +56,7 @@ BENCH_WEIGHT = 0.1  # the part of the bench points that counts in the goal
 POOL = 40  # the players kept for each position (the best predictions), plus the squad
 CHEAP = 15  # and the cheapest players of each position (so that a cheap bench is possible)
 VARS = ("squad", "start", "captain", "buy", "sell")
+CHIPS = ("wildcard", "free_hit", "bench_boost", "triple_captain")
 
 
 def selling_price(bought, now):
@@ -58,7 +66,7 @@ def selling_price(bought, now):
     return bought + np.floor(round((now - bought) * 10, 6) / 2) / 10
 
 
-def choose(pool, weights, bank, free_transfers=None):
+def choose(pool, weights, bank, free_transfers=None, chip=None):
     """Choose the team for the next gameweek.
 
     pool: a table, one row for each player, with the columns
@@ -73,6 +81,7 @@ def choose(pool, weights, bank, free_transfers=None):
     weights: the weight of each gameweek of the plan, for example [1, 0.85, 0.72].
     bank: the money in the bank now.
     free_transfers: the free transfers now. None = no limit (the first squad).
+    chip: None or one of CHIPS (for the first gameweek of the plan).
 
     Returns a dict: squad, starters, bench (in order: the GK first, then the
     outfield players by prediction), captain, vice (codes), buy, sell (codes),
@@ -86,6 +95,12 @@ def choose(pool, weights, bank, free_transfers=None):
         raise ValueError(f"the squad has {owned_count} players, not {SQUAD_SIZE}")
     if owned_count == 0 and free_transfers is not None:
         raise ValueError("a first squad needs free_transfers=None")
+    if chip is not None and chip not in CHIPS:
+        raise ValueError(f"unknown chip {chip}")
+    if chip in ("wildcard", "free_hit"):
+        free_transfers = None  # unlimited transfers in the first gameweek
+    if chip == "free_hit":
+        weights = weights[:1]  # the squad goes back after one gameweek
 
     # First a smaller problem: the squad, the best and the cheapest players of each position.
     # If it has no solution, the problem with all the players.
@@ -94,15 +109,15 @@ def choose(pool, weights, bank, free_transfers=None):
     keep = set(buyable.sort_values(["total", "code"], ascending=False).groupby("position").head(POOL)["code"])
     keep |= set(buyable.sort_values(["price", "code"]).groupby("position").head(CHEAP)["code"])
     small = pool[pool["owned"] | pool["code"].isin(keep)].reset_index(drop=True)
-    team = solve(small, weights, bank, free_transfers)
+    team = solve(small, weights, bank, free_transfers, chip)
     if team is None and len(small) < len(pool):
-        team = solve(pool.reset_index(drop=True), weights, bank, free_transfers)
+        team = solve(pool.reset_index(drop=True), weights, bank, free_transfers, chip)
     if team is None:
         raise ValueError("the solver found no team")
     return team
 
 
-def solve(pool, weights, bank, free_transfers):
+def solve(pool, weights, bank, free_transfers, chip=None):
     """The MILP of choose() for these players. None if there is no team within the rules."""
     horizon = len(weights)
     preds = [f"pred_{t}" for t in range(horizon)]
@@ -132,9 +147,10 @@ def solve(pool, weights, bank, free_transfers):
         w = weights[t]
         for i in range(n):
             # The goal is a minimum, so the points have a minus sign.
-            goal[var("squad", t, i)] = -w * BENCH_WEIGHT * pred[i]
-            goal[var("start", t, i)] = -w * (1 - BENCH_WEIGHT) * pred[i]
-            goal[var("captain", t, i)] = -w * pred[i]
+            boost = t == 0 and chip == "bench_boost"  # all 15 count at full points
+            goal[var("squad", t, i)] = -w * (1 if boost else BENCH_WEIGHT) * pred[i]
+            goal[var("start", t, i)] = 0 if boost else -w * (1 - BENCH_WEIGHT) * pred[i]
+            goal[var("captain", t, i)] = -w * pred[i] * (2 if t == 0 and chip == "triple_captain" else 1)
             # A squad player cannot be bought back in the plan (his selling price would change).
             if not pool.at[i, "buyable"] or owned[i]:
                 upper[var("buy", t, i)] = 0
