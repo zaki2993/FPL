@@ -25,6 +25,7 @@ The project has 5 parts. Each part uses the output of the part before it.
 | vaastav FPL data (`https://github.com/vaastav/Fantasy-Premier-League`) | FPL data for each player and gameweek: FPL points, price, position, bonus, ownership |
 | FPL API (`https://fantasy.premierleague.com/api/`) | The same FPL data, for the current season only. vaastav is often behind, so 2026/27 uses this |
 | AIrsenal (`https://github.com/alan-turing-institute/AIrsenal`) | The FPL injury news ("chance of playing") of each day, for 2025/26 (from GW4) and 2026/27 |
+| fplcache (`https://github.com/Randdalf/fplcache`) | Copies of the FPL API before each deadline, from 2021: injury news, status, set-piece takers, ep_next |
 
 Note: `features.py` reads the injury news directly from a local clone of AIrsenal
 (`~/projects/AIrsenal/src/airsenal/data/player_attributes_history_*.csv`). The files are not in
@@ -65,10 +66,33 @@ files into `data/raw/` with `fetch.py`.
 data/raw/fotmob/    FotMob match pages (.json.gz), never changed
 data/raw/vaastav/   vaastav CSV files, never changed
 data/raw/fpl_api/   FPL API data of the current season, one copy each day
+data/raw/fplcache/  fplcache copies, one for each gameweek (fetch.py --fplcache)
 data/processed/     tables made from the raw data
 src/                scripts, one script for each part
 models/             saved models
 ```
+
+## Test a change (src/evaluate.py)
+
+Test each change of the model with `evaluate.evaluate()` before you keep it.
+
+- The test trains on the seasons before each test season: 2022/23, 2023/24, 2024/25 and 2025/26.
+- It compares the change with the saved baseline, for each gameweek, with 3 seed groups.
+- Keep rule: top-20 gain >= 0.05, gain > 2 SE, better in 3 of 4 seasons and in each seed group.
+- Guards: the captain, top-5 and error scores must not get worse by more than 2 SE.
+- Set the main score and the minimum gain before the test. Do not change them after.
+- A test takes about 8 minutes when no other job uses the CPU.
+
+Tests done (all DROP):
+
+| Test | New inputs | top-20 gain |
+|---|---|---|
+| A | Opponent-adjusted ratings (points and xG+xA) | -0.025 |
+| B | The last 3 matches, weighted form | -0.009 |
+| T1 | fplcache news (`src/test_fplcache.py T1`) | +0.035 (the error score improves +0.22) |
+
+Next: fplcache tests T1-nonews, T2, T3. Then the defenders correction, the minutes-risk
+correction, better minutes inputs. Then the live path and the chip timing.
 
 ## Environment
 
