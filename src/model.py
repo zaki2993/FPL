@@ -40,7 +40,6 @@ The scores on 2025/26:
      the 2 matches of a player.
 
 Output:
-  models/lgbm.txt       the 1-part model (seed 0, not written by --tune)
   models/ensemble/      the 3-seed 1-part and component models (not written by --tune)
 """
 import argparse
@@ -55,7 +54,6 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEATURES = os.path.join(ROOT, "data", "processed", "features.csv")
 PLAYERS = os.path.join(ROOT, "data", "processed", "players.csv")
-MODEL = os.path.join(ROOT, "models", "lgbm.txt")
 ENSEMBLE_DIR = os.path.join(ROOT, "models", "ensemble")
 
 TRAIN = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"]
@@ -89,7 +87,8 @@ BAND = "band"  # the minutes group of the match (only a target, never an input)
 MAX_TREES = 5000
 STOP = 100  # stop when the score does not improve for 100 trees
 
-GOAL_POINTS = {"GK": 6.0, "DEF": 6.0, "MID": 5.0, "FWD": 4.0}
+GOAL_POINTS = {"GK": 10.0, "DEF": 6.0, "MID": 5.0, "FWD": 4.0}  # the FPL rules now
+GK_GOAL_START, GK_GOAL_OLD = "2024-25", 6.0  # a GK goal gave 6 points before 2024/25
 CS_POINTS = {"GK": 4.0, "DEF": 4.0, "MID": 1.0, "FWD": 0.0}
 PLAYER_COMPONENT_COLS = [
     "season", "gw", "fixture", "element", "goals_scored", "assists", "clean_sheets", "bonus",
@@ -163,6 +162,7 @@ def component_model(train_rows, columns):
     """Train the component models on train_rows. Returns a dict of trained boosters."""
     tr = train_rows.copy()
     g_w = tr["position"].map(GOAL_POINTS).astype(float)
+    g_w = g_w.where(~((tr["position"] == "GK") & (tr["season"] < GK_GOAL_START)), GK_GOAL_OLD)
     cs_w = tr["position"].map(CS_POINTS).astype(float)
     tr["rem"] = (tr[TARGET]
                  - np.where(tr["minutes"] >= 60, 2.0, np.where(tr["minutes"] > 0, 1.0, 0.0))
@@ -229,7 +229,10 @@ def save_ensemble(one_part_models, comp_models, columns, directory=ENSEMBLE_DIR)
 
 
 def predict_blend(rows, directory=ENSEMBLE_DIR):
-    """Load the saved ensemble and predict blended FPL points for rows."""
+    """Load the saved ensemble and predict blended FPL points for rows.
+
+    The injury news is not in this prediction. Use with_news(rows, prediction) after it.
+    """
     with open(os.path.join(directory, "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
     cols = manifest["columns"]
@@ -362,10 +365,8 @@ def main():
     for name, value in (gain / gain.sum()).sort_values(ascending=False).head(15).items():
         print(f"  {name:18} {value:.3f}")
 
-    os.makedirs(os.path.dirname(MODEL), exist_ok=True)
-    one_part_models[0][0].save_model(MODEL)
     save_ensemble(one_part_models, comp_models, feat_cols)
-    print(f"\nSaved {MODEL} and {ENSEMBLE_DIR}")
+    print(f"\nSaved {ENSEMBLE_DIR}")
 
 
 if __name__ == "__main__":
