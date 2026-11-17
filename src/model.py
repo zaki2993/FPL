@@ -158,8 +158,9 @@ def two_part(train_rows, valid, columns):
     return pred
 
 
-def component_model(train_rows, columns):
+def component_model(train_rows, columns, seed=0):
     """Train the component models on train_rows. Returns a dict of trained boosters."""
+    params = {**COMP_PARAMS, "seed": seed}
     tr = train_rows.copy()
     g_w = tr["position"].map(GOAL_POINTS).astype(float)
     g_w = g_w.where(~((tr["position"] == "GK") & (tr["season"] < GK_GOAL_START)), GK_GOAL_OLD)
@@ -179,12 +180,12 @@ def component_model(train_rows, columns):
     cols_60 = [*columns, "is_60"]
 
     models = {}
-    models["minutes"], t_min = fit({**COMP_PARAMS, "objective": "multiclass", "num_class": 3}, tr, columns, BAND)
-    models["clean_sheets"], t_cs = fit({**COMP_PARAMS, "objective": "binary"}, tr_60, columns, "clean_sheets")
+    models["minutes"], t_min = fit({**params, "objective": "multiclass", "num_class": 3}, tr, columns, BAND)
+    models["clean_sheets"], t_cs = fit({**params, "objective": "binary"}, tr_60, columns, "clean_sheets")
     print(f"Component models: minutes={t_min}t, clean_sheets={t_cs}t", end="")
     for target, obj in (("goals_scored", "poisson"), ("assists", "poisson"),
                         ("bonus", "regression"), ("dc_hit", "binary"), ("rem", "regression")):
-        models[target], t = fit({**COMP_PARAMS, "objective": obj}, tr_played, cols_60, target)
+        models[target], t = fit({**params, "objective": obj}, tr_played, cols_60, target)
         print(f", {target}={t}t", end="")
     print()
     return models
