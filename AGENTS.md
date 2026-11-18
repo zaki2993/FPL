@@ -90,9 +90,27 @@ Tests done (all DROP):
 | A | Opponent-adjusted ratings (points and xG+xA) | -0.025 |
 | B | The last 3 matches, weighted form | -0.009 |
 | T1 | fplcache news (`src/test_fplcache.py T1`) | +0.035 (the error score improves +0.22) |
+| X24 | 24 extra inputs (BPS, defensive rate, box touches, missing teammates, ...; git stash) | +0.004 (the error score improves, top 20 does not) |
 
-Next: fplcache tests T1-nonews, T2, T3. Then the defenders correction, the minutes-risk
-correction, better minutes inputs. Then the live path and the chip timing.
+The limit of the model (2026-11-18): our top 20 scores 5.33 points per player per gameweek. A
+"cheat" that knows who plays and each player's true season average scores 5.19. FPL's own model
+(ep_next) scores 4.61, the most owned players 4.47. Thus more inputs give little: the rest is luck.
+
+## Chip timing (src/chip_test.py)
+
+The test plays one no-chip path for each season. In each week it also solves the week with each
+chip from the same state and saves the real gain. A timing rule is scored by the weeks it picks.
+The rules know a double or blank week only in that week (no look ahead: no saved fixture list).
+
+| Season | Random week | Old rule | New rule (kept) | Hindsight best |
+|---|---|---|---|---|
+| 2022/23 | 16 | 23 | 29 | 78 |
+| 2023/24 | 23 | -4 | 4 | 102 |
+| 2024/25 | 31 | 40 | 49 | 106 |
+| 2025/26 (not deciding) | 39 | 49 | 83 | 123 |
+
+Next: the live path (predictions for the coming gameweeks, with the fixture list at the
+deadline) and the chip rule in it. The Wildcard timing is not tested yet.
 
 ## Environment
 
