@@ -94,7 +94,10 @@ TEAM_NAMES = {
 KICKOFF_DIFF = 3600  # seconds. Print a check line if the 2 kickoff times differ by more.
 
 # The odds of the old seasons: the footP project (football-data.co.uk odds, 5 leagues).
-OLD_ODDS = os.path.expanduser("~/projects/footP/extend_leagues/leagues_raw.csv")
+FOOTP = os.path.join(RAW, "footP", "extend_leagues")
+if not os.path.isdir(FOOTP):
+    FOOTP = os.path.expanduser("~/projects/footP/extend_leagues")
+OLD_ODDS = os.path.join(FOOTP, "leagues_raw.csv")
 # The football-data team name -> the FPL team name, when they are not the same.
 ODDS_NAMES = {
     "Man United": "Man Utd",
@@ -119,7 +122,7 @@ ODDS = {
 ODDS_DAYS = 1  # print a check line if the FPL date and the odds date differ by more
 
 # The cup matches of the old seasons: the footP project (FotMob fixture lists).
-OLD_CUPS = os.path.expanduser("~/projects/footP/extend_leagues/other_matches.csv")
+OLD_CUPS = os.path.join(FOOTP, "other_matches.csv")
 CUPS = {42: "Champions League", 73: "Europa League", 10216: "Conference League",
         132: "FA Cup", 133: "EFL Cup"}  # FotMob ID -> name (the same as in fetch.py)
 QUALIFIERS = {10611: "Champions League Qualification", 10613: "Europa League Qualification",
@@ -174,8 +177,12 @@ def latest(pattern):
 
 
 def read_csv(path):
+    return list(csv_rows(path))
+
+
+def csv_rows(path):
     with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        yield from csv.DictReader(f)
 
 
 def fpl_folder():
@@ -581,7 +588,7 @@ def odds_rows(season):
         rows = [{"home": r["home_team_name"], "away": r["away_team_name"], "date": r["date_time"][:10],
                  "score": f"{int(r['home_score'])} - {int(r['away_score'])}",
                  **{col: "" if r[old] == "NULL" else r[old] for col, (old, _) in ODDS.items()}}
-                for r in read_csv(OLD_ODDS) if r["league"] == "PremierLeague" and r["season"] == old_season]
+                for r in csv_rows(OLD_ODDS) if r["league"] == "PremierLeague" and r["season"] == old_season]
 
     out = {}
     for r in rows:
@@ -648,7 +655,7 @@ def odds_table():
 def cup_rows():
     """All cup matches: {FotMob match ID: row}. The current season replaces the old file."""
     out = {}
-    for r in read_csv(OLD_CUPS):
+    for r in csv_rows(OLD_CUPS):
         out[r["fotmob_match_id"]] = {
             "match_id": r["fotmob_match_id"], "competition": r["competition"],
             "kickoff": r["utc_time"], "home_team": r["home_fotmob_id"], "away_team": r["away_fotmob_id"],
