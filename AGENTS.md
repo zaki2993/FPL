@@ -27,10 +27,9 @@ The project has 5 parts. Each part uses the output of the part before it.
 | AIrsenal (`https://github.com/alan-turing-institute/AIrsenal`) | The FPL injury news ("chance of playing") of each day, for 2025/26 (from GW4) and 2026/27 |
 | fplcache (`https://github.com/Randdalf/fplcache`) | Copies of the FPL API before each deadline, from 2021: injury news, status, set-piece takers, ep_next |
 
-Note: `features.py` reads the injury news directly from a local clone of AIrsenal
-(`~/projects/AIrsenal/src/airsenal/data/player_attributes_history_*.csv`). The files are not in
-`data/raw/`. Without the clone, `features.py` stops with an error. To fix this later, copy the
-files into `data/raw/` with `fetch.py`.
+Clone AIrsenal into `data/raw/AIrsenal` for the daily injury news files.
+Clone footP (`https://github.com/zaki2993/footP`) into `data/raw/footP` for the historical odds and fixtures.
+The scripts also accept the existing clones in `~/projects/`.
 
 - League: Premier League only (FotMob id 47).
 - Seasons: 2020/21 to 2026/27.

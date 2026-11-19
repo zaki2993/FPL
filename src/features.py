@@ -32,16 +32,16 @@ import gzip
 import json
 import math
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
 from scipy.optimize import minimize
 
-from build import (CURRENT, OLD_ODDS, ODDS_NAMES, OUT, RAW, SEASONS, TEAM_NAMES,
-                   fpl_folder, kickoff, read_csv, write_csv)
+from build import (CURRENT, FOOTP, OLD_ODDS, ODDS_NAMES, OUT, RAW, SEASONS, TEAM_NAMES,
+                   csv_rows, fpl_folder, kickoff, read_csv, source, write_csv)
 
-SECOND = os.path.expanduser("~/projects/footP/extend_leagues/second_divisions.csv")
+SECOND = source(os.path.join(FOOTP, "second_divisions.csv"))
 WARMUP = ["2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20"]
 NEW_RULES = "2025-26"  # the first season with the defensive contribution points
 DC_LIMIT = {"DEF": 10, "MID": 12, "FWD": 12}  # the actions for +2 points (DEF: no recoveries)
@@ -75,7 +75,7 @@ PRICE_GWS = 3  # the price change over the last 3 gameweeks
 
 # The FPL injury news ("chance of playing next round") at the deadline. AIrsenal saves a
 # copy of the FPL API each day at 09:09 UTC, for 2025/26 (from 12 Sep 2025) and 2026/27.
-AIRSENAL = os.path.expanduser("~/projects/AIrsenal/src/airsenal/data")
+AIRSENAL = os.path.join("AIrsenal", "src", "airsenal", "data")
 NEWS = {"2025-26": "player_attributes_history_2526.csv", "2026-27": "player_attributes_history_2627.csv"}
 NEWS_DAYS = 3  # a copy that is older than 3 days at the deadline is not used
 
@@ -148,7 +148,7 @@ def league_matches():
     hxg, axg, hsot, asot (the shots on target, None if unknown), div 1.
     """
     out = []
-    for r in read_csv(OLD_ODDS):
+    for r in csv_rows(OLD_ODDS):
         season = r["season"].replace("/", "-")
         if r["league"] != "PremierLeague" or season not in WARMUP:
             continue
@@ -181,7 +181,7 @@ def second_matches():
     out = [{"season": r["season"].replace("/", "-"), "kickoff": utc(r["date_time"]),
             "home": fd_team(r["home_team_name"]), "away": fd_team(r["away_team_name"]),
             "hg": int(r["home_score"]), "ag": int(r["away_score"]), "div": 2}
-           for r in read_csv(SECOND) if r["league"] == "Championship" and num(r["home_score"]) is not None]
+           for r in csv_rows(SECOND) if r["league"] == "Championship" and num(r["home_score"]) is not None]
     out.sort(key=lambda m: m["kickoff"])
     return out
 
@@ -619,7 +619,7 @@ def news_copies():
     """
     out = defaultdict(list)
     for season, name in NEWS.items():
-        for r in read_csv(os.path.join(AIRSENAL, name)):
+        for r in csv_rows(source(os.path.join(AIRSENAL, name))):
             time = datetime.fromisoformat(r["timestamp"])
             time = time.replace(tzinfo=timezone.utc) if time.tzinfo is None else time.astimezone(timezone.utc)
             chance = num(r["chance_of_playing_next_round"])
@@ -754,7 +754,13 @@ def main():
     for r in players:
         by_gw[(r["season"], r["gw"])].append(r)
 
+    fields = PLAYER + TEAM + MATCH_FACTS
+    columns = IDS + fields
     out = []
+    empty = defaultdict(Counter)
+    season_rows = Counter()
+    news_rows = defaultdict(Counter)
+    first_news_gw = {}
     q = no_fotmob = 0
     for key in sorted(by_gw, key=lambda k: times[k]):
         deadline = times[key]
@@ -806,29 +812,36 @@ def main():
                         "m_net_transfers": (int(r["transfers_in"]) - int(r["transfers_out"])) / n,
                         "m_ownership": int(r["selected"]) / n,
                         "m_price_change": price[gw] - price[max(old)] if old else None})
-            out.append(row)
+            season_rows[season] += 1
+            chance = row["news_chance"]
+            if chance is not None:
+                news_rows[season]["all"] += 1
+                news_rows[season]["flagged"] += chance < 100
+                first_news_gw[season] = min(gw, first_news_gw.get(season, gw))
+            for col in fields:
+                value = row[col]
+                if value is None:
+                    empty[season][col] += 1
+                    row[col] = ""
+                elif isinstance(value, float):
+                    row[col] = round(value, 4)
+            order = (season, row["kickoff_time"], int(row["fixture"]), int(row["element"]))
+            out.append((order, tuple(row[c] for c in columns)))
 
     # Check: the empty cells of each feature, for each season.
-    columns = IDS + PLAYER + TEAM + MATCH_FACTS
     print(f"Rows: {len(out)} (players.csv: {len(players)}). Past player rows with no FotMob data: {no_fotmob}")
-    for col in PLAYER + TEAM + MATCH_FACTS:
-        empty = {s: sum(1 for r in out if r["season"] == s and r[col] is None) for s in SEASONS}
-        if any(empty.values()):
-            print(f"  {col:18} empty: {empty}")
+    for col in fields:
+        counts = {s: empty[s][col] for s in SEASONS}
+        if any(counts.values()):
+            print(f"  {col:18} empty: {counts}")
     for season in NEWS:
-        rows = [r for r in out if r["season"] == season]
-        news = [r for r in rows if r["news_chance"] is not None]
-        print(f"Injury news {season}: {len(news)} of {len(rows)} rows, "
-              f"from GW{min((int(r['gw']) for r in news), default='-')}, "
-              f"{sum(1 for r in news if r['news_chance'] < 100)} rows with a chance below 100%")
+        counts = news_rows[season]
+        print(f"Injury news {season}: {counts['all']} of {season_rows[season]} rows, "
+              f"from GW{first_news_gw.get(season, '-')}, {counts['flagged']} rows with a chance below 100%")
 
-    for r in out:
-        for col in PLAYER + TEAM + MATCH_FACTS:
-            v = r[col]
-            r[col] = "" if v is None else round(v, 4) if isinstance(v, float) else v
-    out.sort(key=lambda r: (r["season"], r["kickoff_time"], int(r["fixture"]), int(r["element"])))
-    write_csv(os.path.join(OUT, "features.csv"), out, columns)
-    print(f"Saved {len(out)} rows, {len(PLAYER + TEAM + MATCH_FACTS)} features.")
+    out.sort(key=lambda item: item[0])
+    write_csv(os.path.join(OUT, "features.csv"), (dict(zip(columns, values)) for _, values in out), columns)
+    print(f"Saved {len(out)} rows, {len(fields)} features.")
 
 
 if __name__ == "__main__":
