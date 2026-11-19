@@ -22,7 +22,9 @@ The inputs (from the FPL copy at the deadline, never from after it):
                    FPL gives one value for the whole gameweek. In a double
                    gameweek the value is for both matches. The model predicts one
                    match. Thus the script divides the value by the number of
-                   matches of the club in the gameweek. Both rows of the player
+                   matches of the club in the gameweek, as known at the deadline
+                   (features.csv m_dgw: 2 if it is not 0, else 1; a match postponed
+                   after the deadline still counts). Both rows of the player
                    get the same value. The script prints the check.
 An empty input means: no copy, the player is not in the copy, or FPL has no value.
 2020/21 has copies only from about GW30. A copy that is more than 3 days before
@@ -127,13 +129,16 @@ def main():
     copies = copies[copies["gap_h"] <= MAX_AGE.total_seconds() / 3600]
 
     # The rows: the same rows as features.csv (players.csv has the club of the player).
-    key = pd.read_csv(os.path.join(OUT, "features.csv"), usecols=[*KEY, "code", "news_chance"])
+    key = pd.read_csv(os.path.join(OUT, "features.csv"), usecols=[*KEY, "code", "news_chance", "m_dgw"])
     key = key[key["season"].isin(SEASONS)]
     club = pd.read_csv(os.path.join(OUT, "players.csv"), usecols=[*KEY, "team"])
     rows = key.merge(club, on=KEY, how="left", validate="one_to_one")
-    rows = rows.merge(matches, on=["season", "gw", "team"], how="left", validate="many_to_one")
-    if rows["team"].isna().any() or rows["matches"].isna().any():
+    if rows["team"].isna().any() or rows["m_dgw"].isna().any():
         raise ValueError("some rows have no club or no match count")
+    # The matches of the club in the gameweek, as known at the deadline (not the final list).
+    final = rows.merge(matches, on=["season", "gw", "team"], how="left", validate="many_to_one")["matches"]
+    rows["matches"] = np.where(rows["m_dgw"] > 0, 2, 1)
+    print(f"Rows where the match count at the deadline is not the final one: {int((final != rows['matches']).sum())}")
     rows = rows.merge(copies, on=["season", "gw", "code"], how="left", validate="many_to_one")
 
     # The inputs.

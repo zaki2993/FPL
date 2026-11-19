@@ -31,6 +31,12 @@ The script checks that the copy shows the same gameweek as the next one, and tha
 is before the FPL deadline in the copy. When a kickoff moved later, the deadline from
 the kickoffs is too late: the script then takes an older copy.
 2020/21 has copies only from about GW30. 2026/27 is not downloaded (the final test).
+
+The old fixture lists come from the history of the vaastav project: one copy of
+fixtures.csv for each commit that changed it (about one each gameweek). The name of
+the file has the commit time (UTC). The list was downloaded before the commit, so it
+was known at that time. features.py uses the last copy before each deadline, so that
+a match that was moved after the deadline keeps the time that was known at the deadline.
 """
 import argparse
 import csv
@@ -95,7 +101,11 @@ FPLCACHE_URL = "https://raw.githubusercontent.com/Randdalf/fplcache/main/{path}"
 FPLCACHE_SEASONS = SEASONS[:-1]  # not 2026/27, the final test
 FPLCACHE_PATH = re.compile(r"cache/(\d+)/(\d+)/(\d+)/(\d{2})(\d{2})\.json\.xz$")
 FPLCACHE_TRIES = 8  # go back at most 8 copies (2 days) if the newest copy is too late
-DEADLINE = timedelta(minutes=90)  # the deadline is 90 minutes before the first kickoff (as in features.py)
+DEADLINE = timedelta(minutes=90)  # the deadline is 90 minutes before the first kickoff
+# The vaastav commits that changed fixtures.csv (100 for each page), and the file at a commit.
+HISTORY_COMMITS = ("https://api.github.com/repos/vaastav/Fantasy-Premier-League/commits"
+                   "?path=data/{season}/fixtures.csv&per_page=100&page={page}")
+HISTORY_URL = "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/{sha}/data/{season}/fixtures.csv"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                          "(KHTML, like Gecko) Chrome/130 Safari/537.36"}
@@ -323,7 +333,7 @@ def fplcache_saved(season, gw):
 
 
 def fplcache_deadlines(season):
-    """{gameweek: the deadline} from the vaastav fixtures of the season (the same source as features.py)."""
+    """{gameweek: the deadline} from the vaastav fixtures of the season (check_fplcache checks the real one)."""
     first = {}
     with open(vaastav_path(season, "fixtures.csv"), newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -413,6 +423,38 @@ def fetch_fplcache():
         raise ValueError(f"{len(failed)} fplcache copies failed: {failed}")
 
 
+def history_dir(season):
+    return os.path.join(RAW, "vaastav_history", season)
+
+
+def fetch_fixture_history():
+    """Save each old copy of the vaastav fixture list. The name: <commit time>_<commit>.csv (UTC)."""
+    for season in SEASONS:
+        commits, page = [], 1
+        while True:
+            batch = json.loads(get(HISTORY_COMMITS.format(season=season, page=page)))
+            wait()
+            commits += batch
+            if len(batch) < 100:
+                break
+            page += 1
+        new = 0
+        for c in commits:
+            when = datetime.fromisoformat(c["commit"]["committer"]["date"].replace("Z", "+00:00"))
+            path = os.path.join(history_dir(season), f"{when:%Y%m%d_%H%M%S}_{c['sha'][:10]}.csv")
+            if os.path.exists(path):
+                continue
+            data = get(HISTORY_URL.format(sha=c["sha"], season=season))
+            wait()
+            header = data.decode("utf-8").splitlines()[0].split(",") if data else []
+            missing = [col for col in VAASTAV_FILES["fixtures.csv"] if col not in header]
+            if missing:
+                raise ValueError(f"{season} {c['sha'][:10]}: fixtures.csv has no {missing}")
+            save(path, data)
+            new += 1
+        print(f"  vaastav fixture history {season}: {len(commits)} copies, {new} new")
+
+
 def ready(matches):
     """The matches that finished 3 or more days ago."""
     now = datetime.now(timezone.utc)
@@ -487,6 +529,7 @@ def main():
     parser.add_argument("--limit", type=int, help="download only this number of match pages")
     parser.add_argument("--check", action="store_true", help="count the saved files only")
     parser.add_argument("--fplcache", action="store_true", help="download only the FPL news copies")
+    parser.add_argument("--history", action="store_true", help="download only the old fixture lists")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be 1 or more")
@@ -497,6 +540,9 @@ def main():
     if args.fplcache:
         fetch_fplcache()
         check()
+        return
+    if args.history:
+        fetch_fixture_history()
         return
 
     errors = []  # the parts that failed
@@ -534,6 +580,11 @@ def main():
     except Exception as e:
         errors.append("FPL news copies")
         print(f"FPL news copies failed: {e}")
+    try:
+        fetch_fixture_history()
+    except Exception as e:
+        errors.append("old fixture lists")
+        print(f"Old fixture lists failed: {e}")
 
     if args.limit is not None:
         todo = todo[:args.limit]

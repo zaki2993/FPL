@@ -85,6 +85,7 @@ COMP_PARAMS = {**PARAMS, "learning_rate": 0.03}
 MINUTES_PARAMS = {**PARAMS, "objective": "multiclass", "num_class": 3}
 BAND = "band"  # the minutes group of the match (only a target, never an input)
 MAX_TREES = 5000
+ONE_SEASON_SPLIT = 25  # one train season only: the trees are chosen on its gameweeks after 25
 STOP = 100  # stop when the score does not improve for 100 trees
 
 GOAL_POINTS = {"GK": 10.0, "DEF": 6.0, "MID": 5.0, "FWD": 4.0}  # the FPL rules now
@@ -124,9 +125,16 @@ def load_with_components():
 
 
 def fit(params, train_rows, columns, target=TARGET):
-    """Choose the number of trees on 2024/25, then train on all the train seasons."""
-    early = train_rows[train_rows["season"] != TRAIN[-1]]
-    late = train_rows[train_rows["season"] == TRAIN[-1]]
+    """Choose the number of trees on 2024/25, then train on all the train seasons.
+
+    With one train season (the 2021/22 test of evaluate.py): the trees are chosen on its gameweeks
+    after ONE_SEASON_SPLIT (2020/21 GW26-38, trained on GW6-25).
+    """
+    late_rows = train_rows["season"] == TRAIN[-1]
+    if len(TRAIN) == 1:
+        late_rows = train_rows["gw"] > ONE_SEASON_SPLIT
+    early = train_rows[~late_rows]
+    late = train_rows[late_rows]
     model = lgb.train(params, lgb.Dataset(early[columns], early[target]), num_boost_round=MAX_TREES,
                       valid_sets=[lgb.Dataset(late[columns], late[target])],
                       callbacks=[lgb.early_stopping(STOP, verbose=False)])
