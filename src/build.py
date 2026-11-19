@@ -94,10 +94,17 @@ TEAM_NAMES = {
 KICKOFF_DIFF = 3600  # seconds. Print a check line if the 2 kickoff times differ by more.
 
 # The odds of the old seasons: the footP project (football-data.co.uk odds, 5 leagues).
-FOOTP = os.path.join(RAW, "footP", "extend_leagues")
-if not os.path.isdir(FOOTP):
-    FOOTP = os.path.expanduser("~/projects/footP/extend_leagues")
-OLD_ODDS = os.path.join(FOOTP, "leagues_raw.csv")
+def source(path):
+    """A file of a cloned project: in data/raw/ if it is there, else in ~/projects/ (the old place).
+
+    The check is for each file, so a part clone in data/raw/ does not hide a full clone in ~/projects/.
+    """
+    local = os.path.join(RAW, path)
+    return local if os.path.isfile(local) else os.path.join(os.path.expanduser("~/projects"), path)
+
+
+FOOTP = os.path.join("footP", "extend_leagues")
+OLD_ODDS = source(os.path.join(FOOTP, "leagues_raw.csv"))
 # The football-data team name -> the FPL team name, when they are not the same.
 ODDS_NAMES = {
     "Man United": "Man Utd",
@@ -122,7 +129,7 @@ ODDS = {
 ODDS_DAYS = 1  # print a check line if the FPL date and the odds date differ by more
 
 # The cup matches of the old seasons: the footP project (FotMob fixture lists).
-OLD_CUPS = os.path.join(FOOTP, "other_matches.csv")
+OLD_CUPS = source(os.path.join(FOOTP, "other_matches.csv"))
 CUPS = {42: "Champions League", 73: "Europa League", 10216: "Conference League",
         132: "FA Cup", 133: "EFL Cup"}  # FotMob ID -> name (the same as in fetch.py)
 QUALIFIERS = {10611: "Champions League Qualification", 10613: "Europa League Qualification",

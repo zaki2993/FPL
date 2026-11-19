@@ -28,7 +28,7 @@ The project has 5 parts. Each part uses the output of the part before it.
 | fplcache (`https://github.com/Randdalf/fplcache`) | Copies of the FPL API before each deadline, from 2021: injury news, status, set-piece takers, ep_next |
 
 Clone AIrsenal into `data/raw/AIrsenal` for the daily injury news files.
-Clone footP into `data/raw/footP` for the historical odds and fixtures.
+Clone footP (`https://github.com/zaki2993/footP`) into `data/raw/footP` for the historical odds and fixtures.
 The scripts also accept the existing clones in `~/projects/`.
 
 - League: Premier League only (FotMob id 47).
