@@ -24,6 +24,7 @@ from scipy.optimize import minimize
 
 import build
 import features
+import fetch
 import model
 from fplcache_features import FILE as FC_FILE
 from fplcache_features import KEY as NEWS_KEY
@@ -85,6 +86,21 @@ RATE_PRIORS = {
     "cbit": 4.5, "recoveries": 4.0, "saves": 0.3, "ex_bps": 12.0,
     "def_hit": 0.15, "mid_hit": 0.12,
 }
+# Pass priors for pass_history: the position means of 2019-20 (before every row here), from the FotMob
+# match pages and the vaastav 2019-20 positions, FotMob minutes > 0.
+# Per 90 (acc_passes, pass_att, final_third, crosses), per match (pass_bps), or ratios (pass_pct, pass_share).
+PASS_PRIORS = {
+    "acc_passes": {"GK": 16.4, "DEF": 39.3, "MID": 36.7, "FWD": 16.4},
+    "pass_att": {"GK": 26.9, "DEF": 48.5, "MID": 44.3, "FWD": 22.8},
+    "pass_pct": {"GK": 0.61, "DEF": 0.81, "MID": 0.83, "FWD": 0.72},
+    "pass_bps": {"GK": 0.45, "DEF": 2.27, "MID": 1.77, "FWD": 0.21},
+    "pass_share": {"GK": 0.059, "DEF": 0.107, "MID": 0.095, "FWD": 0.051},
+    "final_third": {"GK": 3.3, "DEF": 4.5, "MID": 4.2, "FWD": 1.8},
+    "crosses": {"GK": 0.0, "DEF": 0.38, "MID": 0.55, "FWD": 0.14},
+}
+TEAM_PASSES_PRIOR = 457.5  # the mean team passes in a match, 2019-20
+# The live download saves a FotMob match page fetch.MATCH_AGE (3 days) after the FotMob kickoff. The pass
+# inputs use a match only from then ("pass_ready", extract_fotmob), so the backtest sees what the live run sees.
 
 # Official FPL BPS points by position for goals and clean sheets.
 BPS_GOAL = {"GK": 12.0, "DEF": 12.0, "MID": 18.0, "FWD": 24.0}
@@ -574,6 +590,9 @@ def _extract_team_stats(content):
         "corners": "corners",
         "keeper_saves": "keeper_saves",
         "shots_inside_box": "shots_box",
+        "passes": "passes",
+        "opposition_half_passes": "opp_half",
+        "own_half_passes": "own_half",
     }
     out = {}
     periods = ((content.get("stats") or {}).get("Periods") or {}).get("All") or {}
@@ -590,9 +609,43 @@ def _extract_team_stats(content):
     return out
 
 
+# Team stats read from each FotMob match page (tm_<stat>_for / tm_<stat>_ag).
+# opp_half + own_half = the accurate passes of the team. The pass stats use "pass_ready" (matchup_history).
+TEAM_PASS_STATS = ("passes", "opp_half", "own_half")
+TEAM_STATS = ("poss", "xg_open", "xg_set", "big_chances", "touches_box", "sot", "corners", "keeper_saves",
+              "shots_box", *TEAM_PASS_STATS)
+
+
+def _player_pass_stats(stats):
+    """(accurate passes, attempted passes, passes into final third, accurate crosses, has data) of one player.
+
+    FotMob leaves out a count of 0 (final third, crosses), so a missing count is 0 when the player has a stat
+    block with minutes and passes. Without that block all values are missing and "has data" is 0.
+    """
+    found = {}
+    for group in stats.get("stats") or []:
+        for item in (group.get("stats") or {}).values():
+            key = item.get("key")
+            if key and key not in found:
+                found[key] = item.get("stat") or {}
+    passes = found.get("accurate_passes") or {}
+    if "minutes_played" not in found or passes.get("value") is None or passes.get("total") is None:
+        return np.nan, np.nan, np.nan, np.nan, 0
+    third = (found.get("passes_into_final_third") or {}).get("value") or 0
+    crosses = (found.get("accurate_crosses") or {}).get("value") or 0
+    return float(passes["value"]), float(passes["total"]), float(third), float(crosses), 1
+
+
 def extract_fotmob(fixtures):
     """Read FotMob match pages once: coach, backline, player coordinates, shot types, and team stats."""
-    team_rows, player_rows = [], []
+    team_rows, player_rows, pass_rows = [], [], []
+    # The FotMob fixture-list kickoffs: fetch.ready uses these times for the download rule.
+    listed = {}
+    for season in fixtures["season"].unique():
+        path = fetch.latest_fixtures_path(season)
+        if path:
+            with open(path, encoding="utf-8") as file:
+                listed.update({str(m["id"]): m["status"].get("utcTime") for m in json.load(file)})
     for f in fixtures.itertuples():
         if pd.isna(f.fotmob_match) or pd.isna(f.ready):
             continue
@@ -600,9 +653,19 @@ def extract_fotmob(fixtures):
         if not path.exists():
             continue
         with gzip.open(path) as file:
-            contents = json.load(file)["props"]["pageProps"]["content"]
+            page = json.load(file)["props"]["pageProps"]
+        contents = page["content"]
         lineup = contents.get("lineup") or {}
         box = {p["id"]: p.get("optaId") for p in (contents.get("playerStats") or {}).values()}
+        # The later of the fixture-list and the match-page kickoff (they can differ by a second).
+        times = [listed.get(str(int(f.fotmob_match))), ((page.get("header") or {}).get("status") or {}).get("utcTime")]
+        times = [pd.Timestamp(t) for t in times if t]
+        pass_ready = max(times) + fetch.MATCH_AGE if times else pd.NaT
+        # Pass stats of every player in playerStats (some players are not in the lineup lists).
+        for p in (contents.get("playerStats") or {}).values():
+            code = p.get("optaId")
+            if code and int(code):
+                pass_rows.append((f.season, f.fixture, int(code), pass_ready, *_player_pass_stats(p)))
         shot_map = contents.get("shotmap") or {}
         # Per-player shot xG split: [open_play, set_piece, header]
         shots = {}
@@ -636,8 +699,8 @@ def extract_fotmob(fixtures):
             first = formation.split("-")[0] if isinstance(formation, str) else ""
             backline = int(first) if first.isdecimal() else np.nan
             o_idx = 1 - idx
-            row = [f.season, f.fixture, team, opp, coach, backline]
-            for stat in ("poss", "xg_open", "xg_set", "big_chances", "touches_box", "sot", "corners", "keeper_saves", "shots_box"):
+            row = [f.season, f.fixture, team, opp, coach, backline, pass_ready]
+            for stat in TEAM_STATS:
                 vals = tstats.get(stat)
                 row.append(vals[idx] if vals is not None else np.nan)
                 row.append(vals[o_idx] if vals is not None else np.nan)
@@ -656,12 +719,16 @@ def extract_fotmob(fixtures):
                     v.get("y"), v.get("x"), int(hurt), xg_open, xg_set, xg_head,
                 ))
 
-    tcols = [*TEAM_KEY, "opponent", "coach", "backline"]
-    for stat in ("poss", "xg_open", "xg_set", "big_chances", "touches_box", "sot", "corners", "keeper_saves", "shots_box"):
+    tcols = [*TEAM_KEY, "opponent", "coach", "backline", "pass_ready"]
+    for stat in TEAM_STATS:
         tcols.extend([f"tm_{stat}_for", f"tm_{stat}_ag"])
     teams = pd.DataFrame(team_rows, columns=tcols).drop_duplicates(TEAM_KEY)
     pcols = [*MATCH_KEY, "code", "depth", "width", "hurt", "open_xg", "set_xg", "header_xg"]
     players = pd.DataFrame(player_rows, columns=pcols).drop_duplicates([*MATCH_KEY, "code"])
+    passes = pd.DataFrame(pass_rows, columns=[*MATCH_KEY, "code", "pass_ready", "pass_acc", "pass_att",
+                                              "final_third", "cross_acc", "has_pass"])
+    passes = passes.drop_duplicates([*MATCH_KEY, "code"])
+    players = players.merge(passes, on=[*MATCH_KEY, "code"], how="outer", validate="one_to_one")
     return teams, players
 
 
@@ -850,6 +917,69 @@ def talent_history(query, past):
     return known
 
 
+def pass_bps(accurate, attempted):
+    """The FPL pass BPS of one match: 30+ attempted passes at 70/80/90% completion give 2/4/6."""
+    pct = accurate / attempted.where(attempted > 0)
+    score = np.select([pct >= 0.9, pct >= 0.8, pct >= 0.7], [6.0, 4.0, 2.0], 0.0)
+    return pd.Series(np.where(attempted >= 30, score, 0.0), index=accurate.index)
+
+
+def pass_history(query, past):
+    """Player pass inputs from FotMob: a short (half-life 5) and a long (half-life 20) decayed window.
+
+    Only matches with minutes > 0 and a FotMob pass block count, from the FotMob kickoff + fetch.MATCH_AGE.
+    Rates are ratios of decayed sums.
+    The short inputs are raw. The long inputs are shrunk to the position mean of 2019-20 (PASS_PRIORS)
+    with SHRINK_K matches of weight, so players with few minutes stay near the normal value.
+      acc_passes   accurate passes per 90
+      pass_pct     accurate passes / attempted passes
+      pass_bps     FPL pass BPS per match (pass_bps above)
+      pass_share   attempted passes / team passes while on the pitch (team passes x minutes / 90)
+      final_third  passes into the final third per 90
+      crosses      accurate crosses per 90 (long window only: about 0-2 a match)
+    """
+    p = past.loc[past["minutes"].gt(0) & past["has_pass"].eq(1) & past["pass_ready"].notna()].copy()
+    p["ready"] = p["pass_ready"]
+    p = p.sort_values("ready", kind="stable")
+    p["pass_exp"] = p["minutes"].clip(upper=90) / 90.0
+    p["apps"] = 1.0
+    p["bps_pass"] = pass_bps(p["pass_acc"], p["pass_att"])
+    team_ok = p["team_passes"].gt(0)
+    p["share_att"] = p["pass_att"].where(team_ok, 0.0)
+    p["team_exp"] = (p["team_passes"] * p["pass_exp"]).where(team_ok, 0.0)
+    cols = ["pass_acc", "pass_att", "bps_pass", "final_third", "cross_acc", "share_att", "pass_exp", "apps", "team_exp"]
+    prior = {name: p["position"].map(values).astype(float) for name, values in PASS_PRIORS.items()}
+    k = SHRINK_K
+
+    pieces = []
+    for half in (5, 20):
+        s = decayed_sum_by_group(p, "code", cols, half)
+        exp, apps = s["pass_exp"], s["apps"]
+        if half == 5:
+            result = {
+                "talent5_acc_passes": s["pass_acc"] / exp,
+                "talent5_pass_pct": s["pass_acc"] / s["pass_att"].where(s["pass_att"] > 0),
+                "talent5_pass_bps": s["bps_pass"] / apps,
+                "talent5_pass_share": s["share_att"] / s["team_exp"].where(s["team_exp"] > 0),
+                "talent5_final_third": s["final_third"] / exp,
+            }
+        else:
+            # The prior weight of pass_pct and pass_share is K matches of the position's attempts and team passes.
+            att_k = k * prior["pass_att"]
+            team_k = k * TEAM_PASSES_PRIOR
+            result = {
+                "talent20_acc_passes": (s["pass_acc"] + k * prior["acc_passes"]) / (exp + k),
+                "talent20_pass_pct": (s["pass_acc"] + att_k * prior["pass_pct"]) / (s["pass_att"] + att_k),
+                "talent20_pass_bps": (s["bps_pass"] + k * prior["pass_bps"]) / (apps + k),
+                "talent20_pass_share": (s["share_att"] + team_k * prior["pass_share"]) / (s["team_exp"] + team_k),
+                "talent20_final_third": (s["final_third"] + k * prior["final_third"]) / (exp + k),
+                "talent20_crosses": (s["cross_acc"] + k * prior["crosses"]) / (exp + k),
+            }
+        pieces.append(pd.DataFrame(result, index=p.index))
+    stats = pd.concat(pieces, axis=1)
+    return lookup(query, pd.concat([p, stats], axis=1), ["code"], list(stats)).drop(columns="ready")
+
+
 def matchup_history(query, past, fm_teams, fixtures):
     """Causal team & opponent tactical style stats.
 
@@ -889,12 +1019,30 @@ def matchup_history(query, past, fm_teams, fixtures):
     ).drop(columns="ready").add_prefix("opp_")
 
     # Explicit _for / _ag FotMob team stats: roll by team once, look up for club & opponent
-    tm_roll = smooth(hist, ["team"], tm_cols, 10)
+    pass_cols = [f"tm_{s}_{side}" for s in TEAM_PASS_STATS for side in ("for", "ag")]
+    old_cols = [c for c in tm_cols if c not in pass_cols]
+    tm_roll = smooth(hist, ["team"], old_cols, 10)
     hist_tm = pd.concat([hist[["team", "ready"]], tm_roll], axis=1)
-    club_tm = lookup(query, hist_tm, ["team"], tm_cols).drop(columns="ready").add_prefix("club_")
-    opp_tm = lookup(query, hist_tm, ["opponent"], tm_cols, right_keys=["team"]).drop(columns="ready").add_prefix("opp_")
+    club_tm = lookup(query, hist_tm, ["team"], old_cols).drop(columns="ready").add_prefix("club_")
+    opp_tm = lookup(query, hist_tm, ["opponent"], old_cols, right_keys=["team"]).drop(columns="ready").add_prefix("opp_")
 
-    return pd.concat([club_p, opp_p, club_tm, opp_tm], axis=1)
+    # Team pass stats, from the FotMob kickoff + fetch.MATCH_AGE ("pass_ready"): the long window (half-life 10),
+    # a short window (half-life 3) of the opposition-half passes, and the share of the accurate passes played
+    # in the opposition half (a ratio of the two decayed means = a ratio of the decayed sums).
+    hp = hist.merge(fm_teams[[*TEAM_KEY, "pass_ready"]], on=TEAM_KEY, how="left", validate="one_to_one")
+    hp = hp.loc[hp["pass_ready"].notna()].drop(columns="ready").rename(columns={"pass_ready": "ready"})
+    hp = hp.sort_values("ready", kind="stable").reset_index(drop=True)
+    pass_roll = smooth(hp, ["team"], pass_cols, 10)
+    half_cols = ["tm_opp_half_for", "tm_own_half_for"]
+    tm3_roll = smooth(hp, ["team"], half_cols, 3).rename(columns=lambda c: c.replace("tm_", "tm3_", 1))
+    for roll, pre in ((pass_roll, "tm_"), (tm3_roll, "tm3_")):
+        roll[f"{pre}opp_half_share"] = roll[f"{pre}opp_half_for"] / (roll[f"{pre}opp_half_for"] + roll[f"{pre}own_half_for"])
+    pass_fields = [*pass_roll, *tm3_roll]
+    hist_pass = pd.concat([hp[["team", "ready"]], pass_roll, tm3_roll], axis=1)
+    club_pass = lookup(query, hist_pass, ["team"], pass_fields).drop(columns="ready").add_prefix("club_")
+    opp_pass = lookup(query, hist_pass, ["opponent"], pass_fields, right_keys=["team"]).drop(columns="ready").add_prefix("opp_")
+
+    return pd.concat([club_p, opp_p, club_tm, opp_tm, club_pass, opp_pass], axis=1)
 
 
 def context_inputs(rows, extra, in_snapshot, fc_team):
@@ -1028,7 +1176,8 @@ def make(data):
     p = p.loc[p["season"].isin(seasons)].copy()
     p = p.merge(f[[*MATCH_KEY, "ready"]], on=MATCH_KEY, validate="many_to_one")
     p[["team", "opponent"]] = p[["team", "opponent"]].replace(build.TEAM_NAMES)
-    p = p.merge(fm_teams[[*TEAM_KEY, "coach", "backline"]], on=TEAM_KEY, how="left", validate="many_to_one")
+    p = p.merge(fm_teams[[*TEAM_KEY, "coach", "backline", "tm_passes_for"]].rename(columns={"tm_passes_for": "team_passes"}),
+                on=TEAM_KEY, how="left", validate="many_to_one")
     p = p.merge(fm_players, on=[*MATCH_KEY, "code"], how="left", validate="many_to_one")
     p["cbit"] = p[["fm_tackles", "fm_clearances", "fm_interceptions", "fm_blocks"]].sum(axis=1, min_count=1)
     p["def_hit"] = p["cbit"].ge(10).where(p["cbit"].notna()).astype(float)
@@ -1105,6 +1254,7 @@ def make(data):
         tm_feats,
         minutes_history(q, p),
         talent_history(q, p),
+        pass_history(q, p),
         matchup_history(q, p, fm_teams, f),
     ]
     activity = q[ROW_KEY].join(p.set_index(ROW_KEY)[["selected", "transfers_in", "transfers_out"]], on=ROW_KEY)

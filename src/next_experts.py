@@ -78,6 +78,12 @@ CURATED_EXTRA_COLS = [
     "talent20_cbit", "talent20_recoveries", "talent20_goals_allowed", "talent20_yellow",
     "talent20_saves", "talent20_def_hit", "talent20_mid_hit",
     "talent20_pen_xg", "talent20_open_xg", "talent20_set_xg",
+    # FotMob passes: player short (raw) and long (shrunk) windows, club and opponent opposition-half passes
+    "talent5_acc_passes", "talent5_pass_pct", "talent5_pass_bps", "talent5_pass_share", "talent5_final_third",
+    "talent20_acc_passes", "talent20_pass_pct", "talent20_pass_bps", "talent20_pass_share",
+    "talent20_final_third", "talent20_crosses",
+    "club_tm_opp_half_for", "club_tm3_opp_half_for", "club_tm_opp_half_share", "club_tm3_opp_half_share",
+    "opp_tm_opp_half_for",
     # Both unshrunk shares/match products (sharp for stars) and shrunk versions (stable for low-sample)
     "share_g", "share_a", "share_xg", "share_xa", "share_open_xg", "share_set_xg",
     "shrunk_share_g", "shrunk_share_a", "shrunk_share_xg", "shrunk_share_xa",
