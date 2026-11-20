@@ -9,8 +9,18 @@ The target is "points": the FPL points of the match. The seasons before
 so all seasons use the same rules.
 
 The time rule: a feature uses only the matches that finished before the FPL
-deadline of the gameweek. The deadline is 90 minutes before the first kickoff
-of the gameweek. Thus in a double gameweek, match 2 does not use match 1.
+deadline of the gameweek. Thus in a double gameweek, match 2 does not use match 1.
+The deadline is the real FPL deadline (deadline_time in the last fplcache copy of
+the season; 2026/27: the FPL API). The deadline from the kickoffs is too late when
+the first match was moved after the deadline (2024/25 GW15: 13:30, the real one 11:00).
+
+The fixture list at the deadline (for the rest days, the days to the next match and
+the double gameweeks): the last vaastav copy of fixtures.csv before the deadline
+(data/raw/vaastav_history/, see fetch.py). A match that started before the deadline,
+or a match of the gameweek itself, has its final time. Another match has the time in
+the copy. A match with no time in the copy, or with a time in the copy before the
+deadline (it was moved, and the new time is not in the copy yet), is not known.
+Known limit: the cup matches use their final times.
 
 The groups (column prefix):
   p_   the player: playing time, attack, defence, goalkeeper, form, history
@@ -29,7 +39,9 @@ Output:
 """
 import bisect
 import gzip
+import glob
 import json
+import lzma
 import math
 import os
 from collections import Counter, defaultdict
@@ -39,14 +51,16 @@ import numpy as np
 from scipy.optimize import minimize
 
 from build import (CURRENT, FOOTP, OLD_ODDS, ODDS_NAMES, OUT, RAW, SEASONS, TEAM_NAMES,
-                   csv_rows, fpl_folder, kickoff, read_csv, source, write_csv)
+                   csv_rows, fpl_data, fpl_folder, kickoff, read_csv, source, write_csv)
 
 SECOND = source(os.path.join(FOOTP, "second_divisions.csv"))
 WARMUP = ["2014-15", "2015-16", "2016-17", "2017-18", "2018-19", "2019-20"]
 NEW_RULES = "2025-26"  # the first season with the defensive contribution points
 DC_LIMIT = {"DEF": 10, "MID": 12, "FWD": 12}  # the actions for +2 points (DEF: no recoveries)
 
-DEADLINE = timedelta(minutes=90)  # the deadline is 90 minutes before the first kickoff
+DEADLINE = timedelta(minutes=90)  # the deadline from the kickoffs: 90 minutes before the first one (a check only)
+HISTORY = os.path.join(RAW, "vaastav_history")  # the old fixture lists (fetch.py)
+FRESH = timedelta(days=2)  # a match postponed after the deadline is kept only from a copy this new
 MATCH = timedelta(hours=2)  # a match is finished 2 hours after the kickoff
 
 PLAYER_HALF_LIFE = 3  # matches. In the "shape" values, the weight halves every 3 matches
@@ -475,37 +489,102 @@ def market(row):
 
 # Part 5: the schedule (rest days and cups) -----------------------------------
 
-def schedule(fixtures):
-    """{team: sorted [(kickoff, known time, is a cup match)]} of all matches.
+def cup_schedule(fixtures):
+    """{team: [(kickoff, known time)]} of the cup matches of the Premier League teams.
 
-    A Premier League match is known at all times (the fixture list). A cup
-    match is known after the team's match before it in the same competition
+    A cup match is known after the team's match before it in the same competition
     (the result that sent the team to this round). A qualifier and its main
     competition count as one competition. The first match is always known.
     """
-    events = defaultdict(list)
-    for f in fixtures:
-        for team in (f["home"], f["away"]):
-            events[team].append((f["kickoff"], datetime.min.replace(tzinfo=timezone.utc), False))
+    teams = {t for f in fixtures for t in (f["home"], f["away"])}
     cups = defaultdict(list)
     for r in read_csv(os.path.join(OUT, "cups.csv")):
         for team in (r["home"], r["away"]):
-            if team in events:
+            if team in teams:
                 cups[(team, r["competition"].replace(" Qualification", ""))].append(kickoff(r["kickoff"]))
+    events = defaultdict(list)
     for (team, _), times in cups.items():
         times.sort()
         known = datetime.min.replace(tzinfo=timezone.utc)
         for t in times:
-            events[team].append((t, known, True))
+            events[team].append((t, known))
             known = t + MATCH
-    for team in events:
-        events[team].sort()
     return events
 
 
-def schedule_facts(events, team, start, deadline):
-    """The rest days, the matches in the last 14 days, the cups and the days to the next match."""
-    ev = [(t, cup) for t, known, cup in events[team] if known <= deadline]
+def fixture_copies(season, final):
+    """[(commit time, {fixture: (gw or None, kickoff or None)})] of the old vaastav lists, oldest first.
+
+    final: {fixture: (FPL home team ID, away team ID)} of the final list. Each copy must have the same
+    fixtures with the same teams (the FPL fixture ID does not change when a match moves).
+    """
+    out = []
+    for path in sorted(glob.glob(os.path.join(HISTORY, season, "*.csv"))):
+        name = os.path.basename(path)
+        taken = datetime.strptime(name[:15], "%Y%m%d_%H%M%S").replace(tzinfo=timezone.utc)
+        copy, teams = {}, {}
+        for r in csv_rows(path):
+            copy[r["id"]] = (int(float(r["event"])) if r["event"] else None,
+                             kickoff(r["kickoff_time"]) if r["kickoff_time"] else None)
+            teams[r["id"]] = (r["team_h"], r["team_a"])
+        if teams != final:
+            raise ValueError(f"{season} {name}: the fixtures or teams are not the same as in the final list")
+        out.append((taken, copy))
+    if not out:
+        raise FileNotFoundError(f"no old fixture lists for {season}: run fetch.py --history")
+    return out
+
+
+def league_known(final, copies, teams, gw, deadline):
+    """{fixture: (gw, kickoff)}: the league matches as known at the deadline of gw.
+
+    final: {fixture: (gw, kickoff or None)} of the final list. copies: fixture_copies() of the season.
+    teams: {fixture: (home, away)}. The rules:
+      1. A match that started before the deadline: its final time.
+      2. A match of gw in the final list: its final time. The matches of gw are fixed at the
+         deadline. Known limit: a kickoff time can still change after the deadline (2023/24 GW1
+         Arsenal-Forest: 30 minutes). The copy is not used here: an old copy (2025/26 has gaps of
+         up to 91 days) misses the TV changes, and that error is larger.
+      3. Another match with a time after the deadline in the copy: the time in the copy. This
+         also keeps a match of gw that was postponed after the deadline (it is in gw in the copy),
+         but only if the copy is FRESH or newer: an older copy can miss a postponement that was
+         announced before the deadline (2020/21 GW19 Leeds-Southampton: the copy is 10 days old).
+      4. Else (no time in the copy, or a time before the deadline: it moved, and the new time is
+         not in the copy): not known.
+    A match from the copy (3) is not used if a team of it has a match from the final list (1 or 2)
+    less than 1 day before or after it: the copy is older than the change (for example 2020/21
+    GW18: Spurs-Fulham took the date of Spurs-Villa).
+    """
+    before = [(taken, copy) for taken, copy in copies if taken < deadline]
+    if not before:
+        raise ValueError(f"GW{gw}: no old fixture list before the deadline {deadline}")
+    taken, copy = before[-1]
+    sure, maybe = {}, {}
+    for f, (final_gw, final_kickoff) in final.items():
+        copy_gw, copy_kickoff = copy[f]
+        in_copy = copy_kickoff is not None and copy_kickoff > deadline
+        if final_kickoff is not None and (final_kickoff <= deadline or final_gw == gw):
+            sure[f] = (final_gw, final_kickoff)
+        elif in_copy and (copy_gw != gw or deadline - taken <= FRESH):
+            maybe[f] = (copy_gw, copy_kickoff)
+    times = defaultdict(list)
+    for f, (_, t) in sure.items():
+        for team in teams[f]:
+            times[team].append(t)
+    day = timedelta(days=1)
+    out = dict(sure)
+    for f, (g, t) in maybe.items():
+        if not any(abs(t - other) < day for team in teams[f] for other in times[team]):
+            out[f] = (g, t)
+    return out
+
+
+def schedule_facts(events, start):
+    """The rest days, the matches in the last 14 days, the cups and the days to the next match.
+
+    events: sorted [(kickoff, is a cup match)] of the team, as known at the deadline.
+    """
+    ev = events
     before = [(t, cup) for t, cup in ev if t < start]
     after = [(t, cup) for t, cup in ev if t > start]
     day = timedelta(days=1)
@@ -641,20 +720,42 @@ def news_chance(copies, season, code, deadline):
 # Part 8: the main loop -------------------------------------------------------
 
 def deadlines(fixtures):
-    """{(season, gw): the deadline} = the first kickoff of the gameweek - 90 minutes."""
+    """{(season, gw): the real FPL deadline}, from the fplcache copy of the gameweek (else the last copy of the
+    season; 2026/27: the FPL API)."""
+    out = {}
+    for season in sorted({f["season"] for f in fixtures}):
+        if season == CURRENT:
+            with open(os.path.join(fpl_folder(), "bootstrap-static.json"), encoding="utf-8") as f:
+                events = json.load(f)["events"]
+        else:
+            files = sorted(glob.glob(os.path.join(RAW, "fplcache", season, "GW*.json.xz")))
+            if not files:
+                raise FileNotFoundError(f"no fplcache copies for {season}: run fetch.py --fplcache")
+            with lzma.open(files[-1]) as f:
+                events = json.load(f)["events"]
+            # The copy of a gameweek (taken just before its deadline) has the deadline of that time.
+            # A later copy can show a changed one (2021/22 GW18: 13:30 at the time, 16:00 later).
+            for path in files:
+                gw = int(os.path.basename(path)[2:4])
+                with lzma.open(path) as f:
+                    now = [e for e in json.load(f)["events"] if e["id"] == gw]
+                out[(season, str(gw))] = kickoff(now[0]["deadline_time"])
+        for e in events:
+            out.setdefault((season, str(e["id"])), kickoff(e["deadline_time"]))
+
+    # Check: the deadline from the kickoffs (the first kickoff - 90 minutes) against the real one.
     first = {}
     for f in fixtures:
         key = (f["season"], f["gw"])
         first[key] = min(first.get(key, f["kickoff"]), f["kickoff"])
-    out = {key: t - DEADLINE for key, t in first.items()}
-
-    # Check: the FPL API deadlines of the current season.
-    with open(os.path.join(fpl_folder(), "bootstrap-static.json"), encoding="utf-8") as f:
-        events = json.load(f)["events"]
-    diff = [e["id"] for e in events if (CURRENT, str(e["id"])) in out
-            and kickoff(e["deadline_time"]) != out[(CURRENT, str(e["id"]))]]
-    print(f"{CURRENT}: {len(diff)} gameweeks have a deadline that is not the same as in the FPL API: {diff}")
-    return out
+    missing = sorted(key for key in first if key not in out)
+    if missing:
+        raise ValueError(f"no FPL deadline for {missing}")
+    moved = sorted(key for key, t in first.items() if abs(t - DEADLINE - out[key]) > timedelta(minutes=1))
+    print(f"Gameweeks where the real deadline is not the first kickoff - 90 minutes: {len(moved)}")
+    for key in moved:
+        print(f"  {key[0]} GW{key[1]}: real {out[key]:%Y-%m-%d %H:%M}, from the kickoffs {first[key] - DEADLINE:%Y-%m-%d %H:%M}")
+    return {key: out[key] for key in first}
 
 
 def team_features(league, strength, odds, season, fixture, team, opponent, home, start, deadline):
@@ -699,9 +800,11 @@ def main():
         r["team"], r["opponent"] = TEAM_NAMES[r["team"]], TEAM_NAMES[r["opponent"]]
         r["start"] = kickoff(r["kickoff_time"])
         r["points"] = adjusted_points(r)
-    fixtures = [{"season": r["season"], "fixture": r["fpl_fixture"], "gw": r["gw"],
-                 "home": TEAM_NAMES[r["home"]], "away": TEAM_NAMES[r["away"]], "kickoff": kickoff(r["kickoff"])}
-                for r in read_csv(os.path.join(OUT, "match_ids.csv")) if r["kickoff"]]
+    all_fixtures = [{"season": r["season"], "fixture": r["fpl_fixture"], "gw": r["gw"],
+                     "home": TEAM_NAMES[r["home"]], "away": TEAM_NAMES[r["away"]],
+                     "kickoff": kickoff(r["kickoff"]) if r["kickoff"] else None}
+                    for r in read_csv(os.path.join(OUT, "match_ids.csv"))]
+    fixtures = [f for f in all_fixtures if f["kickoff"]]
     odds = {(r["season"], r["fpl_fixture"]): market(r) for r in read_csv(os.path.join(OUT, "odds.csv"))}
     # The kickoff of each fixture from match_ids.csv. A few kickoffs in players.csv are different.
     starts = {(f["season"], f["fixture"]): f["kickoff"] for f in fixtures}
@@ -725,11 +828,17 @@ def main():
         high[season] = max(sum(owners[(season, gw)].values()) / SQUAD_SIZE, high.get(season, 0))
         managers[(season, gw)] = high[season]
 
-    # The double gameweeks: the order of the fixtures of a team in a gameweek.
-    gw_fixtures = defaultdict(list)
-    for f in fixtures:
-        for team in (f["home"], f["away"]):
-            gw_fixtures[(f["season"], f["gw"], team)].append((f["kickoff"], f["fixture"]))
+    # The final fixture list of each season, and the old lists (for the fixtures known at each deadline).
+    final, teams_of, copies_of = defaultdict(dict), defaultdict(dict), {}
+    for f in all_fixtures:
+        final[f["season"]][f["fixture"]] = (int(f["gw"]) if f["gw"] else None, f["kickoff"])
+        teams_of[f["season"]][f["fixture"]] = (f["home"], f["away"])
+    for season in final:
+        _, fpl_fixtures = fpl_data(season)
+        ids = {str(fx["id"]): (str(fx["team_h"]), str(fx["team_a"])) for fx in fpl_fixtures}
+        if ids.keys() != final[season].keys():
+            raise ValueError(f"{season}: match_ids.csv and the FPL fixtures do not have the same fixtures")
+        copies_of[season] = fixture_copies(season, ids)
 
     matches, championship = league_matches(), second_matches()
     teams = league_teams(matches + fixtures)
@@ -740,7 +849,7 @@ def main():
         for t in teams[s]:
             divisions[s][t] = 1
     league, pyramid, strength = League(teams), PyramidElo(divisions), TeamStrength(matches, teams)
-    events = schedule(fixtures)
+    cup_events = cup_schedule(fixtures)
     times = deadlines(fixtures)
     copies = news_copies()
 
@@ -762,6 +871,7 @@ def main():
     news_rows = defaultdict(Counter)
     first_news_gw = {}
     q = no_fotmob = 0
+    postponed = defaultdict(list)  # the gameweeks of the matches that were moved after the deadline
     for key in sorted(by_gw, key=lambda k: times[k]):
         deadline = times[key]
         season = key[0]
@@ -781,6 +891,20 @@ def main():
         pyramid.start(season)
         strength.fit(deadline)
 
+        # The league matches as known at the deadline, and the events of each team for the rest days.
+        known = league_known(final[season], copies_of[season], teams_of[season], int(key[1]), deadline)
+        events, this_gw = defaultdict(list), defaultdict(list)
+        for f, (g, t) in known.items():
+            if g == int(key[1]) and final[season][f][0] != g:
+                postponed[season].append(g)
+            for team in teams_of[season][f]:
+                events[team].append((t, False))
+                if g == int(key[1]):
+                    this_gw[team].append((t, f))
+        for team, cups in cup_events.items():
+            events[team] += [(t, True) for t, known_at in cups if known_at <= deadline]
+        for team in events:
+            events[team].sort()
         cache = {}
         for r in by_gw[key]:
             if r["start"] < deadline:
@@ -789,15 +913,15 @@ def main():
             ck = (r["fixture"], r["team"])
             if ck not in cache:
                 start = starts[(season, r["fixture"])]
-                facts = schedule_facts(events, r["team"], start, deadline)
-                order = sorted(gw_fixtures[(season, r["gw"], r["team"])])
+                facts = schedule_facts(events[r["team"]], start)
+                order = sorted(this_gw[r["team"]])
                 cache[ck] = {**team_features(league, strength, odds, season, r["fixture"],
                                              r["team"], r["opponent"], home, start, deadline),
                              "pyr_elo_diff": pyramid.ratings[r["team"]] - pyramid.ratings[r["opponent"]],
                              "m_rest_days": facts["rest"], "m_games_14d": facts["busy"],
                              "m_cup_before": facts["cup_before"], "m_cup_after": facts["cup_after"],
                              "m_days_to_next": facts["next"],
-                             "o_rest_days": schedule_facts(events, r["opponent"], start, deadline)["rest"],
+                             "o_rest_days": schedule_facts(events[r["opponent"]], start)["rest"],
                              "m_dgw": 0 if len(order) == 1 else 1 + [f for _, f in order].index(r["fixture"])}
             row = {c: r[c] for c in IDS if c != "news_chance"}
             row["news_chance"] = news_chance(copies, season, r["code"], deadline)
@@ -834,6 +958,8 @@ def main():
         counts = {s: empty[s][col] for s in SEASONS}
         if any(counts.values()):
             print(f"  {col:18} empty: {counts}")
+    print("Matches of a gameweek at the deadline that were moved after it (no rows), by gameweek:",
+          {s: dict(Counter(g)) for s, g in postponed.items()})
     for season in NEWS:
         counts = news_rows[season]
         print(f"Injury news {season}: {counts['all']} of {season_rows[season]} rows, "
