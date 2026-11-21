@@ -2,11 +2,16 @@
 
 Usage:
   .venv/bin/python src/next_features.py
+  .venv/bin/python src/next_features.py --final   2020-21 to 2026-27 -> FINAL_PKL (src/final_test.py only)
 
 Builds data/processed/next_features.pkl aligned 1-to-1 with features.csv rows
 (2020-21 to 2025-26 only; 2026-27 is locked and never read here).
+--final (the final test only) also reads 2026-27 and writes data/processed/next_features_final.pkl.
+It needs data/processed/fplcache_features_final.csv (fplcache_features.py --final). The 2020-21 to
+2025-26 rows must be the same as in next_features.pkl, else the script stops.
 Every feature uses only data available strictly before the gameweek deadline.
 """
+import argparse
 import csv
 import glob
 import gzip
@@ -25,6 +30,7 @@ from scipy.optimize import minimize
 import build
 import features
 import fetch
+import fplcache_features
 import model
 from fplcache_features import FILE as FC_FILE
 from fplcache_features import KEY as NEWS_KEY
@@ -36,6 +42,27 @@ ROOT = Path(model.ROOT)
 OUT_PKL = ROOT / "data" / "processed" / "next_features.pkl"
 TM_DIR = ROOT / "data" / "raw" / "transfermarkt"
 SEASONS = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
+FINAL_PKL = ROOT / "data" / "processed" / "next_features_final.pkl"  # --final only
+FINAL_SEASON = "2026-27"
+# The football-data E0.csv columns of FINAL_SEASON -> the footP leagues_raw.csv columns (the same source).
+E0_ODDS = {
+    "avg_open_home_odds": "AvgH", "avg_open_draw_odds": "AvgD", "avg_open_away_odds": "AvgA",
+    "avg_open_over25_odds": "Avg>2.5", "avg_open_under25_odds": "Avg<2.5",
+    "b365_open_home_odds": "B365H", "b365_open_draw_odds": "B365D", "b365_open_away_odds": "B365A",
+    "b365_open_over25_odds": "B365>2.5", "b365_open_under25_odds": "B365<2.5",
+    "ah_open_line": "AHh", "avg_open_ah_home_odds": "AvgAHH", "avg_open_ah_away_odds": "AvgAHA",
+    "b365_open_ah_home_odds": "B365AHH", "b365_open_ah_away_odds": "B365AHA",
+}
+
+
+def use_final():
+    """Include 2026-27, read fplcache_features_final.csv and write FINAL_PKL (the final test only).
+
+    next_features.pkl and the normal runs do not change.
+    """
+    global SEASONS, OUT_PKL, NEWS_FILE
+    SEASONS = [*SEASONS, FINAL_SEASON] if FINAL_SEASON not in SEASONS else SEASONS
+    OUT_PKL, NEWS_FILE = FINAL_PKL, fplcache_features.FINAL_OUTPUT
 
 MATCH_KEY = ["season", "fixture"]
 ROW_KEY = [*MATCH_KEY, "element"]
@@ -263,6 +290,15 @@ def load_opening_dc_odds(fixtures, deadlines):
             home = features.fd_team(r["home_team_name"])
             away = features.fd_team(r["away_team_name"])
             raw_odds[(season, home, away)] = r
+    if FINAL_SEASON in SEASONS:
+        # 2026-27 is not in footP: read the newest football-data E0.csv (the same source and the same sign of AHh).
+        path = build.latest(str(ROOT / "data" / "raw" / "football_data" / FINAL_SEASON / "*" / "E0.csv"))
+        with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
+            for r in csv.DictReader(f):
+                if r.get("HomeTeam"):
+                    row = {ours: r.get(theirs, "") for ours, theirs in E0_ODDS.items()}
+                    raw_odds[(FINAL_SEASON, features.fd_team(r["HomeTeam"].strip()),
+                              features.fd_team(r["AwayTeam"].strip()))] = row
 
     def get_probs(row, keys):
         for prefix in ("avg_open", "b365_open"):
@@ -1273,13 +1309,24 @@ def make(data):
 
 
 def main():
-    # Load strictly 2020-21..2025-26 rows (never touches 2026-27)
+    parser = argparse.ArgumentParser(description="Make the v4 extra inputs.")
+    parser.add_argument("--final", action="store_true", help="include 2026-27 (the final test only)")
+    final = parser.parse_args().final
+    if final:
+        use_final()
+    # Load strictly 2020-21..2025-26 rows (never touches 2026-27), or with --final also 2026-27
     data = pd.read_csv(model.FEATURES, low_memory=False)
     data = data.loc[data["season"].isin(SEASONS)].copy()
     data = data.loc[~((data["season"] == model.TRAIN[0]) & (data["gw"] <= model.SKIP_GWS))].reset_index(drop=True)
     print(f"Building next_features for {len(data)} rows ({sorted(data['season'].unique())})...", flush=True)
     extra = make(data)
     out = pd.concat([data[["season", "gw", "fixture", "element"]].reset_index(drop=True), extra.reset_index(drop=True)], axis=1)
+    if final:
+        # 2026-27 must change nothing in the earlier rows (no leak back in time).
+        normal = ROOT / "data" / "processed" / "next_features.pkl"
+        old = out.loc[out["season"] != FINAL_SEASON].reset_index(drop=True)
+        pd.testing.assert_frame_equal(old, pd.read_pickle(normal))
+        print(f"The 2020-21..2025-26 rows are the same as in {normal}")
     out.to_pickle(OUT_PKL)
     print(f"Saved {OUT_PKL} ({len(out)} rows, {len(extra.columns)} extra features).")
 

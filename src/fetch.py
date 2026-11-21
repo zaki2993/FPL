@@ -5,6 +5,8 @@ Usage:
   python src/fetch.py --limit 5    download only 5 match pages (a test)
   python src/fetch.py --check      count the saved files, download nothing
   python src/fetch.py --fplcache   download only the FPL news copies
+  python src/fetch.py --fplcache --final   download only the 2026/27 copies of the played gameweeks
+                                   (for src/final_test.py only)
 
 The script saves each file one time and never writes over a saved file.
 When you stop and start it again, it continues from the last saved file.
@@ -30,7 +32,9 @@ the name. The copy has the injury news, the status, the set-piece takers and ep_
 The script checks that the copy shows the same gameweek as the next one, and that it
 is before the FPL deadline in the copy. When a kickoff moved later, the deadline from
 the kickoffs is too late: the script then takes an older copy.
-2020/21 has copies only from about GW30. 2026/27 is not downloaded (the final test).
+2020/21 has copies only from about GW30. 2026/27 is not downloaded (the final test),
+except with --final: then only the finished gameweeks of 2026/27, with the real deadlines
+of the newest saved FPL API copy.
 
 The old fixture lists come from the history of the vaastav project: one copy of
 fixtures.csv for each commit that changed it (about one each gameweek). The name of
@@ -333,7 +337,18 @@ def fplcache_saved(season, gw):
 
 
 def fplcache_deadlines(season):
-    """{gameweek: the deadline} from the vaastav fixtures of the season (check_fplcache checks the real one)."""
+    """{gameweek: the deadline} from the vaastav fixtures of the season (check_fplcache checks the real one).
+
+    The current season: the real deadlines of the finished gameweeks, from the newest saved FPL API copy.
+    """
+    if season == CURRENT:
+        files = sorted(glob.glob(os.path.join(RAW, "fpl_api", CURRENT, "*", "bootstrap-static.json")))
+        if not files:
+            raise FileNotFoundError(f"no FPL API copy for {CURRENT}: run fetch.py first")
+        with open(files[-1], encoding="utf-8") as f:
+            events = json.load(f)["events"]
+        return {int(e["id"]): datetime.fromisoformat(e["deadline_time"].replace("Z", "+00:00"))
+                for e in events if e.get("finished")}
     first = {}
     with open(vaastav_path(season, "fixtures.csv"), newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -377,10 +392,10 @@ def check_fplcache(data, gw, taken):
     return None
 
 
-def fetch_fplcache():
-    """Save the last copy before the deadline, for each gameweek of the old seasons."""
+def fetch_fplcache(seasons=FPLCACHE_SEASONS):
+    """Save the last copy before the deadline, for each gameweek of the seasons (default: the old seasons)."""
     todo = []
-    for season in FPLCACHE_SEASONS:
+    for season in seasons:
         for gw, deadline in sorted(fplcache_deadlines(season).items()):
             if not fplcache_saved(season, gw):
                 todo.append((season, gw, deadline))
@@ -530,6 +545,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="count the saved files only")
     parser.add_argument("--fplcache", action="store_true", help="download only the FPL news copies")
     parser.add_argument("--history", action="store_true", help="download only the old fixture lists")
+    parser.add_argument("--final", action="store_true",
+                        help="with --fplcache: only the finished gameweeks of 2026/27 (the final test)")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be 1 or more")
@@ -537,8 +554,10 @@ def main():
     if args.check:
         check()
         return
+    if args.final and not args.fplcache:
+        parser.error("--final works only with --fplcache")
     if args.fplcache:
-        fetch_fplcache()
+        fetch_fplcache([CURRENT] if args.final else FPLCACHE_SEASONS)
         check()
         return
     if args.history:

@@ -2,6 +2,7 @@
 
 Usage:
   .venv/bin/python src/fplcache_features.py
+  .venv/bin/python src/fplcache_features.py --final   2020/21 to 2026/27, to FINAL_OUTPUT (src/final_test.py only)
 
 For each gameweek, fetch.py saved the last FPL copy before the deadline. This
 script reads the copies and makes the inputs for each row of features.csv
@@ -33,7 +34,10 @@ the deadline is not used (the same rule as the news in features.py).
 Output:
   data/processed/fplcache_features.csv   key: season, gw, fixture, element
                                          (fc_snapshot = the time of the copy, UTC. It is not an input.)
+  data/processed/fplcache_features_final.csv   (--final) the same, with 2026/27. The rows of 2020/21 to
+                                         2025/26 must be the same as in fplcache_features.csv.
 """
+import argparse
 import glob
 import json
 import lzma
@@ -48,8 +52,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "raw", "fplcache")
 OUT = os.path.join(ROOT, "data", "processed")
 OUTPUT = os.path.join(OUT, "fplcache_features.csv")
+FINAL_OUTPUT = os.path.join(OUT, "fplcache_features_final.csv")
 
 SEASONS = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]  # not 2026/27
+FINAL_SEASONS = [*SEASONS, "2026-27"]  # --final only
 DEADLINE = timedelta(minutes=90)  # the deadline is 90 minutes before the first kickoff (as in features.py)
 MAX_AGE = timedelta(days=3)  # a copy that is older than 3 days at the deadline is not used
 STATUS = ["a", "d", "i", "s", "u", "n"]
@@ -106,7 +112,17 @@ def read_copies(deadline):
     return pd.DataFrame(rows), pd.DataFrame(times)
 
 
+def use_final():
+    """Include 2026/27 and write FINAL_OUTPUT (the final test only). fplcache_features.csv does not change."""
+    global SEASONS, OUTPUT
+    SEASONS, OUTPUT = FINAL_SEASONS, FINAL_OUTPUT
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Make the FPL news inputs from the fplcache copies.")
+    parser.add_argument("--final", action="store_true", help="include 2026/27 (the final test only)")
+    if parser.parse_args().final:
+        use_final()
     deadline, matches = deadlines_and_matches()
     copies, times = read_copies(deadline)
     if copies.empty:
@@ -164,6 +180,13 @@ def main():
               f"club with 2 matches {mean_ep[True]:.2f} (ratio {mean_ep[True] / mean_ep[False]:.2f})")
     out.to_csv(OUTPUT, index=False)
     print(f"Saved {OUTPUT} ({len(out)} rows)")
+    if OUTPUT == FINAL_OUTPUT:
+        # The old seasons must be the same as in the normal file (2026/27 changes nothing before it).
+        normal = os.path.join(OUT, "fplcache_features.csv")
+        final = pd.read_csv(OUTPUT, low_memory=False)
+        final = final[final["season"] != "2026-27"].reset_index(drop=True)
+        pd.testing.assert_frame_equal(final, pd.read_csv(normal, low_memory=False))
+        print(f"The 2020/21-2025/26 rows are the same as in {normal}")
 
     # The coverage of each season.
     print("\nCoverage (the share of the rows of the season with a value):")
