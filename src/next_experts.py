@@ -52,8 +52,6 @@ CURATED_EXTRA_COLS = [
     # Dixon-Coles + Asian Handicap opening market
     "mkt_dc_attack", "mkt_dc_against", "mkt_dc_cs", "mkt_dc_conc_pairs",
     "mkt_ah_team", "mkt_has_odds", "best_attack", "best_against",
-    # Transfermarkt causal player valuations & physical profile
-    "tm_log_val", "tm_val_chg_1y", "tm_age", "tm_height",
     # Coach, formation, and player tactical role
     "backline", "team_coach_n", "matches_with_backline",
     "role_depth", "role_width", "role_wide",
@@ -108,7 +106,6 @@ CURATED_EXTRA_COLS = [
     "week_rank_transfers_relative", "role_rank_transfers_relative",
     "role_rank_talent20_cbit", "role_rank_talent20_ex_bps",
     "role_rank_role_depth", "role_rank_role_wide",
-    "role_rank_tm_val", "team_rank_tm_val",
     "role_missing_starts", "team_missing_xg_share", "team_missing_xa_share",
     "opp_missing_xg_share", "opp_missing_starts",
     "opp_work", "home_work", "match_set_threat", "match_save_env", "match_field_tilt_def",
@@ -620,7 +617,7 @@ PARAMETRIC_COLS = [
     "fc_chance", "fc_ep_next", "fc_form", "fc_cost_change_start",
     "fc_news_suspended", "fc_days_to_back",
     # Core market / quality
-    "m_price", "m_ownership", "price_change_season", "tm_log_val", "role_rank_tm_val",
+    "m_price", "m_ownership", "price_change_season",
     "best_attack", "best_against", "mkt_dc_cs", "mkt_ah_team",
     # Core talent & matchup
     "p_pts_6", "p_rating_10", "shrunk_match_xg", "shrunk_match_xa",
