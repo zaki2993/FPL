@@ -95,12 +95,11 @@ KICKOFF_DIFF = 3600  # seconds. Print a check line if the 2 kickoff times differ
 
 # The odds of the old seasons: the footP project (football-data.co.uk odds, 5 leagues).
 def source(path):
-    """A file of a cloned project: in data/raw/ if it is there, else in ~/projects/ (the old place).
+    """The place of a file of a cloned project (footP, AIrsenal): data/raw/<path>.
 
-    The check is for each file, so a part clone in data/raw/ does not hide a full clone in ~/projects/.
+    The file can be missing. Then the code that reads it fails, and live.py shows the fix first.
     """
-    local = os.path.join(RAW, path)
-    return local if os.path.isfile(local) else os.path.join(os.path.expanduser("~/projects"), path)
+    return os.path.join(RAW, path)
 
 
 FOOTP = os.path.join("footP", "extend_leagues")

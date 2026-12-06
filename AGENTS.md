@@ -7,7 +7,7 @@ Then it chooses the best Fantasy Premier League (FPL) team.
 
 ## Architecture
 
-The project has 5 parts. Each part uses the output of the part before it.
+The project has 6 parts. Each part uses the output of the part before it.
 
 ```
 1. fetch     download the raw data            -> data/raw/
@@ -15,6 +15,7 @@ The project has 5 parts. Each part uses the output of the part before it.
 3. features  make the model inputs            -> data/processed/features.csv
 4. model     predict the points of each player -> models/
 5. optimize  choose the best team             -> team for the next gameweek
+6. live      predict the coming gameweeks     -> docs/ (the public site)
 ```
 
 ## Data sources
@@ -24,17 +25,19 @@ The project has 5 parts. Each part uses the output of the part before it.
 | FotMob match pages (`https://www.fotmob.com/match/{id}`) | Match stats for each player: minutes, goals, assists, xG, xA, shots, tackles, saves, cards and more |
 | vaastav FPL data (`https://github.com/vaastav/Fantasy-Premier-League`) | FPL data for each player and gameweek: FPL points, price, position, bonus, ownership |
 | FPL API (`https://fantasy.premierleague.com/api/`) | The same FPL data, for the current season only. vaastav is often behind, so 2026/27 uses this |
+| football-data.co.uk (`E0.csv`) | The betting odds of the current season. The older seasons are in footP |
 | AIrsenal (`https://github.com/alan-turing-institute/AIrsenal`) | The FPL injury news ("chance of playing") of each day, for 2025/26 (from GW4) and 2026/27 |
 | fplcache (`https://github.com/Randdalf/fplcache`) | Copies of the FPL API before each deadline, from 2021: injury news, status, set-piece takers, ep_next, the real deadlines |
 | vaastav git history (`fetch.py --history`) | The old copies of `fixtures.csv`: the fixture list as known at each deadline |
 
 Clone AIrsenal into `data/raw/AIrsenal` for the daily injury news files.
 Clone footP (`https://github.com/zaki2993/footP`) into `data/raw/footP` for the historical odds and fixtures.
-The scripts also accept the existing clones in `~/projects/`.
+The scripts read these clones only from `data/raw/`. They use three footP files:
+`extend_leagues/leagues_raw.csv`, `other_matches.csv` and `second_divisions.csv`.
 
 - League: Premier League only (FotMob id 47).
 - Seasons: 2020/21 to 2026/27.
-- The rows come from vaastav: one row for each player in each gameweek. The FotMob stats are added to these rows.
+- The rows come from vaastav (the FPL API for 2026/27): one row for each player in each fixture. The FotMob stats are added to these rows.
 - The build step joins the two sources with a table of player IDs, not with names.
 
 ## Seasons
@@ -42,7 +45,7 @@ The scripts also accept the existing clones in `~/projects/`.
 | Seasons | Use |
 |---|---|
 | 2020/21 to 2024/25 | Training |
-| 2025/26 | Validation (choose the model settings) |
+| 2025/26 | Validation (choose the model settings). `next_model.py --train` also trains the production model on it |
 | 2026/27 | Final test. Do not use it to train or to choose settings |
 
 ## Rules
@@ -51,6 +54,11 @@ The scripts also accept the existing clones in `~/projects/`.
 - Save FotMob pages as `.json.gz`.
 - Features use only data from before the FPL deadline of the gameweek (the real deadline, and the
   fixture list as known at the deadline, not the final one).
+- Known limits of the past-season features. A live run uses the fixture list of the snapshot.
+  - For a match of the gameweek itself, the kickoff time is the final time. It can change after the
+    deadline (largest known case: 30 minutes, 2023/24 GW1). The cup matches also use their final times.
+  - The time when football-data took the opening odds is an estimate (Friday or Tuesday: 12:00 UTC in
+    `features.py`, 17:00 UTC in `next_features.py`). The 17:00 cutoff is not proven yet.
 - An empty xG or xA value from FotMob means 0. The player had no shot or chance.
 - Wait 1 second between requests to a website.
 - Do not add new dependencies without asking.
@@ -69,10 +77,25 @@ data/raw/vaastav/   vaastav CSV files, never changed
 data/raw/fpl_api/   FPL API data of the current season, one copy each day
 data/raw/fplcache/  fplcache copies, one for each gameweek (fetch.py --fplcache)
 data/raw/vaastav_history/  old fixture lists, one for each vaastav commit (fetch.py --history)
+data/raw/footP/     clone of footP: old odds, cup lists, second divisions
+data/raw/AIrsenal/  clone of AIrsenal: daily injury news
 data/processed/     tables made from the raw data
 src/                scripts, one script for each part
 models/             saved models
+docs/               the public site (GitHub Pages): predictions, best team, track record
 ```
+
+## Live run (src/live.py)
+
+`python src/live.py` predicts the next 5 gameweeks and chooses the best team. It writes `docs/`.
+GitHub Pages serves `docs/` as the public site.
+
+- Run it each week before the FPL deadline. Then commit `docs/` and push.
+- Only a live run writes `docs/history/` (one copy of each published team) and `docs/track.json`.
+- `--snapshot DATE` replays a saved snapshot. `--out-dir DIR` makes a dry run when DIR is outside `docs/`
+  (a folder inside `docs/` is refused). Neither changes `docs/`.
+- A first run needs the raw data, the footP files and a trained model. They are not in git.
+  `live.py` shows which file is missing and the command that makes it.
 
 ## Test a change (src/evaluate.py)
 
@@ -101,9 +124,10 @@ closest), X24 24 extra inputs, the market team-goals model (branch market-model)
 The v4 model (`src/next_model.py`, "bsl" = the baseline + a scoring model + a line-up model):
 +2.36 points a gameweek on 2022/23-2025/26 (2 SE 1.43), +3.32 on 2021/22 (a fresh check, 2 SE
 1.66). Its inputs are in `data/processed/next_features.pkl` (`src/next_features.py`).
-Open before live use: FotMob pages are saved 3 days after a match (the live inputs miss the
-newest matches); prove the times of the odds (17:00 cutoff) and of the Transfermarkt position
-and height.
+Only the expert `xgb` needs XGBoost (`--subset` with `xgb`; `pip install xgboost-cpu`). It is not in
+`requirements.txt`: the default stack, training and live runs do not need it.
+Known limits of the live run: FotMob pages are saved 3 days after a match, so the live inputs miss the
+newest matches (`live.py` prints a warning). Not proven yet: the times of the odds (17:00 cutoff).
 
 ## Chip timing (src/chip_test.py)
 
@@ -119,8 +143,8 @@ fixture history (2026-11-19): it can now use the fixture list as known at each d
 | 2024/25 | 31 | 40 | 49 | 106 |
 | 2025/26 (not deciding) | 39 | 49 | 83 | 123 |
 
-Next: the live path (predictions for the coming gameweeks, with the fixture list at the
-deadline) and the chip rule in it. The Wildcard timing is not tested yet.
+The live path exists (`src/live.py`: predictions for the coming gameweeks, with the fixture list at the
+deadline). It does not use the chip rule yet. The Wildcard timing is not tested yet.
 
 ## Environment
 
