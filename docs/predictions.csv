@@ -1,0 +1,680 @@
+code,element,name,full_name,club,club_short,position,price,status,chance,news,buyable,next_gw,run_id,pred_0,opp_0,pred_1,opp_1,pred_2,opp_2,pred_3,opp_3,pred_4,opp_4,pred_3gw,pred_5gw
+223094,411,Haaland,Erling Haaland,Man City,MCI,FWD,15.7,a,100,,True,15,fa98a860ed64,6.04,CHE (H),6.17,HUL (H),5.57,NEW (A),5.53,EVE (A),6.02,TOT (H),17.79,29.33
+201666,453,Barnes,Harvey Barnes,Newcastle,NEW,MID,6.4,a,100,,True,15,fa98a860ed64,5.81,IPS (A),4.55,BRE (A),4.5,MCI (H),5.01,NFO (H),4.39,CHE (A),14.86,24.26
+141746,426,B.Fernandes,Bruno Borges Fernandes,Man Utd,MUN,MID,11.6,a,100,,True,15,fa98a860ed64,5.22,CRY (A),4.05,ARS (A),5.39,NFO (H),5.45,SUN (H),4.64,BHA (A),14.66,24.74
+60307,124,Groß,Pascal Groß,Brighton,BHA,MID,6.4,a,100,,True,15,fa98a860ed64,5.12,EVE (H),5.72,IPS (H),4.74,FUL (A),4.61,TOT (A),5.33,MUN (H),15.59,25.53
+219168,379,Isak,Alexander Isak,Liverpool,LIV,FWD,9.5,a,100,,True,15,fa98a860ed64,4.88,LEE (H),4.73,TOT (H),4.49,HUL (A),4.32,AVL (A),4.98,COV (H),14.1,23.4
+222531,480,Gibbs-White,Morgan Gibbs-White,Nott'm Forest,NFO,MID,7.9,a,100,,True,15,fa98a860ed64,4.74,SUN (A),5.38,EVE (H),4.96,MUN (A),4.69,NEW (A),5.11,FUL (H),15.08,24.88
+494595,366,Wirtz,Florian Wirtz,Liverpool,LIV,MID,7.9,a,100,,True,15,fa98a860ed64,4.69,LEE (H),4.77,TOT (H),4.69,HUL (A),4.48,AVL (A),5.2,COV (H),14.14,23.82
+226597,4,Gabriel,Gabriel dos Santos Magalhães,Arsenal,ARS,DEF,8.2,a,100,,True,15,fa98a860ed64,4.65,BOU (H),4.64,MUN (H),4.54,CRY (A),4.4,FUL (A),5.07,IPS (H),13.84,23.31
+424876,368,Szoboszlai,Dominik Szoboszlai,Liverpool,LIV,MID,6.9,a,100,,True,15,fa98a860ed64,4.58,LEE (H),4.59,TOT (H),4.57,HUL (A),4.36,AVL (A),4.91,COV (H),13.75,23.01
+97032,356,Virgil,Virgil van Dijk,Liverpool,LIV,DEF,6.5,a,100,,True,15,fa98a860ed64,4.51,LEE (H),4.6,TOT (H),4.79,HUL (A),4.34,AVL (A),5.0,COV (H),13.89,23.23
+480457,183,Rudoni,Jack Rudoni,Coventry City,COV,MID,5.1,a,100,,True,15,fa98a860ed64,4.29,AVL (H),3.74,BOU (A),4.1,CHE (H),4.15,BRE (H),3.55,LIV (A),12.14,19.83
+465642,445,Thiaw,Malick Thiaw,Newcastle,NEW,DEF,4.9,a,100,,True,15,fa98a860ed64,4.28,IPS (A),3.39,BRE (A),3.36,MCI (H),3.88,NFO (H),3.19,CHE (A),11.02,18.09
+465730,115,De Cuyper,Maxim De Cuyper,Brighton,BHA,DEF,5.7,a,100,,True,15,fa98a860ed64,4.23,EVE (H),4.76,IPS (H),3.74,FUL (A),3.45,TOT (A),4.26,MUN (H),12.73,20.44
+487838,449,Hall,Lewis Hall,Newcastle,NEW,DEF,5.2,a,100,,True,15,fa98a860ed64,4.21,IPS (A),3.24,BRE (A),3.27,MCI (H),3.8,NFO (H),3.07,CHE (A),10.72,17.59
+606702,362,Jacquet,Jeremy Jacquet,Liverpool,LIV,DEF,5.2,a,100,,True,15,fa98a860ed64,4.18,LEE (H),4.28,TOT (H),4.43,HUL (A),4.01,AVL (A),4.58,COV (H),12.89,21.48
+610799,504,Vuskovic,Luka Vušković,Brighton,BHA,DEF,5.4,a,100,,True,15,fa98a860ed64,4.09,EVE (H),4.45,IPS (H),3.83,FUL (A),3.74,TOT (A),3.93,MUN (H),12.38,20.05
+154561,1,Raya,David Raya Martín,Arsenal,ARS,GK,6.2,a,100,,True,15,fa98a860ed64,4.09,BOU (H),4.14,MUN (H),4.11,CRY (A),4.09,FUL (A),4.58,IPS (H),12.34,21.01
+177815,346,Calvert-Lewin,Dominic Calvert-Lewin,Leeds,LEE,FWD,6.2,a,100,,True,15,fa98a860ed64,4.06,LIV (A),4.89,FUL (H),4.49,AVL (A),4.49,HUL (A),4.84,EVE (H),13.43,22.75
+469142,112,Van Hecke,Jan Paul van Hecke,Spurs,TOT,DEF,5.3,a,100,,True,15,fa98a860ed64,4.06,HUL (A),3.08,LIV (A),3.72,BOU (H),3.68,BHA (H),3.15,MCI (A),10.87,17.7
+184029,15,Ødegaard,Martin Ødegaard,Arsenal,ARS,MID,6.6,a,100,,True,15,fa98a860ed64,4.05,BOU (H),4.27,MUN (H),3.94,CRY (A),3.64,FUL (A),4.52,IPS (H),12.25,20.42
+200834,533,Mukiele,Nordi Mukiele,Sunderland,SUN,DEF,5.3,a,100,,True,15,fa98a860ed64,4.02,NFO (H),4.18,CRY (H),3.82,EVE (A),3.5,MUN (A),4.41,HUL (H),12.02,19.93
+448047,155,Enzo,Enzo Fernández,Man City,MCI,MID,6.8,a,100,,True,15,fa98a860ed64,3.99,CHE (H),4.22,HUL (H),3.82,NEW (A),3.75,EVE (A),3.97,TOT (H),12.03,19.75
+169432,295,McBurnie,Oli McBurnie,Hull City,HUL,FWD,5.6,a,100,,True,15,fa98a860ed64,3.98,TOT (H),3.34,MCI (A),3.63,LIV (H),3.77,LEE (H),3.66,SUN (A),10.95,18.38
+215379,481,Anderson,Elliot Anderson,Man City,MCI,MID,6.2,a,100,,True,15,fa98a860ed64,3.94,CHE (H),4.05,HUL (H),3.85,NEW (A),3.87,EVE (A),3.99,TOT (H),11.84,19.71
+489639,109,Verbruggen,Bart Verbruggen,Brighton,BHA,GK,4.8,a,100,,True,15,fa98a860ed64,3.93,EVE (H),4.15,IPS (H),3.66,FUL (A),3.52,TOT (A),3.73,MUN (H),11.73,18.98
+575476,472,Murillo,Murillo Costa dos Santos,Nott'm Forest,NFO,DEF,5.5,a,100,,True,15,fa98a860ed64,3.9,SUN (A),4.31,EVE (H),3.63,MUN (A),3.64,NEW (A),4.2,FUL (H),11.84,19.68
+122806,45,McGinn,John McGinn,Aston Villa,AVL,MID,5.5,a,100,,True,15,fa98a860ed64,3.83,COV (A),3.39,CHE (A),3.53,LEE (H),3.43,LIV (H),3.3,BOU (A),10.76,17.49
+244850,40,Rogers,Morgan Rogers,Chelsea,CHE,MID,8.0,a,100,,True,15,fa98a860ed64,3.82,MCI (A),4.78,AVL (H),4.62,COV (A),5.14,IPS (A),4.69,NEW (H),13.22,23.05
+244851,154,Palmer,Cole Palmer,Chelsea,CHE,MID,9.5,a,100,,True,15,fa98a860ed64,3.81,MCI (A),4.83,AVL (H),4.6,COV (A),5.04,IPS (A),4.73,NEW (H),13.24,23.02
+204936,384,Donnarumma,Gianluigi Donnarumma,Man City,MCI,GK,5.4,a,100,,True,15,fa98a860ed64,3.79,CHE (H),4.2,HUL (H),3.7,NEW (A),3.9,EVE (A),3.95,TOT (H),11.69,19.54
+470551,567,Horníček,Lukás Hornícek,Newcastle,NEW,GK,5.0,a,100,,True,15,fa98a860ed64,3.78,IPS (A),3.13,BRE (A),3.18,MCI (H),3.57,NFO (H),3.08,CHE (A),10.09,16.74
+474120,591,Enciso,Julio Enciso,Ipswich Town,IPS,MID,5.5,a,100,,True,15,fa98a860ed64,3.73,NEW (H),3.42,BHA (A),3.75,BRE (H),3.64,CHE (H),2.86,ARS (A),10.89,17.4
+116535,350,A.Becker,Alisson Becker,Liverpool,LIV,GK,5.5,a,100,,True,15,fa98a860ed64,3.72,LEE (H),3.82,TOT (H),3.99,HUL (A),3.64,AVL (A),4.21,COV (H),11.52,19.37
+514254,127,Gomez,Diego Gómez Amarilla,Brighton,BHA,MID,5.1,a,100,,True,15,fa98a860ed64,3.71,EVE (H),4.17,IPS (H),3.48,FUL (A),3.33,TOT (A),3.86,MUN (H),11.36,18.55
+78916,448,Burn,Dan Burn,Newcastle,NEW,DEF,4.8,a,100,,True,15,fa98a860ed64,3.7,IPS (A),3.0,BRE (A),2.99,MCI (H),3.31,NFO (H),2.76,CHE (A),9.69,15.76
+517052,166,N.Jackson,Nicolas Jackson,Aston Villa,AVL,FWD,7.2,a,100,,True,15,fa98a860ed64,3.68,COV (A),3.23,CHE (A),3.38,LEE (H),3.27,LIV (H),3.13,BOU (A),10.3,16.7
+498016,529,Roefs,Robin Roefs,Sunderland,SUN,GK,4.8,a,100,,True,15,fa98a860ed64,3.67,NFO (H),3.71,CRY (H),3.51,EVE (A),3.22,MUN (A),3.99,HUL (H),10.89,18.1
+430871,428,Cunha,Matheus Santos Carneiro da Cunha,Man Utd,MUN,MID,7.7,a,100,,True,15,fa98a860ed64,3.67,CRY (A),2.81,ARS (A),3.69,NFO (H),3.83,SUN (H),3.17,BHA (A),10.17,17.18
+586309,249,Barry,Thierno Barry,Everton,EVE,FWD,5.7,a,100,,True,15,fa98a860ed64,3.66,BHA (A),3.73,NFO (A),4.17,SUN (H),3.65,MCI (H),3.48,LEE (A),11.56,18.68
+437730,397,Semenyo,Antoine Semenyo,Man City,MCI,MID,8.1,a,100,,True,15,fa98a860ed64,3.66,CHE (H),3.86,HUL (H),3.42,NEW (A),3.49,EVE (A),3.7,TOT (H),10.94,18.12
+461102,173,Thomas,Bobby Thomas,Coventry City,COV,DEF,4.0,a,100,,True,15,fa98a860ed64,3.64,AVL (H),3.07,BOU (A),3.44,CHE (H),3.51,BRE (H),2.85,LIV (A),10.15,16.51
+606930,586,Mendy,Nobel Mendy,Hull City,HUL,DEF,4.1,a,100,,True,15,fa98a860ed64,3.64,TOT (H),2.78,MCI (A),3.13,LIV (H),3.36,LEE (H),3.31,SUN (A),9.55,16.23
+485055,496,Kinsky,Antonín Kinský,Spurs,TOT,GK,4.5,a,100,,True,15,fa98a860ed64,3.63,HUL (A),2.75,LIV (A),3.31,BOU (H),3.34,BHA (H),2.79,MCI (A),9.69,15.83
+153133,261,Iwobi,Alex Iwobi,Fulham,FUL,MID,5.4,a,100,,True,15,fa98a860ed64,3.62,BRE (H),3.05,LEE (A),3.32,BHA (H),2.91,ARS (H),3.11,NFO (A),9.99,16.01
+146426,279,Ajayi,Semi Ajayi,Hull City,HUL,DEF,4.2,a,100,,True,15,fa98a860ed64,3.62,TOT (H),2.79,MCI (A),3.07,LIV (H),3.32,LEE (H),3.31,SUN (A),9.48,16.11
+449434,454,Elanga,Anthony Elanga,Newcastle,NEW,MID,6.0,a,100,,True,15,fa98a860ed64,3.62,IPS (A),2.84,BRE (A),2.79,MCI (H),3.03,NFO (H),2.68,CHE (A),9.25,14.96
+215413,236,Dewsbury-Hall,Kiernan Dewsbury-Hall,Everton,EVE,MID,6.7,a,100,,True,15,fa98a860ed64,3.61,BHA (A),3.7,NFO (A),4.18,SUN (H),3.61,MCI (H),3.52,LEE (A),11.49,18.62
+244042,271,Muniz,Rodrigo Muniz Carvalho,Fulham,FUL,FWD,5.3,a,100,,True,15,fa98a860ed64,3.59,BRE (H),3.14,LEE (A),3.41,BHA (H),2.87,ARS (H),3.11,NFO (A),10.14,16.11
+433969,597,Suzuki,Zion Suzuki,Aston Villa,AVL,GK,5.1,a,100,,True,15,fa98a860ed64,3.59,COV (A),2.98,CHE (A),3.21,LEE (H),3.07,LIV (H),2.95,BOU (A),9.78,15.8
+473284,572,Tzolakis,Konstantinos Tzolakis,Hull City,HUL,GK,4.7,a,100,,True,15,fa98a860ed64,3.59,TOT (H),2.95,MCI (A),3.17,LIV (H),3.39,LEE (H),3.39,SUN (A),9.7,16.49
+502500,106,Thiago,Igor Thiago Nascimento Rodrigues,Brentford,BRE,FWD,7.7,a,100,,True,15,fa98a860ed64,3.57,FUL (A),3.63,NEW (H),4.06,IPS (A),3.65,COV (A),3.87,CRY (H),11.26,18.78
+247348,201,Muñoz,Daniel Muñoz Mejía,Nott'm Forest,NFO,DEF,5.2,a,100,,True,15,fa98a860ed64,3.57,SUN (A),4.01,EVE (H),3.25,MUN (A),3.22,NEW (A),3.81,FUL (H),10.84,17.87
+445087,579,Araujo,Ronald Araujo,Liverpool,LIV,DEF,5.5,a,100,,True,15,fa98a860ed64,3.57,LEE (H),3.52,TOT (H),3.65,HUL (A),3.31,AVL (A),3.74,COV (H),10.74,17.79
+488024,211,Yeremy,Yéremy Pino Santos,Crystal Palace,CRY,MID,5.5,a,100,,True,15,fa98a860ed64,3.57,MUN (H),3.14,SUN (A),2.9,ARS (H),3.28,BOU (H),3.09,BRE (A),9.6,15.97
+540324,286,Belloumi,Mohamed Belloumi,Hull City,HUL,MID,5.1,a,100,,True,15,fa98a860ed64,3.56,TOT (H),3.02,MCI (A),3.23,LIV (H),3.32,LEE (H),3.26,SUN (A),9.82,16.4
+551499,377,Munoz,Victor Munoz,Liverpool,LIV,MID,6.4,a,100,,True,15,fa98a860ed64,3.55,LEE (H),3.17,TOT (H),3.23,HUL (A),3.03,AVL (A),3.43,COV (H),9.95,16.4
+204480,13,Rice,Declan Rice,Arsenal,ARS,MID,7.4,a,100,,True,15,fa98a860ed64,3.53,BOU (H),3.57,MUN (H),3.45,CRY (A),3.37,FUL (A),3.89,IPS (H),10.56,17.82
+209036,388,Guéhi,Marc Guéhi,Man City,MCI,DEF,5.9,a,100,,True,15,fa98a860ed64,3.52,CHE (H),3.95,HUL (H),3.48,NEW (A),3.67,EVE (A),3.75,TOT (H),10.94,18.37
+577725,268,King,Josh King,Fulham,FUL,MID,5.2,a,100,,True,15,fa98a860ed64,3.52,BRE (H),2.94,LEE (A),3.28,BHA (H),2.76,ARS (H),3.07,NFO (A),9.74,15.57
+480455,230,Branthwaite,Jarrad Branthwaite,Everton,EVE,DEF,5.5,a,100,,True,15,fa98a860ed64,3.51,BHA (A),3.67,NFO (A),4.3,SUN (H),3.5,MCI (H),3.44,LEE (A),11.48,18.42
+200720,82,Kelleher,Caoimhín Kelleher,Brentford,BRE,GK,5.0,a,100,,True,15,fa98a860ed64,3.51,FUL (A),3.64,NEW (H),3.89,IPS (A),3.83,COV (A),3.7,CRY (H),11.04,18.57
+442299,650,Affengruber,David Affengruber,Fulham,FUL,DEF,4.4,a,100,,True,15,fa98a860ed64,3.51,BRE (H),3.11,LEE (A),3.35,BHA (H),3.12,ARS (H),3.28,NFO (A),9.97,16.38
+191866,87,Ajer,Kristoffer Ajer,Brentford,BRE,DEF,4.6,a,100,,True,15,fa98a860ed64,3.5,FUL (A),3.75,NEW (H),4.1,IPS (A),3.93,COV (A),3.79,CRY (H),11.35,19.07
+533463,95,O.Dango,Dango Ouattara,Brentford,BRE,MID,6.2,a,100,,True,15,fa98a860ed64,3.47,FUL (A),3.9,NEW (H),4.35,IPS (A),3.75,COV (A),3.93,CRY (H),11.72,19.4
+231747,223,Mateta,Jean-Philippe Mateta,Crystal Palace,CRY,FWD,6.3,a,100,,True,15,fa98a860ed64,3.47,MUN (H),3.09,SUN (A),2.78,ARS (H),3.21,BOU (H),3.1,BRE (A),9.35,15.65
+199598,338,Ampadu,Ethan Ampadu,Leeds,LEE,MID,5.3,a,100,,True,15,fa98a860ed64,3.46,LIV (A),3.86,FUL (H),3.83,AVL (A),3.89,HUL (A),3.93,EVE (H),11.14,18.97
+215136,469,N.Williams,Neco Williams,Nott'm Forest,NFO,DEF,4.8,a,100,,True,15,fa98a860ed64,3.46,SUN (A),3.91,EVE (H),3.15,MUN (A),3.14,NEW (A),3.76,FUL (H),10.52,17.43
+85633,467,Sels,Matz Sels,Nott'm Forest,NFO,GK,4.9,a,100,,True,15,fa98a860ed64,3.45,SUN (A),3.72,EVE (H),3.19,MUN (A),3.23,NEW (A),3.68,FUL (H),10.35,17.26
+427623,202,Richards,Chris Richards,Crystal Palace,CRY,DEF,4.9,a,100,,True,15,fa98a860ed64,3.45,MUN (H),3.39,SUN (A),3.28,ARS (H),3.44,BOU (H),3.19,BRE (A),10.13,16.76
+248857,16,Madueke,Noni Madueke,Arsenal,ARS,MID,6.2,a,100,,True,15,fa98a860ed64,3.44,BOU (H),3.69,MUN (H),3.31,CRY (A),2.97,FUL (A),3.68,IPS (H),10.44,17.09
+513418,94,Schade,Kevin Schade,Brentford,BRE,MID,5.9,a,100,,True,15,fa98a860ed64,3.43,FUL (A),3.8,NEW (H),4.14,IPS (A),3.72,COV (A),3.87,CRY (H),11.36,18.95
+80201,250,Leno,Bernd Leno,Fulham,FUL,GK,4.5,a,100,,True,15,fa98a860ed64,3.43,BRE (H),3.11,LEE (A),3.36,BHA (H),3.22,ARS (H),3.36,NFO (A),9.89,16.48
+230730,194,Thomas-Asante,Brandon Thomas-Asante,Coventry City,COV,FWD,5.0,a,100,,True,15,fa98a860ed64,3.39,AVL (H),3.09,BOU (A),3.32,CHE (H),3.31,BRE (H),2.89,LIV (A),9.81,16.0
+614071,53,Manzambi,Johan Manzambi,Aston Villa,AVL,MID,6.3,a,100,,True,15,fa98a860ed64,3.38,COV (A),3.0,CHE (A),3.05,LEE (H),2.96,LIV (H),2.84,BOU (A),9.43,15.23
+566213,656,Mfuni,Stephen Mfuni,Coventry City,COV,DEF,4.0,a,100,,True,15,fa98a860ed64,3.38,AVL (H),2.8,BOU (A),3.15,CHE (H),3.28,BRE (H),2.6,LIV (A),9.33,15.2
+432422,455,Tonali,Sandro Tonali,Spurs,TOT,MID,5.3,a,100,,True,15,fa98a860ed64,3.37,HUL (A),3.02,LIV (A),3.35,BOU (H),3.29,BHA (H),3.08,MCI (A),9.74,16.12
+232928,239,Garner,James Garner,Everton,EVE,MID,6.0,a,100,,True,15,fa98a860ed64,3.36,BHA (A),3.37,NFO (A),3.72,SUN (H),3.43,MCI (H),3.36,LEE (A),10.45,17.24
+446008,427,Mbeumo,Bryan Mbeumo,Man Utd,MUN,MID,7.7,a,100,,True,15,fa98a860ed64,3.36,CRY (A),2.47,ARS (A),3.26,NFO (H),3.34,SUN (H),2.85,BHA (A),9.09,15.28
+232413,14,Eze,Eberechi Eze,Arsenal,ARS,MID,6.2,a,100,,True,15,fa98a860ed64,3.31,BOU (H),3.6,MUN (H),3.32,CRY (A),3.08,FUL (A),3.68,IPS (H),10.23,17.0
+204561,558,Schlager,Xaver Schlager,Nott'm Forest,NFO,MID,4.9,a,100,,True,15,fa98a860ed64,3.3,SUN (A),3.46,EVE (H),3.29,MUN (A),3.23,NEW (A),3.37,FUL (H),10.05,16.64
+487676,534,Hume,Trai Hume,Sunderland,SUN,DEF,4.1,a,100,,True,15,fa98a860ed64,3.3,NFO (H),3.49,CRY (H),3.21,EVE (A),2.83,MUN (A),3.7,HUL (H),9.99,16.52
+219847,26,Havertz,Kai Havertz,Arsenal,ARS,FWD,7.4,a,100,,True,15,fa98a860ed64,3.3,BOU (H),3.38,MUN (H),3.12,CRY (A),3.0,FUL (A),3.9,IPS (H),9.8,16.7
+483067,566,Silva,António João Pereira de Albuquerque Tavares da Silva,Bournemouth,BOU,DEF,5.2,a,100,,True,15,fa98a860ed64,3.29,ARS (A),4.63,COV (H),4.0,TOT (A),4.0,CRY (A),4.3,AVL (H),11.93,20.22
+544877,358,Kerkez,Milos Kerkez,Liverpool,LIV,DEF,5.2,a,100,,True,15,fa98a860ed64,3.29,LEE (H),3.32,TOT (H),3.37,HUL (A),3.06,AVL (A),3.64,COV (H),9.97,16.68
+444765,85,Van den Berg,Sepp van den Berg,Brentford,BRE,DEF,4.9,a,100,,True,15,fa98a860ed64,3.27,FUL (A),3.42,NEW (H),3.72,IPS (A),3.53,COV (A),3.4,CRY (H),10.41,17.34
+477424,391,Gvardiol,Joško Gvardiol,Man City,MCI,DEF,5.5,a,100,,True,15,fa98a860ed64,3.26,CHE (H),3.63,HUL (H),3.05,NEW (A),3.22,EVE (A),3.33,TOT (H),9.94,16.5
+440993,237,Ndiaye,Iliman Ndiaye,Man City,MCI,MID,5.7,a,100,,True,15,fa98a860ed64,3.26,CHE (H),3.39,HUL (H),3.1,NEW (A),3.08,EVE (A),3.11,TOT (H),9.76,15.94
+522047,334,Muharemović,Tarik Muharemović,Leeds,LEE,DEF,5.3,a,100,,True,15,fa98a860ed64,3.25,LIV (A),4.32,FUL (H),4.01,AVL (A),4.35,HUL (A),4.41,EVE (H),11.58,20.34
+496221,210,Wharton,Adam Wharton,Crystal Palace,CRY,MID,5.3,a,100,,True,15,fa98a860ed64,3.25,MUN (H),3.08,SUN (A),2.89,ARS (H),3.16,BOU (H),3.03,BRE (A),9.22,15.41
+547719,459,L.Miley,Lewis Miley,Newcastle,NEW,MID,5.5,a,100,,True,15,fa98a860ed64,3.25,IPS (A),2.96,BRE (A),2.98,MCI (H),3.08,NFO (H),2.82,CHE (A),9.19,15.08
+201658,68,Tavernier,Marcus Tavernier,Bournemouth,BOU,MID,7.0,a,100,,True,15,fa98a860ed64,3.24,ARS (A),4.87,COV (H),3.92,TOT (A),4.23,CRY (A),4.58,AVL (H),12.03,20.84
+204580,98,Janelt,Vitaly Janelt,Brentford,BRE,MID,5.0,a,100,,True,15,fa98a860ed64,3.23,FUL (A),3.46,NEW (H),3.56,IPS (A),3.5,COV (A),3.44,CRY (H),10.25,17.19
+465247,412,Lammens,Senne Lammens,Man Utd,MUN,GK,4.7,a,100,,True,15,fa98a860ed64,3.23,CRY (A),2.89,ARS (A),3.58,NFO (H),3.63,SUN (H),2.99,BHA (A),9.7,16.32
+696104,613,Ahoka,Jules Ahoka,Sunderland,SUN,MID,4.4,a,100,,True,15,fa98a860ed64,3.23,NFO (H),3.3,CRY (H),3.14,EVE (A),3.06,MUN (A),3.33,HUL (H),9.67,16.06
+465351,389,Matheus N.,Matheus Nunes,Man City,MCI,DEF,5.9,a,100,,True,15,fa98a860ed64,3.22,CHE (H),3.62,HUL (H),3.17,NEW (A),3.28,EVE (A),3.44,TOT (H),10.01,16.73
+462424,6,Saliba,William Saliba,Arsenal,ARS,DEF,5.9,a,100,,True,15,fa98a860ed64,3.22,BOU (H),3.27,MUN (H),3.2,CRY (A),3.08,FUL (A),3.45,IPS (H),9.69,16.22
+231065,91,Pinnock,Ethan Pinnock,Coventry City,COV,DEF,4.5,a,100,,True,15,fa98a860ed64,3.22,AVL (H),2.74,BOU (A),3.05,CHE (H),3.17,BRE (H),2.54,LIV (A),9.01,14.73
+135720,501,Danso,Kevin Danso,Sunderland,SUN,DEF,5.0,a,100,,True,15,fa98a860ed64,3.21,NFO (H),3.2,CRY (H),3.06,EVE (A),2.74,MUN (A),3.4,HUL (H),9.46,15.61
+472739,110,Rushworth,Carl Rushworth,Coventry City,COV,GK,4.5,a,100,,True,15,fa98a860ed64,3.2,AVL (H),2.69,BOU (A),3.01,CHE (H),3.05,BRE (H),2.52,LIV (A),8.9,14.46
+444102,79,Evanilson,Francisco Evanilson de Lima Barbosa,Bournemouth,BOU,FWD,6.8,a,100,,True,15,fa98a860ed64,3.19,ARS (A),4.7,COV (H),3.86,TOT (A),4.1,CRY (A),4.48,AVL (H),11.75,20.33
+463981,60,Hill,James Hill,Bournemouth,BOU,DEF,5.8,a,100,,True,15,fa98a860ed64,3.19,ARS (A),4.61,COV (H),3.93,TOT (A),3.95,CRY (A),4.23,AVL (H),11.73,19.92
+249231,86,Lewis-Potter,Keane Lewis-Potter,Brentford,BRE,MID,5.5,a,100,,True,15,fa98a860ed64,3.19,FUL (A),3.53,NEW (H),3.85,IPS (A),3.44,COV (A),3.53,CRY (H),10.58,17.55
+575458,474,Jair Cunha,Jair Paula da Cunha Filho,Nott'm Forest,NFO,DEF,4.4,a,100,,True,15,fa98a860ed64,3.19,SUN (A),3.51,EVE (H),2.91,MUN (A),2.89,NEW (A),3.32,FUL (H),9.61,15.82
+437505,553,Isidor,Wilson Isidor,Sunderland,SUN,FWD,5.3,a,100,,True,15,fa98a860ed64,3.19,NFO (H),3.41,CRY (H),2.94,EVE (A),2.97,MUN (A),3.31,HUL (H),9.54,15.82
+184667,37,Lindelöf,Victor Lindelöf,Aston Villa,AVL,DEF,4.5,a,100,,True,15,fa98a860ed64,3.19,COV (A),2.49,CHE (A),2.82,LEE (H),2.61,LIV (H),2.52,BOU (A),8.5,13.63
+434399,536,Reinildo,Reinildo Mandava,Sunderland,SUN,DEF,4.4,a,100,,True,15,fa98a860ed64,3.17,NFO (H),3.24,CRY (H),3.06,EVE (A),2.71,MUN (A),3.5,HUL (H),9.47,15.68
+172649,198,Henderson,Dean Henderson,Crystal Palace,CRY,GK,4.9,a,100,,True,15,fa98a860ed64,3.17,MUN (H),3.1,SUN (A),3.04,ARS (H),3.11,BOU (H),2.87,BRE (A),9.31,15.29
+167512,539,O'Nien,Luke O'Nien,Sunderland,SUN,DEF,3.9,a,100,,True,15,fa98a860ed64,3.16,NFO (H),3.22,CRY (H),3.03,EVE (A),2.71,MUN (A),3.42,HUL (H),9.41,15.54
+209400,214,Kamada,Daichi Kamada,Crystal Palace,CRY,MID,5.0,a,100,,True,15,fa98a860ed64,3.16,MUN (H),2.97,SUN (A),2.79,ARS (H),3.04,BOU (H),2.93,BRE (A),8.91,14.88
+441302,36,Maatsen,Ian Maatsen,Aston Villa,AVL,DEF,4.4,a,100,,True,15,fa98a860ed64,3.16,COV (A),2.46,CHE (A),2.79,LEE (H),2.6,LIV (H),2.4,BOU (A),8.41,13.41
+111234,226,Pickford,Jordan Pickford,Everton,EVE,GK,5.5,a,100,,True,15,fa98a860ed64,3.15,BHA (A),3.37,NFO (A),3.73,SUN (H),3.12,MCI (H),3.09,LEE (A),10.26,16.47
+243413,290,Slater,Regan Slater,Hull City,HUL,MID,4.5,a,100,,True,15,fa98a860ed64,3.15,TOT (H),2.68,MCI (A),2.9,LIV (H),2.98,LEE (H),2.95,SUN (A),8.73,14.66
+247632,156,Neto,Pedro Lomba Neto,Chelsea,CHE,MID,6.5,a,100,,True,15,fa98a860ed64,3.14,MCI (A),4.06,AVL (H),4.03,COV (A),4.42,IPS (A),3.96,NEW (H),11.22,19.6
+248875,400,Doku,Jérémy Doku,Man City,MCI,MID,7.5,a,100,,True,15,fa98a860ed64,3.12,CHE (H),3.24,HUL (H),2.91,NEW (A),2.86,EVE (A),3.05,TOT (H),9.26,15.17
+460842,512,Kudus,Mohammed Kudus,Spurs,TOT,MID,6.5,a,100,,True,15,fa98a860ed64,3.11,HUL (A),2.66,LIV (A),3.07,BOU (H),3.04,BHA (H),2.64,MCI (A),8.84,14.52
+432720,385,Trafford,James Trafford,Leeds,LEE,GK,5.2,a,100,,True,15,fa98a860ed64,3.09,LIV (A),3.92,FUL (H),3.64,AVL (A),3.92,HUL (A),3.97,EVE (H),10.65,18.53
+445122,5,J.Timber,Jurriën Timber,Arsenal,ARS,DEF,6.5,a,100,,True,15,fa98a860ed64,3.09,BOU (H),3.17,MUN (H),3.09,CRY (A),3.01,FUL (A),3.62,IPS (H),9.35,15.99
+516895,432,Mainoo,Kobbie Mainoo,Man Utd,MUN,MID,5.5,a,100,,True,15,fa98a860ed64,3.09,CRY (A),2.8,ARS (A),3.19,NFO (H),3.15,SUN (H),2.85,BHA (A),9.08,15.08
+491279,503,Van de Ven,Micky van de Ven,Spurs,TOT,DEF,5.0,a,100,,True,15,fa98a860ed64,3.09,HUL (A),2.31,LIV (A),2.82,BOU (H),2.76,BHA (H),2.35,MCI (A),8.22,13.33
+463210,580,Charles,Shea Charles,Fulham,FUL,MID,4.9,a,100,,True,15,fa98a860ed64,3.08,BRE (H),2.86,LEE (A),2.97,BHA (H),2.74,ARS (H),2.86,NFO (A),8.92,14.53
+444180,105,Anthony,Jaidon Anthony,Brentford,BRE,MID,5.9,a,100,,True,15,fa98a860ed64,3.06,FUL (A),3.4,NEW (H),3.71,IPS (A),3.29,COV (A),3.39,CRY (H),10.17,16.85
+166989,43,Tielemans,Youri Tielemans,Man Utd,MUN,MID,5.6,a,100,,True,15,fa98a860ed64,3.06,CRY (A),2.66,ARS (A),3.19,NFO (H),3.13,SUN (H),2.75,BHA (A),8.9,14.78
+607464,88,Kayode,Michael Kayode,Brentford,BRE,DEF,4.5,a,100,,True,15,fa98a860ed64,3.05,FUL (A),3.35,NEW (H),3.73,IPS (A),3.46,COV (A),3.41,CRY (H),10.13,17.0
+577669,545,Sadiki,Noah Sadiki,Sunderland,SUN,MID,4.8,a,100,,True,15,fa98a860ed64,3.03,NFO (H),3.08,CRY (H),2.9,EVE (A),2.85,MUN (A),3.13,HUL (H),9.01,14.99
+200089,460,Willock,Joe Willock,Newcastle,NEW,MID,5.0,a,100,,True,15,fa98a860ed64,3.02,IPS (A),2.41,BRE (A),2.4,MCI (H),2.59,NFO (H),2.33,CHE (A),7.83,12.75
+538207,465,Osula,William Osula,Newcastle,NEW,FWD,5.8,a,100,,True,15,fa98a860ed64,3.01,IPS (A),2.4,BRE (A),2.39,MCI (H),2.54,NFO (H),2.29,CHE (A),7.8,12.63
+451284,175,van Ewijk,Milan van Ewijk,Coventry City,COV,DEF,3.9,a,100,,True,15,fa98a860ed64,3.0,AVL (H),2.46,BOU (A),2.77,CHE (H),2.88,BRE (H),2.3,LIV (A),8.22,13.41
+114283,238,Grealish,Jack Grealish,Everton,EVE,MID,6.5,a,100,,True,15,fa98a860ed64,2.99,BHA (A),2.99,NFO (A),3.4,SUN (H),2.9,MCI (H),2.86,LEE (A),9.38,15.14
+216616,304,O'Shea,Dara O'Shea,Ipswich Town,IPS,DEF,3.9,a,100,,True,15,fa98a860ed64,2.99,NEW (H),2.79,BHA (A),2.99,BRE (H),2.92,CHE (H),2.44,ARS (A),8.77,14.14
+207189,265,Berge,Sander Berge,Fulham,FUL,MID,4.8,a,100,,True,15,fa98a860ed64,2.99,BRE (H),2.81,LEE (A),2.9,BHA (H),2.71,ARS (H),2.83,NFO (A),8.71,14.25
+611922,369,Ngumoha,Rio Ngumoha,Liverpool,LIV,MID,5.7,a,100,,True,15,fa98a860ed64,2.99,LEE (H),2.35,TOT (H),2.29,HUL (A),2.21,AVL (A),2.57,COV (H),7.62,12.41
+224967,233,Mykolenko,Vitalii Mykolenko,Everton,EVE,DEF,4.5,a,100,,True,15,fa98a860ed64,2.98,BHA (A),3.15,NFO (A),3.66,SUN (H),3.01,MCI (H),2.96,LEE (A),9.79,15.76
+173774,598,Elvedi,Nico Elvedi,Leeds,LEE,DEF,4.5,a,100,,True,15,fa98a860ed64,2.97,LIV (A),3.83,FUL (H),3.56,AVL (A),3.73,HUL (A),3.88,EVE (H),10.36,17.97
+451490,119,Costinha,João Pedro Loureiro da Costa,Brighton,BHA,DEF,4.5,a,100,,True,15,fa98a860ed64,2.97,EVE (H),3.21,IPS (H),2.82,FUL (A),2.75,TOT (A),2.92,MUN (H),9.0,14.67
+243951,642,Thomas,Sorba Thomas,Hull City,HUL,MID,5.5,a,100,,True,15,fa98a860ed64,2.95,TOT (H),2.49,MCI (A),2.67,LIV (H),2.74,LEE (H),2.69,SUN (A),8.11,13.54
+440089,96,Damsgaard,Mikkel Damsgaard,Brentford,BRE,MID,5.2,a,100,,True,15,fa98a860ed64,2.94,FUL (A),3.16,NEW (H),3.34,IPS (A),3.07,COV (A),3.07,CRY (H),9.45,15.59
+169528,254,Robinson,Antonee Robinson,Fulham,FUL,DEF,4.4,a,100,,True,15,fa98a860ed64,2.94,BRE (H),2.46,LEE (A),2.72,BHA (H),2.55,ARS (H),2.73,NFO (A),8.12,13.4
+503037,170,Emegha,Emmanuel Emegha,Chelsea,CHE,FWD,4.9,a,100,,True,15,fa98a860ed64,2.93,MCI (A),3.63,AVL (H),3.47,COV (A),3.76,IPS (A),3.43,NEW (H),10.03,17.21
+457569,57,Petrović,Đorđe Petrović,Bournemouth,BOU,GK,4.5,a,100,,True,15,fa98a860ed64,2.91,ARS (A),3.92,COV (H),3.36,TOT (A),3.39,CRY (A),3.63,AVL (H),10.2,17.23
+472769,387,O'Reilly,Nico O'Reilly,Man City,MCI,DEF,6.2,a,100,,True,15,fa98a860ed64,2.87,CHE (H),3.2,HUL (H),2.6,NEW (A),2.91,EVE (A),2.97,TOT (H),8.67,14.56
+208706,452,Bruno G.,Bruno Guimarães Rodriguez Moura,Arsenal,ARS,MID,6.7,a,100,,True,15,fa98a860ed64,2.87,BOU (H),2.97,MUN (H),2.76,CRY (A),2.54,FUL (A),3.09,IPS (H),8.61,14.25
+224117,25,Gyökeres,Viktor Gyökeres,Arsenal,ARS,FWD,6.9,a,100,,True,15,fa98a860ed64,2.87,BOU (H),2.89,MUN (H),2.7,CRY (A),2.5,FUL (A),3.12,IPS (H),8.47,14.09
+222694,328,Struijk,Pascal Struijk,Brighton,BHA,DEF,4.9,a,100,,True,15,fa98a860ed64,2.86,EVE (H),3.04,IPS (H),2.73,FUL (A),2.64,TOT (A),2.72,MUN (H),8.64,13.99
+509416,129,Ayari,Yasin Ayari,Brighton,BHA,MID,5.4,a,100,,True,15,fa98a860ed64,2.86,EVE (H),3.11,IPS (H),2.47,FUL (A),2.48,TOT (A),2.85,MUN (H),8.43,13.76
+167074,256,Tete,Kenny Tete,Fulham,FUL,DEF,4.4,a,100,,True,15,fa98a860ed64,2.86,BRE (H),2.25,LEE (A),2.45,BHA (H),2.28,ARS (H),2.38,NFO (A),7.56,12.22
+231416,113,F.Kadıoğlu,Ferdi Kadıoğlu,Brighton,BHA,DEF,4.3,a,100,,True,15,fa98a860ed64,2.85,EVE (H),3.04,IPS (H),2.7,FUL (A),2.53,TOT (A),2.75,MUN (H),8.59,13.88
+653481,52,Alysson,Alysson Edward Franco da Rocha dos Santos,Aston Villa,AVL,MID,5.0,a,100,,True,15,fa98a860ed64,2.85,COV (A),2.51,CHE (A),2.63,LEE (H),2.53,LIV (H),2.45,BOU (A),7.99,12.96
+98980,28,Martinez,Emiliano Martínez Romero,Chelsea,CHE,GK,4.9,a,100,,True,15,fa98a860ed64,2.84,MCI (A),3.52,AVL (H),3.64,COV (A),3.64,IPS (A),3.47,NEW (H),10.0,17.11
+568420,581,Diomande,Ousmane Diomande,Nott'm Forest,NFO,DEF,5.3,a,100,,True,15,fa98a860ed64,2.84,SUN (A),3.07,EVE (H),2.65,MUN (A),2.62,NEW (A),2.94,FUL (H),8.56,14.12
+486672,159,Caicedo,Moisés Caicedo Corozo,Chelsea,CHE,MID,5.3,a,100,,True,15,fa98a860ed64,2.83,MCI (A),3.16,AVL (H),3.25,COV (A),3.23,IPS (A),3.17,NEW (H),9.24,15.64
+501459,185,Sakamoto,Tatsuhiro Sakamoto,Coventry City,COV,MID,4.8,a,100,,True,15,fa98a860ed64,2.83,AVL (H),2.54,BOU (A),2.73,CHE (H),2.73,BRE (H),2.38,LIV (A),8.09,13.21
+244954,34,Pau,Pau Torres,Aston Villa,AVL,DEF,4.4,a,100,,True,15,fa98a860ed64,2.83,COV (A),2.22,CHE (A),2.5,LEE (H),2.31,LIV (H),2.2,BOU (A),7.56,12.07
+531442,315,Fatawu,Abdul Fatawu,Ipswich Town,IPS,MID,5.4,a,100,,True,15,fa98a860ed64,2.82,NEW (H),2.57,BHA (A),2.77,BRE (H),2.69,CHE (H),2.25,ARS (A),8.16,13.09
+154566,526,Solanke,Dominic Solanke-Mitchell,Spurs,TOT,FWD,5.8,a,100,,True,15,fa98a860ed64,2.8,HUL (A),2.56,LIV (A),2.8,BOU (H),2.8,BHA (H),2.51,MCI (A),8.16,13.47
+172780,515,Maddison,James Maddison,Spurs,TOT,MID,6.2,a,100,,True,15,fa98a860ed64,2.8,HUL (A),2.32,LIV (A),2.7,BOU (H),2.65,BHA (H),2.29,MCI (A),7.82,12.76
+212314,267,Lukić,Saša Lukić,Ipswich Town,IPS,MID,4.9,a,100,,True,15,fa98a860ed64,2.79,NEW (H),2.74,BHA (A),2.81,BRE (H),2.78,CHE (H),2.46,ARS (A),8.34,13.59
+199796,32,Cash,Matty Cash,Aston Villa,AVL,DEF,4.3,a,100,,True,15,fa98a860ed64,2.76,COV (A),2.13,CHE (A),2.41,LEE (H),2.25,LIV (H),2.12,BOU (A),7.3,11.67
+494521,61,Truffert,Adrien Truffert,Bournemouth,BOU,DEF,5.4,a,100,,True,15,fa98a860ed64,2.75,ARS (A),4.09,COV (H),3.46,TOT (A),3.43,CRY (A),3.77,AVL (H),10.3,17.5
+108813,300,Walton,Christian Walton,Ipswich Town,IPS,GK,4.4,a,100,,True,15,fa98a860ed64,2.75,NEW (H),2.53,BHA (A),2.67,BRE (H),2.66,CHE (H),2.32,ARS (A),7.95,12.93
+200785,73,Adams,Tyler Adams,Bournemouth,BOU,MID,5.0,a,100,,True,15,fa98a860ed64,2.71,ARS (A),3.13,COV (H),2.98,TOT (A),3.0,CRY (A),3.1,AVL (H),8.82,14.92
+226965,188,Torp,Victor Torp,Coventry City,COV,MID,5.3,a,100,,True,15,fa98a860ed64,2.7,AVL (H),2.46,BOU (A),2.64,CHE (H),2.63,BRE (H),2.38,LIV (A),7.79,12.8
+209365,416,De Ligt,Matthijs de Ligt,Man Utd,MUN,DEF,4.9,a,100,,True,15,fa98a860ed64,2.7,CRY (A),2.07,ARS (A),2.53,NFO (H),2.45,SUN (H),2.09,BHA (A),7.29,11.84
+549912,549,Talbi,Chemsdine Talbi,Sunderland,SUN,MID,5.2,a,100,,True,15,fa98a860ed64,2.68,NFO (H),2.67,CRY (H),2.4,EVE (A),2.41,MUN (A),2.69,HUL (H),7.75,12.85
+219924,259,Diop,Issa Diop,Ipswich Town,IPS,DEF,3.8,a,100,,True,15,fa98a860ed64,2.67,NEW (H),2.55,BHA (A),2.71,BRE (H),2.55,CHE (H),2.22,ARS (A),7.94,12.7
+499604,67,Rayan,Rayan Vitor Simplício Rocha,Bournemouth,BOU,MID,6.3,a,100,,True,15,fa98a860ed64,2.66,ARS (A),4.01,COV (H),3.34,TOT (A),3.48,CRY (A),3.74,AVL (H),10.01,17.23
+512462,232,O'Brien,Jake O'Brien,Everton,EVE,DEF,4.8,a,100,,True,15,fa98a860ed64,2.66,BHA (A),2.61,NFO (A),3.07,SUN (H),2.57,MCI (H),2.49,LEE (A),8.33,13.39
+482973,491,Igor Jesus,Igor Jesus Maciel da Cruz,Nott'm Forest,NFO,FWD,5.6,a,100,,True,15,fa98a860ed64,2.64,SUN (A),2.92,EVE (H),2.71,MUN (A),2.5,NEW (A),2.72,FUL (H),8.26,13.49
+532529,123,Hinshelwood,Jack Hinshelwood,Brighton,BHA,MID,5.9,a,100,,True,15,fa98a860ed64,2.63,EVE (H),2.74,IPS (H),2.17,FUL (A),2.05,TOT (A),2.44,MUN (H),7.54,12.02
+554197,548,Rigg,Chris Rigg,Sunderland,SUN,MID,4.7,a,100,,True,15,fa98a860ed64,2.63,NFO (H),2.53,CRY (H),2.34,EVE (A),2.32,MUN (A),2.55,HUL (H),7.5,12.37
+647850,138,Kostoulas,Charalampos Kostoulas,Brighton,BHA,FWD,5.5,a,100,,True,15,fa98a860ed64,2.62,EVE (H),2.94,IPS (H),2.25,FUL (A),2.16,TOT (A),2.61,MUN (H),7.81,12.58
+216646,464,Wissa,Yoane Wissa,Newcastle,NEW,FWD,5.8,a,100,,True,15,fa98a860ed64,2.62,IPS (A),2.07,BRE (A),2.01,MCI (H),2.25,NFO (H),2.05,CHE (A),6.69,11.0
+448089,54,Gomes,Joao Gomes,Aston Villa,AVL,MID,5.5,a,100,,True,15,fa98a860ed64,2.6,COV (A),2.4,CHE (A),2.52,LEE (H),2.49,LIV (H),2.33,BOU (A),7.52,12.34
+551226,525,Fernandes,Mateus Fernandes,Spurs,TOT,MID,5.6,a,100,,True,15,fa98a860ed64,2.6,HUL (A),2.34,LIV (A),2.57,BOU (H),2.66,BHA (H),2.39,MCI (A),7.51,12.56
+578153,393,Khusanov,Abdukodir Khusanov,Man City,MCI,DEF,5.3,a,100,,True,15,fa98a860ed64,2.59,CHE (H),2.89,HUL (H),2.58,NEW (A),2.68,EVE (A),2.72,TOT (H),8.06,13.46
+455084,305,Davis,Leif Davis,Ipswich Town,IPS,DEF,4.0,a,100,,True,15,fa98a860ed64,2.58,NEW (H),2.25,BHA (A),2.54,BRE (H),2.46,CHE (H),1.94,ARS (A),7.37,11.76
+122798,502,Robertson,Andrew Robertson,Spurs,TOT,DEF,4.3,a,100,,True,15,fa98a860ed64,2.57,HUL (A),1.92,LIV (A),2.45,BOU (H),2.34,BHA (H),1.95,MCI (A),6.95,11.23
+247412,222,Strand Larsen,Jørgen Strand Larsen,Crystal Palace,CRY,FWD,5.9,a,100,,True,15,fa98a860ed64,2.57,MUN (H),2.23,SUN (A),2.0,ARS (H),2.4,BOU (H),2.26,BRE (A),6.81,11.47
+220627,332,Justin,James Justin,Leeds,LEE,DEF,4.6,a,100,,True,15,fa98a860ed64,2.56,LIV (A),3.52,FUL (H),3.15,AVL (A),3.43,HUL (A),3.6,EVE (H),9.23,16.26
+503139,69,Scott,Alex Scott,Bournemouth,BOU,MID,5.9,a,100,,True,15,fa98a860ed64,2.55,ARS (A),3.37,COV (H),3.0,TOT (A),3.02,CRY (A),3.19,AVL (H),8.92,15.14
+216051,417,Dalot,Diogo Dalot Teixeira,Man Utd,MUN,DEF,4.7,a,100,,True,15,fa98a860ed64,2.55,CRY (A),1.96,ARS (A),2.62,NFO (H),2.71,SUN (H),2.1,BHA (A),7.13,11.94
+195384,17,Merino,Mikel Merino Zazón,Arsenal,ARS,MID,5.6,a,100,,True,15,fa98a860ed64,2.54,BOU (H),2.66,MUN (H),2.54,CRY (A),2.4,FUL (A),2.93,IPS (H),7.74,13.07
+570794,588,Khalaili,Anan Khalaili,Crystal Palace,CRY,DEF,5.0,a,100,,True,15,fa98a860ed64,2.54,MUN (H),2.31,SUN (A),2.23,ARS (H),2.39,BOU (H),2.16,BRE (A),7.07,11.62
+232653,456,J.Ramsey,Jacob Ramsey,Newcastle,NEW,MID,4.8,a,100,,True,15,fa98a860ed64,2.53,IPS (A),2.17,BRE (A),2.22,MCI (H),2.34,NFO (H),2.12,CHE (A),6.92,11.38
+624773,157,Estêvão,Estêvão Almeida de Oliveira Gonçalves,Chelsea,CHE,MID,6.3,a,100,,True,15,fa98a860ed64,2.52,MCI (A),3.23,AVL (H),3.32,COV (A),3.83,IPS (A),3.28,NEW (H),9.07,16.18
+469266,589,Gourna-Douath,Lucas Gourna-Douath,Hull City,HUL,MID,4.9,a,100,,True,15,fa98a860ed64,2.51,TOT (H),2.15,MCI (A),2.26,LIV (H),2.34,LEE (H),2.31,SUN (A),6.91,11.56
+591386,375,Nyoni,Trey Nyoni,Liverpool,LIV,MID,4.8,a,100,,True,15,fa98a860ed64,2.51,LEE (H),1.92,TOT (H),2.01,HUL (A),1.86,AVL (A),2.08,COV (H),6.44,10.37
+226182,330,Bogle,Jayden Bogle,Leeds,LEE,DEF,4.9,a,100,,True,15,fa98a860ed64,2.5,LIV (A),3.49,FUL (H),3.12,AVL (A),3.42,HUL (A),3.62,EVE (H),9.1,16.15
+463034,167,Delap,Liam Delap,Nott'm Forest,NFO,FWD,5.3,a,100,,True,15,fa98a860ed64,2.48,SUN (A),2.84,EVE (H),2.61,MUN (A),2.42,NEW (A),2.64,FUL (H),7.93,12.99
+547701,522,Gray,Archie Gray,Spurs,TOT,MID,4.9,a,100,,True,15,fa98a860ed64,2.48,HUL (A),2.27,LIV (A),2.51,BOU (H),2.43,BHA (H),2.3,MCI (A),7.26,11.99
+168144,184,Grimes,Matt Grimes,Coventry City,COV,MID,4.7,a,100,,True,15,fa98a860ed64,2.48,AVL (H),2.31,BOU (A),2.44,CHE (H),2.49,BRE (H),2.25,LIV (A),7.23,11.97
+195546,41,Buendía,Emiliano Buendía Stati,Aston Villa,AVL,MID,5.7,a,100,,True,15,fa98a860ed64,2.48,COV (A),2.22,CHE (A),2.36,LEE (H),2.27,LIV (H),2.25,BOU (A),7.06,11.58
+637238,616,Bouaddi,Ayyoub Bouaddi,Man City,MCI,MID,5.5,a,100,,True,15,fa98a860ed64,2.47,CHE (H),2.6,HUL (H),2.52,NEW (A),2.42,EVE (A),2.57,TOT (H),7.58,12.58
+460028,149,Colwill,Levi Samuels Colwill,Chelsea,CHE,DEF,4.8,a,100,,True,15,fa98a860ed64,2.46,MCI (A),3.16,AVL (H),3.3,COV (A),3.34,IPS (A),3.09,NEW (H),8.93,15.36
+551466,569,Gonzalo,Gonzalo García,Fulham,FUL,FWD,5.7,a,100,,True,15,fa98a860ed64,2.46,BRE (H),2.03,LEE (A),2.19,BHA (H),1.89,ARS (H),2.08,NFO (A),6.68,10.65
+242893,655,Gboho,Yann Gboho,Coventry City,COV,MID,5.5,a,100,,True,15,fa98a860ed64,2.45,AVL (H),2.21,BOU (A),2.34,CHE (H),2.35,BRE (H),2.1,LIV (A),7.01,11.46
+433154,241,McNeil,Dwight McNeil,Crystal Palace,CRY,MID,5.2,a,100,,True,15,fa98a860ed64,2.44,MUN (H),2.19,SUN (A),2.08,ARS (H),2.28,BOU (H),2.17,BRE (A),6.71,11.16
+438234,401,Marmoush,Omar Marmoush,Spurs,TOT,FWD,7.0,a,100,,True,15,fa98a860ed64,2.43,HUL (A),2.05,LIV (A),2.39,BOU (H),2.35,BHA (H),2.02,MCI (A),6.87,11.24
+458249,440,Zirkzee,Joshua Zirkzee,Man Utd,MUN,FWD,5.3,a,100,,True,15,fa98a860ed64,2.42,CRY (A),1.98,ARS (A),2.43,NFO (H),2.38,SUN (H),2.12,BHA (A),6.83,11.33
+441164,499,Pedro Porro,Pedro Porro Sauceda,Spurs,TOT,DEF,5.3,a,100,,True,15,fa98a860ed64,2.4,HUL (A),1.82,LIV (A),2.16,BOU (H),2.26,BHA (H),1.86,MCI (A),6.37,10.49
+204968,489,Yates,Ryan Yates,Nott'm Forest,NFO,MID,4.3,a,100,,True,15,fa98a860ed64,2.38,SUN (A),2.52,EVE (H),2.39,MUN (A),2.3,NEW (A),2.3,FUL (H),7.29,11.89
+220362,153,Disasi,Axel Disasi,Crystal Palace,CRY,DEF,4.4,a,100,,True,15,fa98a860ed64,2.35,MUN (H),2.23,SUN (A),2.07,ARS (H),2.27,BOU (H),2.14,BRE (A),6.64,11.06
+513545,565,M.Sangaré,Mamadou Sangaré,Brentford,BRE,MID,5.3,a,100,,True,15,fa98a860ed64,2.34,FUL (A),2.37,NEW (H),2.42,IPS (A),2.34,COV (A),2.39,CRY (H),7.14,11.86
+543968,316,Emersonn,Emersonn Correia da Silva,Ipswich Town,IPS,FWD,5.3,a,100,,True,15,fa98a860ed64,2.34,NEW (H),2.04,BHA (A),2.27,BRE (H),2.15,CHE (H),1.73,ARS (A),6.65,10.54
+466075,8,Calafiori,Riccardo Calafiori,Arsenal,ARS,DEF,5.7,a,100,,True,15,fa98a860ed64,2.34,BOU (H),2.16,MUN (H),2.1,CRY (A),2.21,FUL (A),2.78,IPS (H),6.59,11.58
+199798,31,Konsa,Ezri Konsa Ngoyo,Arsenal,ARS,DEF,4.8,a,100,,True,15,fa98a860ed64,2.32,BOU (H),2.03,MUN (H),1.98,CRY (A),2.13,FUL (A),2.47,IPS (H),6.32,10.92
+466525,335,Stach,Anton Stach,Leeds,LEE,MID,5.9,a,100,,True,15,fa98a860ed64,2.31,LIV (A),2.67,FUL (H),2.52,AVL (A),2.68,HUL (A),2.78,EVE (H),7.49,12.95
+463067,125,Georginio,Georginio Rutter,Brighton,BHA,FWD,5.2,a,100,,True,15,fa98a860ed64,2.3,EVE (H),2.65,IPS (H),2.01,FUL (A),2.03,TOT (A),2.33,MUN (H),6.95,11.32
+245719,630,Harwood-Bellis,Taylor Harwood-Bellis,Aston Villa,AVL,DEF,4.5,a,100,,True,15,fa98a860ed64,2.29,COV (A),1.79,CHE (A),2.03,LEE (H),1.92,LIV (H),1.89,BOU (A),6.11,9.93
+651426,203,Canvot,Jaydee Canvot,Crystal Palace,CRY,DEF,4.7,a,100,,True,15,fa98a860ed64,2.28,MUN (H),2.23,SUN (A),2.21,ARS (H),2.23,BOU (H),2.12,BRE (A),6.72,11.07
+443261,313,Clarke,Jack Clarke,Ipswich Town,IPS,MID,5.2,a,100,,True,15,fa98a860ed64,2.27,NEW (H),2.15,BHA (A),2.3,BRE (H),2.28,CHE (H),2.02,ARS (A),6.72,11.02
+101282,289,Crooks,Matt Crooks,Hull City,HUL,MID,4.3,a,100,,True,15,fa98a860ed64,2.26,TOT (H),1.89,MCI (A),2.02,LIV (H),2.09,LEE (H),2.02,SUN (A),6.18,10.29
+572584,592,Ouattara,Abdoul Ouattara,Ipswich Town,IPS,DEF,4.0,a,100,,True,15,fa98a860ed64,2.25,NEW (H),1.98,BHA (A),2.22,BRE (H),2.12,CHE (H),1.69,ARS (A),6.45,10.26
+221820,419,Martinez,Lisandro Martínez,Man Utd,MUN,DEF,4.8,a,100,,True,15,fa98a860ed64,2.24,CRY (A),1.63,ARS (A),2.05,NFO (H),2.09,SUN (H),1.72,BHA (A),5.92,9.73
+514356,161,Lavia,Roméo Lavia,Chelsea,CHE,MID,5.0,a,100,,True,15,fa98a860ed64,2.22,MCI (A),2.45,AVL (H),2.43,COV (A),2.43,IPS (A),2.4,NEW (H),7.1,11.93
+171314,390,Rúben,Rúben dos Santos Gato Alves Dias,Man City,MCI,DEF,5.5,a,100,,True,15,fa98a860ed64,2.2,CHE (H),2.48,HUL (H),1.89,NEW (A),2.28,EVE (A),2.17,TOT (H),6.57,11.02
+248056,345,Tanaka,Tanaka Ao,Leeds,LEE,MID,4.9,a,100,,True,15,fa98a860ed64,2.13,LIV (A),2.35,FUL (H),2.23,AVL (A),2.24,HUL (A),2.31,EVE (H),6.7,11.25
+596777,415,Dorgu,Patrick Dorgu,Man Utd,MUN,MID,5.7,a,100,,True,15,fa98a860ed64,2.13,CRY (A),1.75,ARS (A),2.13,NFO (H),2.1,SUN (H),1.89,BHA (A),6.0,10.0
+108416,277,Egan,John Egan,Hull City,HUL,DEF,3.9,a,100,,True,15,fa98a860ed64,2.13,TOT (H),1.66,MCI (A),1.75,LIV (H),1.94,LEE (H),1.99,SUN (A),5.54,9.46
+114243,457,J.Murphy,Jacob Murphy,Newcastle,NEW,MID,5.9,a,100,,True,15,fa98a860ed64,2.13,IPS (A),1.69,BRE (A),1.67,MCI (H),1.91,NFO (H),1.73,CHE (A),5.49,9.13
+193278,280,Coyle,Lewie Coyle,Hull City,HUL,DEF,4.0,a,100,,True,15,fa98a860ed64,2.13,TOT (H),1.56,MCI (A),1.75,LIV (H),1.93,LEE (H),1.91,SUN (A),5.44,9.28
+202993,516,Bentancur,Rodrigo Bentancur,Spurs,TOT,MID,5.4,a,100,,True,15,fa98a860ed64,2.12,HUL (A),2.02,LIV (A),2.15,BOU (H),2.1,BHA (H),2.06,MCI (A),6.29,10.45
+226944,47,Kamara,Boubacar Kamara,Aston Villa,AVL,MID,5.0,a,100,,True,15,fa98a860ed64,2.12,COV (A),1.93,CHE (A),2.05,LEE (H),2.02,LIV (H),2.03,BOU (A),6.09,10.15
+216055,571,Florentino,Florentino Ibrain Morris Luís,Ipswich Town,IPS,MID,4.8,a,100,,True,15,fa98a860ed64,2.08,NEW (H),2.06,BHA (A),2.16,BRE (H),2.13,CHE (H),1.97,ARS (A),6.31,10.41
+513466,246,Röhl,Merlin Röhl,Everton,EVE,MID,4.9,a,100,,True,15,fa98a860ed64,2.08,BHA (A),1.98,NFO (A),2.13,SUN (H),2.01,MCI (H),1.95,LEE (A),6.19,10.15
+493250,431,Amad,Amad Diallo,Man Utd,MUN,MID,5.7,a,100,,True,15,fa98a860ed64,2.07,CRY (A),1.57,ARS (A),1.97,NFO (H),1.95,SUN (H),1.73,BHA (A),5.61,9.28
+166477,258,Castagne,Timothy Castagne,Fulham,FUL,DEF,4.5,a,100,,True,15,fa98a860ed64,2.07,BRE (H),1.41,LEE (A),1.53,BHA (H),1.51,ARS (H),1.67,NFO (A),5.01,8.19
+577016,151,Acheampong,Josh Acheampong,Chelsea,CHE,DEF,4.5,a,100,,True,15,fa98a860ed64,2.05,MCI (A),2.61,AVL (H),2.77,COV (A),2.9,IPS (A),2.65,NEW (H),7.44,12.99
+609873,244,Armstrong,Harrison Armstrong,Everton,EVE,MID,5.0,a,100,,True,15,fa98a860ed64,2.05,BHA (A),2.0,NFO (A),2.14,SUN (H),2.01,MCI (H),2.0,LEE (A),6.19,10.21
+227444,471,Milenković,Nikola Milenković,Nott'm Forest,NFO,DEF,5.4,a,100,,True,15,fa98a860ed64,2.05,SUN (A),2.18,EVE (H),1.86,MUN (A),1.99,NEW (A),2.23,FUL (H),6.1,10.32
+180135,339,Longstaff,Sean Longstaff,Leeds,LEE,MID,4.8,a,100,,True,15,fa98a860ed64,2.04,LIV (A),2.47,FUL (H),2.3,AVL (A),2.36,HUL (A),2.42,EVE (H),6.81,11.6
+611917,601,Williams-Barnett,Luca Williams-Barnett,Spurs,TOT,MID,4.4,a,100,,True,15,fa98a860ed64,2.01,HUL (A),1.79,LIV (A),1.97,BOU (H),1.98,BHA (H),1.81,MCI (A),5.76,9.56
+498444,583,Chavarria,Pep Chavarría,Chelsea,CHE,DEF,4.9,a,100,,True,15,fa98a860ed64,2.0,MCI (A),2.64,AVL (H),2.72,COV (A),2.7,IPS (A),2.58,NEW (H),7.35,12.63
+152551,213,Lerma,Jefferson Lerma Solís,Crystal Palace,CRY,MID,4.8,a,100,,True,15,fa98a860ed64,2.0,MUN (H),1.84,SUN (A),1.84,ARS (H),1.95,BOU (H),1.86,BRE (A),5.68,9.49
+204120,114,Boscagli,Olivier Boscagli,Brighton,BHA,DEF,4.5,a,100,,True,15,fa98a860ed64,2.0,EVE (H),1.99,IPS (H),1.51,FUL (A),1.61,TOT (A),1.71,MUN (H),5.5,8.82
+54469,64,Smith,Adam Smith,Bournemouth,BOU,DEF,4.5,a,100,,True,15,fa98a860ed64,1.98,ARS (A),2.96,COV (H),2.52,TOT (A),2.54,CRY (A),2.78,AVL (H),7.46,12.77
+222683,70,Kluivert,Justin Kluivert,Bournemouth,BOU,MID,5.9,a,100,,True,15,fa98a860ed64,1.98,ARS (A),2.87,COV (H),2.33,TOT (A),2.52,CRY (A),2.77,AVL (H),7.18,12.47
+560262,78,Kroupi.Jr,Junior Kroupi,Bournemouth,BOU,MID,7.3,a,100,,True,15,fa98a860ed64,1.96,ARS (A),2.8,COV (H),2.27,TOT (A),2.39,CRY (A),2.62,AVL (H),7.03,12.04
+106611,231,Keane,Michael Keane,Everton,EVE,DEF,4.7,a,100,,True,15,fa98a860ed64,1.96,BHA (A),1.83,NFO (A),1.89,SUN (H),1.75,MCI (H),1.8,LEE (A),5.69,9.24
+536661,551,N.Angulo,Nilson Angulo,Sunderland,SUN,MID,4.9,a,100,,True,15,fa98a860ed64,1.96,NFO (H),1.53,CRY (H),1.36,EVE (A),1.43,MUN (A),1.59,HUL (H),4.85,7.87
+431639,640,Flemming,Zian Flemming,Ipswich Town,IPS,FWD,5.5,a,100,,True,15,fa98a860ed64,1.95,NEW (H),1.87,BHA (A),2.0,BRE (H),1.98,CHE (H),1.7,ARS (A),5.82,9.51
+466052,399,Cherki,Rayan Cherki,Man City,MCI,MID,7.6,a,100,,True,15,fa98a860ed64,1.95,CHE (H),1.89,HUL (H),1.66,NEW (A),1.79,EVE (A),1.78,TOT (H),5.5,9.07
+592031,122,Minteh,Yankuba Minteh,Brighton,BHA,MID,5.8,a,100,,True,15,fa98a860ed64,1.95,EVE (H),1.87,IPS (H),1.39,FUL (A),1.44,TOT (A),1.61,MUN (H),5.21,8.26
+439509,557,Tzolis,Christos Tzolis,Arsenal,ARS,MID,6.0,a,100,,True,15,fa98a860ed64,1.92,BOU (H),1.93,MUN (H),1.92,CRY (A),1.93,FUL (A),2.44,IPS (H),5.78,10.14
+638987,631,Mbaye,Ibrahim Mbaye,Aston Villa,AVL,MID,6.0,a,100,,True,15,fa98a860ed64,1.92,COV (A),1.72,CHE (A),1.81,LEE (H),1.78,LIV (H),1.8,BOU (A),5.45,9.03
+435997,336,Okafor,Noah Okafor,Leeds,LEE,MID,5.8,d,75,Knock - 75% chance of playing,True,15,fa98a860ed64,1.88,LIV (A),3.03,FUL (H),2.79,AVL (A),2.79,HUL (A),3.02,EVE (H),7.71,13.52
+448104,9,Hincapie,Piero Hincapié,Arsenal,ARS,DEF,5.2,a,100,,True,15,fa98a860ed64,1.87,BOU (H),1.78,MUN (H),1.79,CRY (A),1.75,FUL (A),1.99,IPS (H),5.44,9.18
+450063,644,Timber,Quinten Timber,Crystal Palace,CRY,MID,4.9,a,100,,True,15,fa98a860ed64,1.87,MUN (H),1.74,SUN (A),1.67,ARS (H),1.85,BOU (H),1.8,BRE (A),5.29,8.94
+465694,405,N.Gonzalez,Nico González Iglesias,Newcastle,NEW,MID,5.5,a,100,,True,15,fa98a860ed64,1.87,IPS (A),1.61,BRE (A),1.64,MCI (H),1.77,NFO (H),1.66,CHE (A),5.12,8.55
+232351,282,Giles,Ryan Giles,Hull City,HUL,DEF,4.0,a,100,,True,15,fa98a860ed64,1.87,TOT (H),1.35,MCI (A),1.46,LIV (H),1.64,LEE (H),1.61,SUN (A),4.68,7.93
+209244,398,Foden,Phil Foden,Man City,MCI,MID,6.8,a,100,,True,15,fa98a860ed64,1.86,CHE (H),1.88,HUL (H),1.59,NEW (A),1.74,EVE (A),1.78,TOT (H),5.34,8.85
+244860,247,Hackney,Hayden Hackney,Everton,EVE,MID,5.3,a,100,,True,15,fa98a860ed64,1.85,BHA (A),1.8,NFO (A),1.96,SUN (H),1.82,MCI (H),1.8,LEE (A),5.61,9.23
+198869,10,White,Benjamin White,Arsenal,ARS,DEF,5.3,a,100,,True,15,fa98a860ed64,1.84,BOU (H),1.81,MUN (H),1.79,CRY (A),1.71,FUL (A),2.0,IPS (H),5.44,9.15
+597462,585,Herrington,Lucas Herrington,Hull City,HUL,DEF,3.9,a,100,,True,15,fa98a860ed64,1.83,TOT (H),1.56,MCI (A),1.63,LIV (H),1.72,LEE (H),1.71,SUN (A),5.02,8.46
+153682,260,Wilson,Harry Wilson,Leeds,LEE,MID,6.1,a,100,,True,15,fa98a860ed64,1.81,LIV (A),2.17,FUL (H),2.01,AVL (A),2.21,HUL (A),2.34,EVE (H),5.99,10.54
+221466,498,Senesi,Marcos Senesi Barón,Spurs,TOT,DEF,5.6,a,100,,True,15,fa98a860ed64,1.79,HUL (A),1.43,LIV (A),1.65,BOU (H),1.82,BHA (H),1.48,MCI (A),4.86,8.16
+243526,331,Gudmundsson,Gabriel Gudmundsson,Leeds,LEE,DEF,4.5,a,100,,True,15,fa98a860ed64,1.76,LIV (A),2.39,FUL (H),2.16,AVL (A),2.42,HUL (A),2.52,EVE (H),6.32,11.27
+158499,75,Christie,Ryan Christie,Bournemouth,BOU,MID,5.0,a,100,,True,15,fa98a860ed64,1.72,ARS (A),2.06,COV (H),1.81,TOT (A),1.91,CRY (A),1.98,AVL (H),5.59,9.48
+184341,430,Mount,Mason Mount,Man Utd,MUN,MID,5.4,a,100,,True,15,fa98a860ed64,1.72,CRY (A),1.36,ARS (A),1.68,NFO (H),1.77,SUN (H),1.66,BHA (A),4.75,8.18
+232787,519,Gallagher,Conor Gallagher,Spurs,TOT,MID,5.2,a,100,,True,15,fa98a860ed64,1.69,HUL (A),1.48,LIV (A),1.61,BOU (H),1.69,BHA (H),1.52,MCI (A),4.77,7.99
+490884,617,Cho,Mohamed-Ali Cho,Hull City,HUL,MID,5.0,a,100,,True,15,fa98a860ed64,1.69,TOT (H),1.33,MCI (A),1.44,LIV (H),1.53,LEE (H),1.49,SUN (A),4.46,7.48
+467779,130,Wieffer,Mats Wieffer,Brighton,BHA,DEF,4.8,a,100,,True,15,fa98a860ed64,1.66,EVE (H),1.76,IPS (H),1.28,FUL (A),1.37,TOT (A),1.34,MUN (H),4.71,7.41
+571779,570,Palacios,César Palacios,Fulham,FUL,MID,5.2,a,100,,True,15,fa98a860ed64,1.65,BRE (H),1.32,LEE (A),1.38,BHA (H),1.32,ARS (H),1.44,NFO (A),4.34,7.11
+532605,162,Andrey Santos,Andrey Nascimento dos Santos,Man Utd,MUN,MID,4.6,a,100,,True,15,fa98a860ed64,1.64,CRY (A),1.43,ARS (A),1.65,NFO (H),1.77,SUN (H),1.6,BHA (A),4.72,8.09
+184349,269,Sessegnon,Ryan Sessegnon,Fulham,FUL,DEF,4.3,d,75,Thigh injury - 75% chance of playing,True,15,fa98a860ed64,1.63,BRE (H),1.63,LEE (A),1.79,BHA (H),1.7,ARS (H),1.77,NFO (A),5.05,8.53
+220237,447,Botman,Sven Botman,Newcastle,NEW,DEF,5.0,a,100,,True,15,fa98a860ed64,1.62,IPS (A),1.04,BRE (A),1.03,MCI (H),1.28,NFO (H),1.1,CHE (A),3.69,6.07
+56979,101,Henderson,Jordan Henderson,Chelsea,CHE,MID,4.9,a,100,,True,15,fa98a860ed64,1.59,MCI (A),1.8,AVL (H),1.81,COV (A),1.87,IPS (A),1.81,NEW (H),5.21,8.89
+514514,381,Koumas,Lewis Koumas,Liverpool,LIV,MID,4.9,a,100,,True,15,fa98a860ed64,1.59,LEE (H),1.02,TOT (H),1.04,HUL (A),1.0,AVL (A),1.21,COV (H),3.64,5.86
+119090,618,Goretzka,Leon Goretzka,Aston Villa,AVL,MID,5.9,a,100,,True,15,fa98a860ed64,1.58,COV (A),1.47,CHE (A),1.54,LEE (H),1.52,LIV (H),1.55,BOU (A),4.59,7.67
+172850,643,Chilwell,Ben Chilwell,Crystal Palace,CRY,DEF,4.3,a,100,,True,15,fa98a860ed64,1.57,MUN (H),1.41,SUN (A),1.33,ARS (H),1.49,BOU (H),1.37,BRE (A),4.31,7.16
+533646,647,Osorio,Darío Osorio,Crystal Palace,CRY,MID,5.4,a,100,,True,15,fa98a860ed64,1.57,MUN (H),1.33,SUN (A),1.25,ARS (H),1.45,BOU (H),1.36,BRE (A),4.14,6.95
+214225,329,Rodon,Joe Rodon,Leeds,LEE,DEF,4.2,a,100,,True,15,fa98a860ed64,1.55,LIV (A),1.93,FUL (H),1.82,AVL (A),1.93,HUL (A),2.0,EVE (H),5.29,9.22
+551050,635,Larsson,Hugo Larsson,Fulham,FUL,MID,5.0,d,75,Unspecified injury - 75% chance of playing,True,15,fa98a860ed64,1.54,BRE (H),1.66,LEE (A),1.72,BHA (H),1.73,ARS (H),1.77,NFO (A),4.92,8.43
+60689,490,Wood,Chris Wood,Nott'm Forest,NFO,FWD,5.6,a,100,,True,15,fa98a860ed64,1.54,SUN (A),1.63,EVE (H),1.6,MUN (A),1.6,NEW (A),1.61,FUL (H),4.77,7.97
+690838,582,Madjo,Brian Madjo,Aston Villa,AVL,FWD,5.3,a,100,,True,15,fa98a860ed64,1.54,COV (A),1.45,CHE (A),1.5,LEE (H),1.5,LIV (H),1.49,BOU (A),4.5,7.49
+207283,97,Jensen,Mathias Jensen,Brentford,BRE,MID,5.4,a,100,,True,15,fa98a860ed64,1.48,FUL (A),1.51,NEW (H),1.7,IPS (A),1.69,COV (A),1.73,CRY (H),4.68,8.1
+508395,102,Yarmoliuk,Yehor Yarmoliuk,Brentford,BRE,MID,4.6,a,100,,True,15,fa98a860ed64,1.48,FUL (A),1.49,NEW (H),1.61,IPS (A),1.71,COV (A),1.72,CRY (H),4.58,8.01
+550615,242,George,Tyrique George,Everton,EVE,MID,5.5,a,100,,True,15,fa98a860ed64,1.46,BHA (A),1.49,NFO (A),1.54,SUN (H),1.46,MCI (H),1.46,LEE (A),4.49,7.41
+481624,318,Philogene,Jaden Philogene,Ipswich Town,IPS,MID,5.4,a,100,,True,15,fa98a860ed64,1.46,NEW (H),1.38,BHA (A),1.42,BRE (H),1.39,CHE (H),1.31,ARS (A),4.26,6.95
+441191,450,Livramento,Tino Livramento,Newcastle,NEW,DEF,4.8,d,75,Thigh injury - 75% chance of playing,True,15,fa98a860ed64,1.46,IPS (A),1.24,BRE (A),1.25,MCI (H),1.5,NFO (H),1.28,CHE (A),3.94,6.73
+154043,649,Maitland-Niles,Ainsley Maitland-Niles,Everton,EVE,DEF,4.4,a,100,,True,15,fa98a860ed64,1.44,BHA (A),1.28,NFO (A),1.43,SUN (H),1.21,MCI (H),1.21,LEE (A),4.14,6.56
+244723,204,Mitchell,Tyrick Mitchell,Crystal Palace,CRY,DEF,4.3,d,75,Unspecified injury - 75% chance of playing,True,15,fa98a860ed64,1.41,MUN (H),1.72,SUN (A),1.62,ARS (H),1.72,BOU (H),1.62,BRE (A),4.75,8.09
+174594,347,Nmecha,Lukas Nmecha,Leeds,LEE,FWD,5.2,a,100,,True,15,fa98a860ed64,1.41,LIV (A),1.63,FUL (H),1.54,AVL (A),1.71,HUL (A),1.75,EVE (H),4.59,8.04
+76357,266,Cairney,Tom Cairney,Fulham,FUL,MID,4.9,a,100,,True,15,fa98a860ed64,1.41,BRE (H),1.16,LEE (A),1.21,BHA (H),1.21,ARS (H),1.28,NFO (A),3.79,6.28
+50175,136,Welbeck,Danny Welbeck,Chelsea,CHE,FWD,5.7,a,100,,True,15,fa98a860ed64,1.39,MCI (A),1.64,AVL (H),1.69,COV (A),1.96,IPS (A),1.7,NEW (H),4.71,8.38
+444463,145,Fofana,Wesley Fofana,Chelsea,CHE,DEF,5.0,a,100,,True,15,fa98a860ed64,1.34,MCI (A),1.53,AVL (H),1.64,COV (A),1.81,IPS (A),1.7,NEW (H),4.52,8.03
+456512,483,Ndoye,Dan Ndoye,Nott'm Forest,NFO,MID,5.4,a,100,,True,15,fa98a860ed64,1.34,SUN (A),1.45,EVE (H),1.4,MUN (A),1.36,NEW (A),1.31,FUL (H),4.19,6.86
+620109,152,Palestra,Marco Palestra,Chelsea,CHE,DEF,5.2,a,100,,True,15,fa98a860ed64,1.33,MCI (A),1.82,AVL (H),1.99,COV (A),2.15,IPS (A),1.92,NEW (H),5.13,9.2
+242898,209,Johnson,Brennan Johnson,Everton,EVE,MID,5.7,a,100,,True,15,fa98a860ed64,1.33,BHA (A),1.39,NFO (A),1.44,SUN (H),1.33,MCI (H),1.35,LEE (A),4.16,6.84
+496181,638,Norton-Cuffy,Brooke Norton-Cuffy,Hull City,HUL,DEF,3.9,a,100,,True,15,fa98a860ed64,1.33,TOT (H),1.12,MCI (A),1.2,LIV (H),1.33,LEE (H),1.29,SUN (A),3.65,6.28
+427637,337,Aaronson,Brenden Aaronson,Leeds,LEE,MID,5.2,a,100,,True,15,fa98a860ed64,1.29,LIV (A),1.42,FUL (H),1.34,AVL (A),1.51,HUL (A),1.55,EVE (H),4.05,7.11
+613804,620,Diouf,El Hadji Malick Diouf,Brentford,BRE,DEF,4.4,a,100,,True,15,fa98a860ed64,1.24,FUL (A),1.24,NEW (H),1.44,IPS (A),1.5,COV (A),1.46,CRY (H),3.92,6.88
+173878,176,Dasilva,Jay Dasilva,Coventry City,COV,DEF,4.0,a,100,,True,15,fa98a860ed64,1.23,AVL (H),1.12,BOU (A),1.14,CHE (H),1.3,BRE (H),1.15,LIV (A),3.5,5.95
+196100,584,Hamer,Gustavo Hamer,Coventry City,COV,MID,5.2,a,100,,True,15,fa98a860ed64,1.23,AVL (H),1.12,BOU (A),1.15,CHE (H),1.25,BRE (H),1.17,LIV (A),3.5,5.92
+482609,144,Gusto,Malo Gusto,Chelsea,CHE,DEF,4.8,a,100,,True,15,fa98a860ed64,1.22,MCI (A),1.58,AVL (H),1.59,COV (A),1.72,IPS (A),1.55,NEW (H),4.39,7.66
+512123,614,Hadjam,Jaouen Hadjam,Brighton,BHA,DEF,4.5,a,100,,True,15,fa98a860ed64,1.21,EVE (H),1.3,IPS (H),1.0,FUL (A),1.04,TOT (A),1.06,MUN (H),3.51,5.61
+428580,104,Onyeka,Frank Onyeka,Coventry City,COV,MID,4.8,a,100,,True,15,fa98a860ed64,1.21,AVL (H),1.13,BOU (A),1.15,CHE (H),1.23,BRE (H),1.2,LIV (A),3.48,5.91
+570526,520,Bergvall,Lucas Bergvall,Spurs,TOT,MID,5.3,a,100,,True,15,fa98a860ed64,1.2,HUL (A),0.98,LIV (A),1.11,BOU (H),1.13,BHA (H),1.03,MCI (A),3.29,5.45
+499169,7,Lewis-Skelly,Myles Lewis-Skelly,Arsenal,ARS,MID,5.2,a,100,,True,15,fa98a860ed64,1.19,BOU (H),1.18,MUN (H),1.25,CRY (A),1.33,FUL (A),1.52,IPS (H),3.62,6.47
+171287,359,Gomez,Joe Gomez,Liverpool,LIV,DEF,4.9,a,100,,True,15,fa98a860ed64,1.18,LEE (H),0.94,TOT (H),0.91,HUL (A),0.86,AVL (A),1.16,COV (H),3.03,5.05
+119471,446,Schär,Fabian Schär,Newcastle,NEW,DEF,4.8,a,100,,True,15,fa98a860ed64,1.17,IPS (A),0.7,BRE (A),0.68,MCI (H),0.83,NFO (H),0.74,CHE (A),2.55,4.12
+606745,421,Heaven,Ayden Heaven,Man Utd,MUN,DEF,4.2,a,100,,True,15,fa98a860ed64,1.16,CRY (A),0.78,ARS (A),0.9,NFO (H),1.01,SUN (H),0.94,BHA (A),2.83,4.78
+449429,306,Greaves,Jacob Greaves,Ipswich Town,IPS,DEF,3.8,a,100,,True,15,fa98a860ed64,1.15,NEW (H),1.2,BHA (A),1.24,BRE (H),1.17,CHE (H),1.17,ARS (A),3.6,5.94
+210462,488,I.Sangaré,Ibrahim Sangaré,Nott'm Forest,NFO,MID,4.6,a,100,,True,15,fa98a860ed64,1.14,SUN (A),1.15,EVE (H),1.15,MUN (A),1.21,NEW (A),1.12,FUL (H),3.44,5.78
+454490,120,Svoboda,Michael Svoboda,Brighton,BHA,DEF,5.0,a,100,,True,15,fa98a860ed64,1.14,EVE (H),1.22,IPS (H),0.93,FUL (A),1.0,TOT (A),0.94,MUN (H),3.3,5.24
+487053,506,Udogie,Destiny Udogie,Spurs,TOT,DEF,4.4,a,100,,True,15,fa98a860ed64,1.14,HUL (A),0.9,LIV (A),1.04,BOU (H),1.11,BHA (H),0.96,MCI (A),3.08,5.15
+549940,646,Fofana,Malick Fofana,Sunderland,SUN,MID,5.3,a,100,,True,15,fa98a860ed64,1.14,NFO (H),0.93,CRY (H),0.85,EVE (A),0.88,MUN (A),1.0,HUL (H),2.92,4.8
+437497,641,Bard,Melvin Bard,Leeds,LEE,DEF,4.5,a,100,,True,15,fa98a860ed64,1.13,LIV (A),1.34,FUL (H),1.3,AVL (A),1.34,HUL (A),1.36,EVE (H),3.76,6.46
+242313,207,Mingueza,Oscar Mingueza,Crystal Palace,CRY,DEF,4.2,a,100,,True,15,fa98a860ed64,1.13,MUN (H),1.07,SUN (A),1.03,ARS (H),1.14,BOU (H),1.1,BRE (A),3.23,5.47
+216094,357,Frimpong,Jeremie Frimpong,Liverpool,LIV,DEF,5.1,d,75,Illness - 75% chance of playing,True,15,fa98a860ed64,1.12,LEE (H),1.1,TOT (H),1.11,HUL (A),1.02,AVL (A),1.4,COV (H),3.34,5.76
+489888,77,Adli,Amine Adli,Bournemouth,BOU,MID,4.8,a,100,,True,15,fa98a860ed64,1.1,ARS (A),1.31,COV (H),1.12,TOT (A),1.23,CRY (A),1.28,AVL (H),3.53,6.04
+445044,521,Kulusevski,Dejan Kulusevski,Spurs,TOT,MID,6.5,a,100,,True,15,fa98a860ed64,1.09,HUL (A),0.99,LIV (A),1.09,BOU (H),1.14,BHA (H),1.01,MCI (A),3.17,5.32
+241293,186,Mason-Clark,Ephron Mason-Clark,Coventry City,COV,MID,5.2,a,100,,True,15,fa98a860ed64,1.09,AVL (H),0.97,BOU (A),1.07,CHE (H),1.14,BRE (H),1.0,LIV (A),3.13,5.27
+106760,423,Shaw,Luke Shaw,Man Utd,MUN,DEF,4.2,d,50,Unspecified injury - 50% chance of playing,True,15,fa98a860ed64,1.07,CRY (A),2.05,ARS (A),2.72,NFO (H),2.73,SUN (H),2.11,BHA (A),5.84,10.68
+95658,418,Maguire,Harry Maguire,Man Utd,MUN,DEF,4.5,d,50,Unspecified injury - 50% chance of playing,True,15,fa98a860ed64,1.05,CRY (A),1.72,ARS (A),2.08,NFO (H),2.24,SUN (H),1.97,BHA (A),4.85,9.06
+496661,245,Dibling,Tyler Dibling,Everton,EVE,MID,5.3,a,100,,True,15,fa98a860ed64,1.05,BHA (A),1.09,NFO (A),1.06,SUN (H),1.03,MCI (H),1.05,LEE (A),3.2,5.27
+627221,599,Cherif,Sidiki Cherif,Coventry City,COV,FWD,5.0,a,100,,True,15,fa98a860ed64,1.04,AVL (H),0.95,BOU (A),1.0,CHE (H),1.04,BRE (H),0.98,LIV (A),2.99,5.01
+441264,552,Brobbey,Brian Brobbey,Sunderland,SUN,FWD,5.6,d,50,Muscular injury - 50% chance of playing,True,15,fa98a860ed64,1.03,NFO (H),1.39,CRY (H),1.16,EVE (A),1.21,MUN (A),1.37,HUL (H),3.58,6.16
+442967,562,Maeda,Daizen Maeda,Ipswich Town,IPS,MID,5.2,a,100,,True,15,fa98a860ed64,1.03,NEW (H),1.0,BHA (A),1.04,BRE (H),1.04,CHE (H),0.98,ARS (A),3.07,5.08
+88894,46,Barkley,Ross Barkley,Aston Villa,AVL,MID,4.9,a,100,,True,15,fa98a860ed64,1.03,COV (A),0.97,CHE (A),1.01,LEE (H),0.99,LIV (H),1.05,BOU (A),3.0,5.04
+214285,364,Tsimikas,Kostas Tsimikas,Liverpool,LIV,DEF,4.8,a,100,,True,15,fa98a860ed64,1.02,LEE (H),0.75,TOT (H),0.75,HUL (A),0.71,AVL (A),0.88,COV (H),2.52,4.11
+205533,224,Nketiah,Eddie Nketiah,Crystal Palace,CRY,FWD,5.3,a,100,,True,15,fa98a860ed64,1.01,MUN (H),0.87,SUN (A),0.79,ARS (H),0.89,BOU (H),0.88,BRE (A),2.67,4.44
+111317,74,Brooks,David Brooks,Bournemouth,BOU,MID,4.9,a,100,,True,15,fa98a860ed64,1.0,ARS (A),1.27,COV (H),1.0,TOT (A),1.15,CRY (A),1.22,AVL (H),3.27,5.64
+230001,422,Mazraoui,Noussair Mazraoui,Man Utd,MUN,DEF,4.3,a,100,,True,15,fa98a860ed64,0.96,CRY (A),0.58,ARS (A),0.74,NFO (H),0.83,SUN (H),0.73,BHA (A),2.28,3.83
+244858,100,Carvalho,Fábio Freitas Gouveia Carvalho,Brentford,BRE,MID,5.0,a,100,,True,15,fa98a860ed64,0.93,FUL (A),0.92,NEW (H),1.05,IPS (A),0.93,COV (A),1.0,CRY (H),2.91,4.84
+611665,461,Touré,Bazoumana Touré,Newcastle,NEW,MID,5.6,a,100,,True,15,fa98a860ed64,0.92,IPS (A),0.74,BRE (A),0.72,MCI (H),0.83,NFO (H),0.76,CHE (A),2.38,3.97
+638411,612,Methalie,Dayann Méthalie,Sunderland,SUN,DEF,4.5,a,100,,True,15,fa98a860ed64,0.92,NFO (H),0.58,CRY (H),0.58,EVE (A),0.57,MUN (A),0.73,HUL (H),2.09,3.39
+241117,310,Matusiwa,Azor Matusiwa,Ipswich Town,IPS,MID,4.9,a,100,,True,15,fa98a860ed64,0.91,NEW (H),0.88,BHA (A),0.95,BRE (H),0.96,CHE (H),0.88,ARS (A),2.74,4.58
+561245,81,Rodríguez,Álvaro Rodríguez,Bournemouth,BOU,FWD,6.0,a,100,,True,15,fa98a860ed64,0.88,ARS (A),1.11,COV (H),0.95,TOT (A),1.06,CRY (A),1.07,AVL (H),2.94,5.07
+543158,568,Barco,Valentín Barco,Chelsea,CHE,MID,5.3,a,100,,True,15,fa98a860ed64,0.88,MCI (A),0.98,AVL (H),1.05,COV (A),1.25,IPS (A),1.05,NEW (H),2.91,5.21
+201895,535,Alderete,Omar Alderete,Sunderland,SUN,DEF,4.8,d,75,Illness - 75% chance of playing,True,15,fa98a860ed64,0.88,NFO (H),0.43,CRY (H),0.4,EVE (A),0.39,MUN (A),0.53,HUL (H),1.72,2.64
+180974,458,Joelinton,Joelinton Cássio Apolinário de Lira,Newcastle,NEW,MID,5.4,a,100,,True,15,fa98a860ed64,0.85,IPS (A),0.66,BRE (A),0.65,MCI (H),0.71,NFO (H),0.68,CHE (A),2.16,3.56
+246301,255,J.Cuenca,Jorge Cuenca Barreno,Fulham,FUL,DEF,4.4,a,100,,True,15,fa98a860ed64,0.84,BRE (H),0.32,LEE (A),0.32,BHA (H),0.34,ARS (H),0.37,NFO (A),1.48,2.2
+496208,72,Gannon-Doak,Ben Gannon-Doak,Bournemouth,BOU,MID,4.7,a,100,,True,15,fa98a860ed64,0.83,ARS (A),0.99,COV (H),0.83,TOT (A),0.92,CRY (A),0.93,AVL (H),2.65,4.5
+223541,370,Chiesa,Federico Chiesa,Liverpool,LIV,MID,5.3,a,100,,True,15,fa98a860ed64,0.75,LEE (H),0.36,TOT (H),0.37,HUL (A),0.34,AVL (A),0.42,COV (H),1.48,2.24
+214590,611,Wan-Bissaka,Aaron Wan-Bissaka,Aston Villa,AVL,DEF,4.5,a,100,,True,15,fa98a860ed64,0.73,COV (A),0.57,CHE (A),0.65,LEE (H),0.61,LIV (H),0.63,BOU (A),1.95,3.19
+209046,482,Hudson-Odoi,Callum Hudson-Odoi,Nott'm Forest,NFO,MID,5.7,a,100,,True,15,fa98a860ed64,0.72,SUN (A),0.79,EVE (H),0.79,MUN (A),0.76,NEW (A),0.72,FUL (H),2.3,3.78
+155408,71,Cook,Lewis Cook,Bournemouth,BOU,MID,4.9,a,100,,True,15,fa98a860ed64,0.72,ARS (A),0.86,COV (H),0.69,TOT (A),0.76,CRY (A),0.79,AVL (H),2.26,3.81
+471551,652,Azeez,Femi Azeez,Brighton,BHA,MID,5.5,a,100,,True,15,fa98a860ed64,0.71,EVE (H),0.7,IPS (H),0.57,FUL (A),0.54,TOT (A),0.58,MUN (H),1.97,3.1
+560552,263,Kevin,Kevin Santos Lopes de Macedo,Fulham,FUL,MID,5.1,a,100,,True,15,fa98a860ed64,0.71,BRE (H),0.56,LEE (A),0.59,BHA (H),0.53,ARS (H),0.6,NFO (A),1.85,2.99
+147675,320,Akpom,Chuba Akpom,Ipswich Town,IPS,FWD,5.0,a,100,,True,15,fa98a860ed64,0.7,NEW (H),0.66,BHA (A),0.7,BRE (H),0.7,CHE (H),0.62,ARS (A),2.06,3.38
+108413,212,Hughes,Will Hughes,Crystal Palace,CRY,MID,4.2,a,100,,True,15,fa98a860ed64,0.69,MUN (H),0.63,SUN (A),0.63,ARS (H),0.69,BOU (H),0.65,BRE (A),1.95,3.29
+699989,550,Jocelin.T,Djiamgone Jocelin Ta Bi,Sunderland,SUN,MID,4.9,a,100,,True,15,fa98a860ed64,0.65,NFO (H),0.46,CRY (H),0.45,EVE (A),0.45,MUN (A),0.52,HUL (H),1.56,2.53
+159506,473,Aina,Ola Aina,Nott'm Forest,NFO,DEF,4.1,a,100,,True,15,fa98a860ed64,0.64,SUN (A),0.67,EVE (H),0.59,MUN (A),0.66,NEW (A),0.7,FUL (H),1.89,3.25
+550864,420,Yoro,Leny Yoro,Man Utd,MUN,DEF,4.8,d,50,Hamstring injury - 50% chance of playing,True,15,fa98a860ed64,0.63,CRY (A),1.54,ARS (A),1.83,NFO (H),1.82,SUN (H),1.58,BHA (A),4.0,7.4
+91651,406,Kovačić,Mateo Kovačić,Man City,MCI,MID,5.3,d,75,Unspecified injury - 75% chance of playing,True,15,fa98a860ed64,0.63,CHE (H),0.92,HUL (H),0.82,NEW (A),0.92,EVE (A),0.9,TOT (H),2.37,4.19
+501390,309,Núñez,Marcelino Núñez,Ipswich Town,IPS,MID,4.7,a,100,,True,15,fa98a860ed64,0.6,NEW (H),0.59,BHA (A),0.65,BRE (H),0.66,CHE (H),0.61,ARS (A),1.84,3.12
+605972,633,Ahanor,Honest Ahanor,Crystal Palace,CRY,DEF,4.5,a,100,,True,15,fa98a860ed64,0.6,MUN (H),0.51,SUN (A),0.49,ARS (H),0.56,BOU (H),0.51,BRE (A),1.6,2.67
+485337,42,Guessand,Evann Guessand,Crystal Palace,CRY,MID,5.3,a,100,,True,15,fa98a860ed64,0.6,MUN (H),0.46,SUN (A),0.45,ARS (H),0.52,BOU (H),0.49,BRE (A),1.51,2.51
+616077,20,Dowman,Max Dowman,Arsenal,ARS,MID,5.2,a,100,,True,15,fa98a860ed64,0.58,BOU (H),0.66,MUN (H),0.65,CRY (A),0.64,FUL (A),0.9,IPS (H),1.9,3.44
+218997,195,Simms,Ellis Simms,Coventry City,COV,FWD,4.7,a,100,,True,15,fa98a860ed64,0.58,AVL (H),0.6,BOU (A),0.64,CHE (H),0.67,BRE (H),0.61,LIV (A),1.82,3.09
+624777,628,Allan,Allan Andrade Elias,Man City,MCI,MID,6.0,a,100,,True,15,fa98a860ed64,0.58,CHE (H),0.61,HUL (H),0.57,NEW (A),0.59,EVE (A),0.61,TOT (H),1.75,2.95
+502697,243,Alcaraz,Carlos Alcaraz Durán,Everton,EVE,MID,4.8,a,100,,True,15,fa98a860ed64,0.57,BHA (A),0.56,NFO (A),0.55,SUN (H),0.55,MCI (H),0.56,LEE (A),1.68,2.78
+465680,493,Kalimuendo,Arnaud Kalimuendo,Nott'm Forest,NFO,FWD,5.3,a,100,,True,15,fa98a860ed64,0.56,SUN (A),0.58,EVE (H),0.6,MUN (A),0.6,NEW (A),0.59,FUL (H),1.73,2.93
+626751,632,Ansah,Ilyas Ansah,Hull City,HUL,FWD,4.9,a,100,,True,15,fa98a860ed64,0.56,TOT (H),0.55,MCI (A),0.57,LIV (H),0.59,LEE (H),0.59,SUN (A),1.68,2.86
+434752,327,Bijol,Jaka Bijol,Leeds,LEE,DEF,4.9,a,100,,True,15,fa98a860ed64,0.55,LIV (A),0.68,FUL (H),0.66,AVL (A),0.79,HUL (A),0.78,EVE (H),1.89,3.46
+593117,164,Quenda,Geovany Quenda,Chelsea,CHE,MID,5.2,a,100,,True,15,fa98a860ed64,0.55,MCI (A),0.61,AVL (H),0.65,COV (A),0.75,IPS (A),0.65,NEW (H),1.82,3.22
+470315,478,Netz,Luca Netz,Nott'm Forest,NFO,DEF,4.4,a,100,,True,15,fa98a860ed64,0.52,SUN (A),0.51,EVE (H),0.46,MUN (A),0.55,NEW (A),0.58,FUL (H),1.49,2.62
+636852,462,Steur,Sean Steur,Newcastle,NEW,MID,4.7,d,75,Illness - 75% chance of playing,True,15,fa98a860ed64,0.52,IPS (A),0.37,BRE (A),0.37,MCI (H),0.4,NFO (H),0.38,CHE (A),1.26,2.04
+538007,594,David,Promise David,Brighton,BHA,FWD,5.9,a,100,,True,15,fa98a860ed64,0.51,EVE (H),0.65,IPS (H),0.48,FUL (A),0.45,TOT (A),0.5,MUN (H),1.64,2.59
+242882,62,Diakité,Bafodé Diakité,Bournemouth,BOU,DEF,4.9,a,100,,True,15,fa98a860ed64,0.5,ARS (A),0.59,COV (H),0.51,TOT (A),0.54,CRY (A),0.56,AVL (H),1.61,2.71
+149484,33,Mings,Tyrone Mings,Aston Villa,AVL,DEF,4.5,d,75,Hamstring injury - 75% chance of playing,True,15,fa98a860ed64,0.5,COV (A),0.42,CHE (A),0.47,LEE (H),0.45,LIV (H),0.5,BOU (A),1.39,2.34
+604211,668,Tutierov,Tymur Tutierov,Sunderland,SUN,MID,4.6,a,100,,True,15,fa98a860ed64,0.49,NFO (H),0.28,CRY (H),0.28,EVE (A),0.28,MUN (A),0.31,HUL (H),1.05,1.64
+612855,600,Osman,Ibrahim Osman,Brighton,BHA,MID,4.9,a,100,,True,15,fa98a860ed64,0.48,EVE (H),0.5,IPS (H),0.37,FUL (A),0.36,TOT (A),0.39,MUN (H),1.35,2.1
+613221,634,Fernandez-Pardo,Matias Fernandez-Pardo,Newcastle,NEW,FWD,5.8,a,100,,True,15,fa98a860ed64,0.48,IPS (A),0.37,BRE (A),0.35,MCI (H),0.39,NFO (H),0.37,CHE (A),1.2,1.96
+547027,543,Diarra,Habib Diarra,Sunderland,SUN,MID,5.3,d,50,Muscular injury - 50% chance of playing,True,15,fa98a860ed64,0.47,NFO (H),0.32,CRY (H),0.3,EVE (A),0.3,MUN (A),0.33,HUL (H),1.09,1.72
+632794,559,Bamba,Aladji Bamba,Newcastle,NEW,MID,4.7,a,100,,True,15,fa98a860ed64,0.46,IPS (A),0.41,BRE (A),0.39,MCI (H),0.43,NFO (H),0.42,CHE (A),1.26,2.11
+513086,93,Schuster,Jannik Schuster,Brentford,BRE,DEF,4.4,a,100,,True,15,fa98a860ed64,0.45,FUL (A),0.4,NEW (H),0.46,IPS (A),0.5,COV (A),0.49,CRY (H),1.32,2.31
+661888,575,Yirenkyi,Caleb Yirenkyi,Coventry City,COV,MID,4.7,d,75,Unspecified injury - 75% chance of playing,True,15,fa98a860ed64,0.44,AVL (H),0.44,BOU (A),0.42,CHE (H),0.46,BRE (H),0.48,LIV (A),1.3,2.24
+552946,574,Hjertø-Dahl,Jens Hjertø-Dahl,Hull City,HUL,MID,4.7,a,100,,True,15,fa98a860ed64,0.43,TOT (H),0.36,MCI (A),0.38,LIV (H),0.4,LEE (H),0.39,SUN (A),1.17,1.96
+500033,636,Ángel,Manuel Ángel Morán Ibáñez,Fulham,FUL,MID,5.0,a,100,,True,15,fa98a860ed64,0.39,BRE (H),0.34,LEE (A),0.33,BHA (H),0.34,ARS (H),0.35,NFO (A),1.06,1.75
+577285,51,George Hemmings,George Hemmings,Aston Villa,AVL,MID,4.3,a,100,,True,15,fa98a860ed64,0.37,COV (A),0.37,CHE (A),0.37,LEE (H),0.36,LIV (H),0.37,BOU (A),1.1,1.84
+491501,378,McConnell,James McConnell,Liverpool,LIV,MID,4.3,a,100,,True,15,fa98a860ed64,0.37,LEE (H),0.17,TOT (H),0.18,HUL (A),0.18,AVL (A),0.22,COV (H),0.72,1.11
+486520,344,Gruev,Ilia Gruev,Leeds,LEE,MID,5.0,a,100,,True,15,fa98a860ed64,0.36,LIV (A),0.37,FUL (H),0.36,AVL (A),0.4,HUL (A),0.4,EVE (H),1.09,1.89
+647839,645,Mouzakitis,Christos Mouzakitis,Hull City,HUL,MID,5.0,a,100,,True,15,fa98a860ed64,0.32,TOT (H),0.25,MCI (A),0.26,LIV (H),0.28,LEE (H),0.27,SUN (A),0.82,1.37
+576628,435,Lacey,Shea Lacey,Man Utd,MUN,MID,4.9,a,100,,True,15,fa98a860ed64,0.3,CRY (A),0.25,ARS (A),0.3,NFO (H),0.32,SUN (H),0.29,BHA (A),0.84,1.46
+500040,11,Mosquera,Cristhian Mosquera,Arsenal,ARS,DEF,5.1,a,100,,True,15,fa98a860ed64,0.29,BOU (H),0.29,MUN (H),0.31,CRY (A),0.36,FUL (A),0.41,IPS (H),0.89,1.67
+115556,508,Davies,Ben Davies,Spurs,TOT,DEF,3.9,a,100,,True,15,fa98a860ed64,0.27,HUL (A),0.23,LIV (A),0.25,BOU (H),0.26,BHA (H),0.25,MCI (A),0.75,1.26
+183656,103,Dasilva,Josh Dasilva,Brentford,BRE,MID,4.8,a,100,,True,15,fa98a860ed64,0.26,FUL (A),0.25,NEW (H),0.29,IPS (A),0.26,COV (A),0.27,CRY (H),0.8,1.33
+608227,576,Stroud,Elliot Stroud,Hull City,HUL,MID,4.9,d,25,Calf injury - 25% chance of playing,True,15,fa98a860ed64,0.24,TOT (H),1.21,MCI (A),1.26,LIV (H),1.29,LEE (H),1.27,SUN (A),2.71,5.28
+240514,564,Scherpen,Kjell Scherpen,Ipswich Town,IPS,GK,4.4,a,100,,True,15,fa98a860ed64,0.24,NEW (H),0.23,BHA (A),0.25,BRE (H),0.26,CHE (H),0.26,ARS (A),0.73,1.25
+469272,190,Tchaouna,Loum Tchaouna,Coventry City,COV,MID,5.2,a,100,,True,15,fa98a860ed64,0.24,AVL (H),0.23,BOU (A),0.24,CHE (H),0.25,BRE (H),0.23,LIV (A),0.71,1.19
+661313,651,J.Angulo,Juan Angulo,Sunderland,SUN,FWD,4.4,a,100,,True,15,fa98a860ed64,0.24,NFO (H),0.17,CRY (H),0.17,EVE (A),0.17,MUN (A),0.18,HUL (H),0.58,0.93
+121709,199,Benitez,Walter Benítez,Crystal Palace,CRY,GK,4.5,a,100,,True,15,fa98a860ed64,0.23,MUN (H),0.23,SUN (A),0.21,ARS (H),0.23,BOU (H),0.22,BRE (A),0.67,1.13
+595085,679,McDonnell,Grady McDonnell,Nott'm Forest,NFO,MID,4.5,a,100,,True,15,fa98a860ed64,0.22,SUN (A),0.23,EVE (H),0.23,MUN (A),0.23,NEW (A),0.21,FUL (H),0.68,1.12
+631000,637,Vaz,Robinio Vaz,Hull City,HUL,FWD,5.0,a,100,,True,15,fa98a860ed64,0.22,TOT (H),0.2,MCI (A),0.21,LIV (H),0.22,LEE (H),0.22,SUN (A),0.63,1.07
+158983,374,Endo,Endo Wataru,Liverpool,LIV,MID,4.8,a,100,,True,15,fa98a860ed64,0.21,LEE (H),0.07,TOT (H),0.07,HUL (A),0.06,AVL (A),0.08,COV (H),0.35,0.5
+549939,560,Penders,Mike Penders,Chelsea,CHE,GK,4.4,a,100,,True,15,fa98a860ed64,0.2,MCI (A),0.24,AVL (H),0.26,COV (A),0.3,IPS (A),0.26,NEW (H),0.7,1.26
+160817,285,McNair,Paddy McNair,Hull City,HUL,DEF,3.9,a,100,,True,15,fa98a860ed64,0.2,TOT (H),0.2,MCI (A),0.21,LIV (H),0.24,LEE (H),0.24,SUN (A),0.61,1.09
+587982,648,Bahoya,Jean-Mattéo Bahoya,Leeds,LEE,MID,4.8,a,100,,True,15,fa98a860ed64,0.19,LIV (A),0.2,FUL (H),0.19,AVL (A),0.21,HUL (A),0.2,EVE (H),0.58,0.99
+72147,29,M.Bizot,Marco Bizot,Aston Villa,AVL,GK,4.5,a,100,,True,15,fa98a860ed64,0.19,COV (A),0.15,CHE (A),0.16,LEE (H),0.15,LIV (H),0.16,BOU (A),0.5,0.81
+109745,2,Arrizabalaga,Kepa Arrizabalaga Revuelta,Arsenal,ARS,GK,4.9,a,100,,True,15,fa98a860ed64,0.18,BOU (H),0.18,MUN (H),0.19,CRY (A),0.21,FUL (A),0.23,IPS (H),0.54,0.98
+67089,497,Dubravka,Martin Dubravka,Spurs,TOT,GK,3.8,a,100,,True,15,fa98a860ed64,0.18,HUL (A),0.14,LIV (A),0.16,BOU (H),0.16,BHA (H),0.16,MCI (A),0.48,0.8
+98747,442,Pope,Nick Pope,Newcastle,NEW,GK,4.8,a,100,,True,15,fa98a860ed64,0.18,IPS (A),0.15,BRE (A),0.15,MCI (H),0.17,NFO (H),0.16,CHE (A),0.48,0.8
+109646,147,Tosin,Tosin Adarabioyo,Spurs,TOT,DEF,4.3,a,100,,True,15,fa98a860ed64,0.18,HUL (A),0.13,LIV (A),0.16,BOU (H),0.17,BHA (H),0.14,MCI (A),0.47,0.78
+173879,56,Abraham,Tammy Abraham,Aston Villa,AVL,FWD,5.5,a,100,,True,15,fa98a860ed64,0.17,COV (A),0.18,CHE (A),0.18,LEE (H),0.16,LIV (H),0.17,BOU (A),0.53,0.86
+515046,531,Ellborg,Melker Ellborg,Sunderland,SUN,GK,4.4,a,100,,True,15,fa98a860ed64,0.17,NFO (H),0.14,CRY (H),0.14,EVE (A),0.13,MUN (A),0.17,HUL (H),0.46,0.76
+577974,424,Amass,Harry Amass,Man Utd,MUN,DEF,3.9,a,100,,True,15,fa98a860ed64,0.17,CRY (A),0.11,ARS (A),0.13,NFO (H),0.14,SUN (H),0.14,BHA (A),0.41,0.69
+493105,160,Garnacho,Alejandro Garnacho Ferreyra,Aston Villa,AVL,MID,5.6,a,100,,True,15,fa98a860ed64,0.16,COV (A),0.16,CHE (A),0.16,LEE (H),0.15,LIV (H),0.15,BOU (A),0.48,0.78
+176420,308,Furlong,Darnell Furlong,Ipswich Town,IPS,DEF,3.9,d,50,Knee injury - 50% chance of playing,True,15,fa98a860ed64,0.15,NEW (H),0.17,BHA (A),0.17,BRE (H),0.17,CHE (H),0.19,ARS (A),0.49,0.85
+575901,66,Soler,Julio Soler Barreto,Bournemouth,BOU,DEF,4.0,a,100,,True,15,fa98a860ed64,0.15,ARS (A),0.2,COV (H),0.14,TOT (A),0.16,CRY (A),0.17,AVL (H),0.49,0.82
+616222,396,Vitor Reis,Vitor de Oliveira Nunes dos Reis,Man City,MCI,DEF,4.4,a,100,,True,15,fa98a860ed64,0.15,CHE (H),0.17,HUL (H),0.15,NEW (A),0.18,EVE (A),0.17,TOT (H),0.47,0.81
+79602,623,Bentley,Dan Bentley,Coventry City,COV,GK,3.9,a,100,,True,15,fa98a860ed64,0.15,AVL (H),0.15,BOU (A),0.15,CHE (H),0.17,BRE (H),0.15,LIV (A),0.45,0.77
+559152,595,Gozo,Zavier Gozo,Crystal Palace,CRY,MID,4.8,a,100,,True,15,fa98a860ed64,0.15,MUN (H),0.14,SUN (A),0.14,ARS (H),0.14,BOU (H),0.14,BRE (A),0.42,0.7
+463936,158,Gittens,Jamie Bynoe-Gittens,Chelsea,CHE,MID,5.8,a,100,,True,15,fa98a860ed64,0.14,MCI (A),0.17,AVL (H),0.17,COV (A),0.19,IPS (A),0.17,NEW (H),0.49,0.85
+449027,351,Mamardashvili,Giorgi Mamardashvili,Liverpool,LIV,GK,4.8,a,100,,True,15,fa98a860ed64,0.14,LEE (H),0.15,TOT (H),0.15,HUL (A),0.14,AVL (A),0.17,COV (H),0.44,0.76
+106921,587,Rulli,Gerónimo Rulli,Man City,MCI,GK,4.9,a,100,,True,15,fa98a860ed64,0.14,CHE (H),0.15,HUL (H),0.13,NEW (A),0.14,EVE (A),0.15,TOT (H),0.42,0.72
+629583,675,Proctor,Tom Proctor,Sunderland,SUN,MID,4.5,a,100,,True,15,fa98a860ed64,0.14,NFO (H),0.11,CRY (H),0.11,EVE (A),0.11,MUN (A),0.12,HUL (H),0.36,0.59
+465390,177,Kesler-Hayden,Kaine Kesler-Hayden,Coventry City,COV,DEF,3.9,a,100,,True,15,fa98a860ed64,0.13,AVL (H),0.14,BOU (A),0.15,CHE (H),0.17,BRE (H),0.15,LIV (A),0.42,0.74
+461587,323,McAteer,Kasey McAteer,Ipswich Town,IPS,MID,4.3,a,100,,True,15,fa98a860ed64,0.13,NEW (H),0.14,BHA (A),0.14,BRE (H),0.14,CHE (H),0.15,ARS (A),0.41,0.69
+204813,179,Latibeaudiere,Joel Latibeaudiere,Coventry City,COV,DEF,3.9,a,100,,True,15,fa98a860ed64,0.13,AVL (H),0.12,BOU (A),0.14,CHE (H),0.15,BRE (H),0.13,LIV (A),0.39,0.67
+608181,137,Tzimas,Stefanos Tzimas,Brighton,BHA,FWD,5.4,d,25,Lack of match fitness - 25% chance of playing,True,15,fa98a860ed64,0.12,EVE (H),0.21,IPS (H),0.15,FUL (A),0.14,TOT (A),0.15,MUN (H),0.48,0.78
+477064,395,Lewis,Rico Lewis,Man City,MCI,DEF,4.3,a,100,,True,15,fa98a860ed64,0.12,CHE (H),0.14,HUL (H),0.12,NEW (A),0.14,EVE (A),0.14,TOT (H),0.39,0.66
+59735,325,Darlow,Karl Darlow,Man Utd,MUN,GK,4.4,a,100,,True,15,fa98a860ed64,0.12,CRY (A),0.11,ARS (A),0.13,NFO (H),0.14,SUN (H),0.13,BHA (A),0.36,0.62
+519913,438,Fletcher,Tyler Fletcher,Man Utd,MUN,MID,4.3,a,100,,True,15,fa98a860ed64,0.12,CRY (A),0.11,ARS (A),0.13,NFO (H),0.14,SUN (H),0.12,BHA (A),0.36,0.61
+636846,662,Nicoll-Jazuli,Mahdi Nicoll-Jazuli,Chelsea,CHE,MID,4.5,a,100,,True,15,fa98a860ed64,0.11,MCI (A),0.14,AVL (H),0.15,COV (A),0.17,IPS (A),0.14,NEW (H),0.4,0.71
+223723,577,Tomiyasu,Takehiro Tomiyasu,Crystal Palace,CRY,DEF,4.3,d,50,Calf injury - 50% chance of playing,True,15,fa98a860ed64,0.11,MUN (H),0.13,SUN (A),0.13,ARS (H),0.14,BOU (H),0.13,BRE (A),0.37,0.65
+49262,111,Steele,Jason Steele,Brighton,BHA,GK,3.9,a,100,,True,15,fa98a860ed64,0.11,EVE (H),0.13,IPS (H),0.1,FUL (A),0.1,TOT (A),0.1,MUN (H),0.35,0.55
+448514,392,Aït-Nouri,Rayan Aït-Nouri,Man City,MCI,DEF,5.1,a,100,,True,15,fa98a860ed64,0.09,CHE (H),0.12,HUL (H),0.09,NEW (A),0.11,EVE (A),0.11,TOT (H),0.3,0.52
+616288,621,McAidoo,Ryan McAidoo,Man City,MCI,MID,4.3,a,100,,True,15,fa98a860ed64,0.09,CHE (H),0.11,HUL (H),0.1,NEW (A),0.1,EVE (A),0.1,TOT (H),0.3,0.51
+629068,654,Graham,Braiden Graham,Everton,EVE,MID,4.4,a,100,,True,15,fa98a860ed64,0.09,BHA (A),0.11,NFO (A),0.1,SUN (H),0.1,MCI (H),0.1,LEE (A),0.3,0.49
+183015,303,Kipré,Cédric Kipré,Ipswich Town,IPS,DEF,3.8,a,100,,True,15,fa98a860ed64,0.09,NEW (H),0.09,BHA (A),0.1,BRE (H),0.1,CHE (H),0.09,ARS (A),0.28,0.48
+671103,672,Cissé,Modou Kéba Cissé,Aston Villa,AVL,DEF,4.5,a,100,,True,15,fa98a860ed64,0.09,COV (A),0.07,CHE (A),0.07,LEE (H),0.07,LIV (H),0.06,BOU (A),0.23,0.36
+232356,677,Jones,Jenson Jones,Sunderland,SUN,DEF,4.0,a,100,,True,15,fa98a860ed64,0.09,NFO (H),0.06,CRY (H),0.06,EVE (A),0.06,MUN (A),0.07,HUL (H),0.22,0.35
+626464,657,Nunes,Gustavo Nunes Fernandes Gomes,Brentford,BRE,MID,4.5,a,100,,True,15,fa98a860ed64,0.08,FUL (A),0.07,NEW (H),0.08,IPS (A),0.08,COV (A),0.08,CRY (H),0.23,0.38
+153366,270,Reed,Harrison Reed,Fulham,FUL,MID,4.3,a,100,,True,15,fa98a860ed64,0.08,BRE (H),0.06,LEE (A),0.06,BHA (H),0.06,ARS (H),0.06,NFO (A),0.2,0.32
+620487,63,Milosavljević,Veljko Milosavljevic,Bournemouth,BOU,DEF,4.9,a,100,,True,15,fa98a860ed64,0.07,ARS (A),0.1,COV (H),0.08,TOT (A),0.09,CRY (A),0.09,AVL (H),0.25,0.42
+230650,615,Di Gregorio,Michele Di Gregorio,Bournemouth,BOU,GK,4.5,a,100,,True,15,fa98a860ed64,0.07,ARS (A),0.09,COV (H),0.07,TOT (A),0.08,CRY (A),0.08,AVL (H),0.22,0.37
+605845,674,Kaiser,Dino Kaiser,Fulham,FUL,GK,4.0,a,100,,True,15,fa98a860ed64,0.07,BRE (H),0.07,LEE (A),0.07,BHA (H),0.07,ARS (H),0.08,NFO (A),0.22,0.37
+507433,83,Valdimarsson,Hákon Rafn Valdimarsson,Brentford,BRE,GK,4.4,a,100,,True,15,fa98a860ed64,0.07,FUL (A),0.06,NEW (H),0.07,IPS (A),0.08,COV (A),0.07,CRY (H),0.2,0.36
+105666,274,Butland,Jack Butland,Hull City,HUL,GK,4.4,a,100,,True,15,fa98a860ed64,0.07,TOT (H),0.06,MCI (A),0.06,LIV (H),0.07,LEE (H),0.07,SUN (A),0.19,0.34
+155465,629,Zetterer,Michael Zetterer,Leeds,LEE,GK,4.0,a,100,,True,15,fa98a860ed64,0.06,LIV (A),0.08,FUL (H),0.08,AVL (A),0.09,HUL (A),0.08,EVE (H),0.21,0.39
+565410,676,G. Pickford,George Pickford,Everton,EVE,GK,4.0,a,100,,True,15,fa98a860ed64,0.06,BHA (A),0.08,NFO (A),0.08,SUN (H),0.06,MCI (H),0.07,LEE (A),0.21,0.34
+231899,312,Taylor,Jack Taylor,Ipswich Town,IPS,MID,4.4,a,100,,True,15,fa98a860ed64,0.06,NEW (H),0.07,BHA (A),0.07,BRE (H),0.07,CHE (H),0.07,ARS (A),0.2,0.33
+428971,590,Benda,Steven Benda,Nott'm Forest,NFO,GK,4.5,a,100,,True,15,fa98a860ed64,0.06,SUN (A),0.06,EVE (H),0.06,MUN (A),0.06,NEW (A),0.06,FUL (H),0.18,0.31
+612534,660,Fredrick,Benjamin Fredrick,Brentford,BRE,DEF,4.0,a,100,,True,15,fa98a860ed64,0.06,FUL (A),0.06,NEW (H),0.06,IPS (A),0.06,COV (A),0.06,CRY (H),0.18,0.3
+221389,468,John,John Victor Maciel Furtado,Nott'm Forest,NFO,GK,4.4,a,100,,True,15,fa98a860ed64,0.06,SUN (A),0.06,EVE (H),0.05,MUN (A),0.06,NEW (A),0.07,FUL (H),0.17,0.3
+171270,288,Dowell,Kieran Dowell,Hull City,HUL,MID,4.3,a,100,,True,15,fa98a860ed64,0.06,TOT (H),0.05,MCI (A),0.05,LIV (H),0.05,LEE (H),0.05,SUN (A),0.16,0.27
+523700,608,Jebbison,Daniel Jebbison,Bournemouth,BOU,FWD,4.9,a,100,,True,15,fa98a860ed64,0.05,ARS (A),0.08,COV (H),0.06,TOT (A),0.06,CRY (A),0.07,AVL (H),0.19,0.32
+550090,117,Coppola,Diego Coppola,Brighton,BHA,DEF,4.5,a,100,,True,15,fa98a860ed64,0.05,EVE (H),0.06,IPS (H),0.04,FUL (A),0.04,TOT (A),0.04,MUN (H),0.15,0.23
+438464,218,Doucouré,Cheick Doucouré,Crystal Palace,CRY,MID,4.7,a,100,,True,15,fa98a860ed64,0.05,MUN (H),0.04,SUN (A),0.04,ARS (H),0.05,BOU (H),0.04,BRE (A),0.13,0.22
+138001,228,King,Tom King,Everton,EVE,GK,4.4,a,100,,True,15,fa98a860ed64,0.04,BHA (A),0.05,NFO (A),0.05,SUN (H),0.05,MCI (H),0.05,LEE (A),0.15,0.24
+437495,3,Meslier,Illan Meslier,Arsenal,ARS,GK,4.9,a,100,,True,15,fa98a860ed64,0.04,BOU (H),0.04,MUN (H),0.04,CRY (A),0.04,FUL (A),0.05,IPS (H),0.13,0.22
+515597,35,Bogarde,Lamare Bogarde,Aston Villa,AVL,MID,4.8,a,100,,True,15,fa98a860ed64,0.04,COV (A),0.04,CHE (A),0.04,LEE (H),0.04,LIV (H),0.04,BOU (A),0.13,0.22
+208481,292,Ömür,Abdülkadir Ömür,Hull City,HUL,MID,4.8,a,100,,True,15,fa98a860ed64,0.04,TOT (H),0.04,MCI (A),0.04,LIV (H),0.04,LEE (H),0.04,SUN (A),0.12,0.21
+557012,321,Walle Egeli,Sindre Walle Egeli,Ipswich Town,IPS,FWD,4.3,a,100,,True,15,fa98a860ed64,0.04,NEW (H),0.04,BHA (A),0.04,BRE (H),0.05,CHE (H),0.04,ARS (A),0.12,0.21
+631786,272,Kusi-Asare,Jonah Kusi-Asare,Fulham,FUL,FWD,4.2,a,100,,True,15,fa98a860ed64,0.04,BRE (H),0.03,LEE (A),0.03,BHA (H),0.03,ARS (H),0.03,NFO (A),0.11,0.17
+171422,673,Browne,Alan Browne,Sunderland,SUN,MID,4.5,a,100,,True,15,fa98a860ed64,0.04,NFO (H),0.03,CRY (H),0.03,EVE (A),0.02,MUN (A),0.03,HUL (H),0.09,0.15
+112520,301,Palmer,Alex Palmer,Ipswich Town,IPS,GK,3.9,a,100,,True,15,fa98a860ed64,0.03,NEW (H),0.03,BHA (A),0.03,BRE (H),0.03,CHE (H),0.03,ARS (A),0.1,0.17
+229600,227,Travers,Mark Travers,Everton,EVE,GK,5.0,a,100,,True,15,fa98a860ed64,0.03,BHA (A),0.04,NFO (A),0.03,SUN (H),0.03,MCI (H),0.03,LEE (A),0.1,0.16
+553783,294,Zambrano,Óscar Zambrano,Hull City,HUL,MID,4.4,a,100,,True,15,fa98a860ed64,0.03,TOT (H),0.03,MCI (A),0.03,LIV (H),0.03,LEE (H),0.03,SUN (A),0.09,0.15
+462491,678,Chambers,Luke Chambers,Liverpool,LIV,DEF,4.0,a,100,,True,15,fa98a860ed64,0.03,LEE (H),0.02,TOT (H),0.02,HUL (A),0.02,AVL (A),0.02,COV (H),0.07,0.11
+499726,524,Olusesi,Callum Olusesi,Spurs,TOT,MID,4.3,a,100,,True,15,fa98a860ed64,0.03,HUL (A),0.02,LIV (A),0.02,BOU (H),0.02,BHA (H),0.02,MCI (A),0.07,0.11
+661016,658,Ibrahim,Younes Ibrahim,Brighton,BHA,MID,4.5,a,100,,True,15,fa98a860ed64,0.03,EVE (H),0.03,IPS (H),0.02,FUL (A),0.02,TOT (A),0.02,MUN (H),0.07,0.11
+665243,659,Miley,Mason Miley,Newcastle,NEW,MID,4.5,a,100,,True,15,fa98a860ed64,0.03,IPS (A),0.02,BRE (A),0.02,MCI (H),0.02,NFO (H),0.02,CHE (A),0.07,0.12
+500058,382,Danns,Jayden Danns,Liverpool,LIV,FWD,4.5,a,100,,True,15,fa98a860ed64,0.03,LEE (H),0.01,TOT (H),0.02,HUL (A),0.01,AVL (A),0.02,COV (H),0.06,0.09
+80178,178,Bidwell,Jake Bidwell,Coventry City,COV,DEF,4.0,a,100,,True,15,fa98a860ed64,0.02,AVL (H),0.02,BOU (A),0.03,CHE (H),0.03,BRE (H),0.02,LIV (A),0.07,0.12
+567119,169,Mheuka,Shumaira Mheuka,Chelsea,CHE,FWD,4.5,a,100,,True,15,fa98a860ed64,0.02,MCI (A),0.02,AVL (H),0.02,COV (A),0.03,IPS (A),0.02,NEW (H),0.06,0.11
+616069,626,Zepa,Macaulay Zepa,Fulham,FUL,MID,4.4,a,100,,True,15,fa98a860ed64,0.02,BRE (H),0.02,LEE (A),0.02,BHA (H),0.02,ARS (H),0.02,NFO (A),0.06,0.1
+655585,665,Mills,Michael Mills,Newcastle,NEW,MID,4.5,a,100,,True,15,fa98a860ed64,0.02,IPS (A),0.02,BRE (A),0.02,MCI (H),0.02,NFO (H),0.02,CHE (A),0.06,0.1
+661800,284,McCarthy,Cathal McCarthy,Hull City,HUL,DEF,4.0,a,100,,True,15,fa98a860ed64,0.02,TOT (H),0.02,MCI (A),0.02,LIV (H),0.02,LEE (H),0.02,SUN (A),0.06,0.1
+671875,666,Thompson,Kyran Thompson,Newcastle,NEW,MID,4.5,a,100,,True,15,fa98a860ed64,0.02,IPS (A),0.02,BRE (A),0.02,MCI (H),0.02,NFO (H),0.02,CHE (A),0.06,0.1
+40383,58,Forster,Fraser Forster,Bournemouth,BOU,GK,3.9,a,100,,True,15,fa98a860ed64,0.02,ARS (A),0.02,COV (H),0.02,TOT (A),0.02,CRY (A),0.02,AVL (H),0.05,0.09
+81441,443,Gillespie,Mark Gillespie,Newcastle,NEW,GK,4.4,a,100,,True,15,fa98a860ed64,0.02,IPS (A),0.02,BRE (A),0.01,MCI (H),0.02,NFO (H),0.02,CHE (A),0.05,0.08
+232457,324,Mehmeti,Anis Mehmeti,Ipswich Town,IPS,MID,4.7,a,100,,True,15,fa98a860ed64,0.02,NEW (H),0.01,BHA (A),0.02,BRE (H),0.02,CHE (H),0.01,ARS (A),0.05,0.08
+470294,297,Gyabi,Darko Gyabi,Hull City,HUL,MID,4.4,d,75,Thigh injury - 75% chance of playing,True,15,fa98a860ed64,0.02,TOT (H),0.01,MCI (A),0.01,LIV (H),0.01,LEE (H),0.01,SUN (A),0.05,0.07
+501902,278,Hughes,Charlie Hughes,Hull City,HUL,DEF,3.9,a,100,,True,15,fa98a860ed64,0.02,TOT (H),0.01,MCI (A),0.02,LIV (H),0.02,LEE (H),0.02,SUN (A),0.05,0.08
+547037,434,J.Fletcher,Jack Fletcher,Man Utd,MUN,MID,4.8,a,100,,True,15,fa98a860ed64,0.02,CRY (A),0.01,ARS (A),0.02,NFO (H),0.02,SUN (H),0.02,BHA (A),0.05,0.08
+556637,134,Oriola,Nehemiah Oriola,Brighton,BHA,MID,4.3,a,100,,True,15,fa98a860ed64,0.02,EVE (H),0.02,IPS (H),0.01,FUL (A),0.01,TOT (A),0.01,MUN (H),0.05,0.07
+21205,414,Heaton,Tom Heaton,Man Utd,MUN,GK,4.0,a,100,,True,15,fa98a860ed64,0.02,CRY (A),0.01,ARS (A),0.02,NFO (H),0.02,SUN (H),0.01,BHA (A),0.04,0.08
+110690,172,Wilson,Ben Wilson,Coventry City,COV,GK,4.4,a,100,,True,15,fa98a860ed64,0.02,AVL (H),0.01,BOU (A),0.02,CHE (H),0.02,BRE (H),0.01,LIV (A),0.04,0.07
+499716,510,Rowswell,James Rowswell,Spurs,TOT,DEF,3.9,a,100,,True,15,fa98a860ed64,0.02,HUL (A),0.01,LIV (A),0.01,BOU (H),0.01,BHA (H),0.01,MCI (A),0.04,0.06
+578512,663,Pivas,Miodrag Pivas,Newcastle,NEW,DEF,4.0,a,100,,True,15,fa98a860ed64,0.02,IPS (A),0.01,BRE (A),0.01,MCI (H),0.01,NFO (H),0.01,CHE (A),0.04,0.06
+616109,670,Subuloye,Olutayo Subuloye,Chelsea,CHE,DEF,4.0,a,100,,True,15,fa98a860ed64,0.01,MCI (A),0.02,AVL (H),0.02,COV (A),0.02,IPS (A),0.02,NEW (H),0.06,0.1
+169593,555,Matthews,Remi Matthews,Crystal Palace,CRY,GK,4.0,a,100,,True,15,fa98a860ed64,0.01,MUN (H),0.01,SUN (A),0.01,ARS (H),0.01,BOU (H),0.01,BRE (A),0.04,0.06
+554054,622,Braithwaite,Kaden Braithwaite,Man City,MCI,DEF,3.9,a,100,,True,15,fa98a860ed64,0.01,CHE (H),0.01,HUL (H),0.01,NEW (A),0.01,EVE (A),0.01,TOT (H),0.04,0.06
+570241,92,Ji-soo,Kim Ji-soo,Brentford,BRE,DEF,4.4,a,100,,True,15,fa98a860ed64,0.01,FUL (A),0.01,NEW (H),0.01,IPS (A),0.01,COV (A),0.01,CRY (H),0.04,0.07
+595480,653,Samba,Floyd Samba,Man City,MCI,MID,4.4,a,100,,True,15,fa98a860ed64,0.01,CHE (H),0.01,HUL (H),0.01,NEW (A),0.01,EVE (A),0.01,TOT (H),0.04,0.07
+601767,664,Salia,Vakhtang Salia,Newcastle,NEW,FWD,4.5,a,100,,True,15,fa98a860ed64,0.01,IPS (A),0.01,BRE (A),0.01,MCI (H),0.01,NFO (H),0.01,CHE (A),0.04,0.06
+645618,50,Burrowes,Bradley Burrowes,Aston Villa,AVL,MID,4.3,a,100,,True,15,fa98a860ed64,0.01,COV (A),0.01,CHE (A),0.01,LEE (H),0.01,LIV (H),0.01,BOU (A),0.04,0.06
+684268,189,Shepherd,George Shepherd,Coventry City,COV,MID,4.3,a,100,,True,15,fa98a860ed64,0.01,AVL (H),0.01,BOU (A),0.01,CHE (H),0.01,BRE (H),0.01,LIV (A),0.04,0.06
+155503,352,Woodman,Freddie Woodman,Liverpool,LIV,GK,3.9,a,100,,True,15,fa98a860ed64,0.01,LEE (H),0.01,TOT (H),0.01,HUL (A),0.01,AVL (A),0.02,COV (H),0.03,0.05
+167825,273,Phillips,Dillon Phillips,Hull City,HUL,GK,3.9,a,100,,True,15,fa98a860ed64,0.01,TOT (H),0.01,MCI (A),0.01,LIV (H),0.01,LEE (H),0.01,SUN (A),0.03,0.05
+214572,495,Austin,Brandon Austin,Spurs,TOT,GK,4.0,a,100,,True,15,fa98a860ed64,0.01,HUL (A),0.01,LIV (A),0.01,BOU (H),0.01,BHA (H),0.01,MCI (A),0.03,0.04
+519440,361,Lucky,Wellity Lucky,Liverpool,LIV,DEF,3.9,a,100,,True,15,fa98a860ed64,0.01,LEE (H),0.01,TOT (H),0.01,HUL (A),0.01,AVL (A),0.01,COV (H),0.03,0.05
+576620,437,Bendito Mantato,Bendito Mantato,Man Utd,MUN,MID,4.3,a,100,,True,15,fa98a860ed64,0.01,CRY (A),0.01,ARS (A),0.01,NFO (H),0.01,SUN (H),0.01,BHA (A),0.03,0.05
+592740,604,Cresswell,Alfie Cresswell,Leeds,LEE,MID,4.4,a,100,,True,15,fa98a860ed64,0.01,LIV (A),0.01,FUL (H),0.01,AVL (A),0.01,HUL (A),0.01,EVE (H),0.03,0.05
+672492,221,Drakes-Thomas,Joél Drakes-Thomas,Crystal Palace,CRY,MID,4.3,a,100,,True,15,fa98a860ed64,0.01,MUN (H),0.01,SUN (A),0.01,ARS (H),0.01,BOU (H),0.01,BRE (A),0.03,0.04
+50093,302,Button,David Button,Ipswich Town,IPS,GK,3.9,a,100,,True,15,fa98a860ed64,0.01,NEW (H),0.01,BHA (A),0.01,BRE (H),0.01,CHE (H),0.01,ARS (A),0.02,0.03
+122074,386,Bettinelli,Marcus Bettinelli,Man City,MCI,GK,4.4,a,100,,True,15,fa98a860ed64,0.01,CHE (H),0.01,HUL (H),0.01,NEW (A),0.01,EVE (A),0.01,TOT (H),0.02,0.03
+204822,476,O.Richards,Omar Richards,Nott'm Forest,NFO,DEF,3.9,a,100,,True,15,fa98a860ed64,0.01,SUN (A),0.01,EVE (H),0.01,MUN (A),0.01,NEW (A),0.01,FUL (H),0.02,0.04
+499857,669,Sharman-Lowe,Teddy Sharman-Lowe,Chelsea,CHE,GK,3.9,a,100,,True,15,fa98a860ed64,0.01,MCI (A),0.01,AVL (H),0.01,COV (A),0.01,IPS (A),0.01,NEW (H),0.02,0.04
+569577,606,Rowe,Triston Rowe,Aston Villa,AVL,DEF,4.0,a,100,,True,15,fa98a860ed64,0.01,COV (A),0.0,CHE (A),0.0,LEE (H),0.01,LIV (H),0.0,BOU (A),0.02,0.03
+640419,509,Byfield,Jun'ai Byfield,Spurs,TOT,DEF,4.0,a,100,,True,15,fa98a860ed64,0.01,HUL (A),0.0,LIV (A),0.01,BOU (H),0.01,BHA (H),0.0,MCI (A),0.02,0.03
+481283,667,Wright,James Wright,Aston Villa,AVL,GK,4.0,a,100,,True,15,fa98a860ed64,0.01,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.01,0.02
+243016,372,Mac Allister,Alexis Mac Allister,Liverpool,LIV,MID,5.4,s,0,Suspended until 19 Dec,True,15,fa98a860ed64,0.0,LEE (H),3.33,TOT (H),3.22,HUL (A),3.17,AVL (A),3.52,COV (H),6.55,13.24
+482616,627,Barcola,Bradley Barcola,Liverpool,LIV,MID,8.1,s,0,Suspended until 19 Dec,True,15,fa98a860ed64,0.0,LEE (H),3.36,TOT (H),3.18,HUL (A),3.17,AVL (A),3.75,COV (H),6.54,13.46
+232892,257,Bassey,Calvin Bassey,Fulham,FUL,DEF,4.5,s,0,Suspended until 19 Dec,True,15,fa98a860ed64,0.0,BRE (H),3.02,LEE (A),3.26,BHA (H),3.02,ARS (H),3.27,NFO (A),6.27,12.56
+484420,542,E.Le Fée,Enzo Le Fée,Sunderland,SUN,MID,5.6,i,0,Knee injury - Expected back 13 Dec,True,15,fa98a860ed64,0.0,NFO (H),3.32,CRY (H),2.85,EVE (A),2.94,MUN (A),3.31,HUL (H),6.17,12.42
+592984,639,Andrés,José María Andrés Baixauli,Brighton,BHA,MID,5.5,s,0,Suspended until 20 Dec,True,15,fa98a860ed64,0.0,EVE (H),2.67,IPS (H),2.56,FUL (A),2.49,TOT (A),2.67,MUN (H),5.23,10.39
+223340,12,Saka,Bukayo Saka,Arsenal,ARS,MID,9.4,i,0,Thigh injury - Expected back 20 Dec,True,15,fa98a860ed64,0.0,BOU (H),2.01,MUN (H),1.87,CRY (A),1.8,FUL (A),2.31,IPS (H),3.87,7.98
+463726,593,Dedić,Amar Dedic,Newcastle,NEW,DEF,4.3,s,0,Suspended until 19 Dec,True,15,fa98a860ed64,0.0,IPS (A),1.91,BRE (A),1.94,MCI (H),2.18,NFO (H),1.83,CHE (A),3.85,7.86
+17761,229,Tarkowski,James Tarkowski,Everton,EVE,DEF,6.1,s,0,Suspended until 13 Dec,True,15,fa98a860ed64,0.0,BHA (A),1.72,NFO (A),1.83,SUN (H),1.6,MCI (H),1.57,LEE (A),3.55,6.72
+243298,367,Gakpo,Cody Gakpo,Liverpool,LIV,MID,7.0,i,0,Calf injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,LEE (H),1.3,TOT (H),1.26,HUL (A),1.2,AVL (A),1.53,COV (H),2.56,5.29
+93605,541,Meunier,Thomas Meunier,Sunderland,SUN,DEF,4.4,s,0,Suspended until 20 Dec,True,15,fa98a860ed64,0.0,NFO (H),0.88,CRY (H),0.77,EVE (A),0.76,MUN (A),0.99,HUL (H),1.65,3.4
+75115,108,Wilson,Callum Wilson,Brentford,BRE,FWD,5.3,i,0,Ankle injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,FUL (A),0.58,NEW (H),0.64,IPS (A),0.6,COV (A),0.64,CRY (H),1.22,2.47
+432830,84,Collins,Nathan Collins,Brentford,BRE,DEF,5.4,i,0,Knee injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,FUL (A),0.53,NEW (H),0.62,IPS (A),0.67,COV (A),0.67,CRY (H),1.15,2.49
+481655,19,Zubimendi,Martín Zubimendi Ibáñez,Arsenal,ARS,MID,5.2,i,0,Hamstring injury - Expected back 13 Dec,True,15,fa98a860ed64,0.0,BOU (H),0.27,MUN (H),0.28,CRY (A),0.29,FUL (A),0.34,IPS (H),0.55,1.18
+209289,262,Smith Rowe,Emile Smith Rowe,Fulham,FUL,MID,5.2,i,0,Hip injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,BRE (H),0.24,LEE (A),0.24,BHA (H),0.23,ARS (H),0.25,NFO (A),0.48,0.96
+232185,208,Sarr,Ismaïla Sarr,Crystal Palace,CRY,MID,6.2,i,0,Groin injury - Expected back 13 Dec,True,15,fa98a860ed64,0.0,MUN (H),0.24,SUN (A),0.22,ARS (H),0.26,BOU (H),0.24,BRE (A),0.46,0.97
+462635,340,Gelhardt,Joe Gelhardt,Hull City,HUL,MID,5.0,i,0,Thigh injury - Expected back 14 Dec,True,15,fa98a860ed64,0.0,TOT (H),0.21,MCI (A),0.23,LIV (H),0.24,LEE (H),0.23,SUN (A),0.44,0.91
+472713,90,Hickey,Aaron Hickey,Brentford,BRE,DEF,4.4,i,0,Hamstring injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,FUL (A),0.19,NEW (H),0.23,IPS (A),0.24,COV (A),0.24,CRY (H),0.42,0.89
+492777,360,Bradley,Conor Bradley,Liverpool,LIV,DEF,4.9,i,0,Knee injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,LEE (H),0.15,TOT (H),0.15,HUL (A),0.14,AVL (A),0.17,COV (H),0.3,0.61
+487992,596,Ruggeri,Matteo Ruggeri,Aston Villa,AVL,DEF,4.3,i,0,Hamstring injury - Expected back 13 Dec,True,15,fa98a860ed64,0.0,COV (A),0.13,CHE (A),0.14,LEE (H),0.13,LIV (H),0.13,BOU (A),0.26,0.52
+543295,99,Milambo,Antoni Milambo,Brentford,BRE,MID,5.0,i,0,Lack of match fitness - Expected back 12 Dec,True,15,fa98a860ed64,0.0,FUL (A),0.06,NEW (H),0.06,IPS (A),0.06,COV (A),0.06,CRY (H),0.12,0.23
+97846,625,Cairns,Alex Cairns,Leeds,LEE,GK,4.0,a,100,,True,15,fa98a860ed64,0.0,LIV (A),0.01,FUL (H),0.01,AVL (A),0.01,HUL (A),0.01,EVE (H),0.02,0.03
+464353,355,Davies,Harvey Davies,Liverpool,LIV,GK,4.0,a,100,,True,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.01,HUL (A),0.01,AVL (A),0.01,COV (H),0.02,0.03
+643970,603,Lienou,Jayden Lienou,Leeds,LEE,DEF,4.0,a,100,,True,15,fa98a860ed64,0.0,LIV (A),0.01,FUL (H),0.01,AVL (A),0.01,HUL (A),0.01,EVE (H),0.02,0.03
+235448,661,Balcombe,Ellery Balcombe,Brentford,BRE,GK,4.0,a,100,,True,15,fa98a860ed64,0.0,FUL (A),0.0,NEW (H),0.0,IPS (A),0.0,COV (A),0.0,CRY (H),0.01,0.02
+536108,671,Gunter,Luca Gunter,Spurs,TOT,GK,4.0,a,100,,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.01,0.02
+647681,363,Leoni,Giovanni Leoni,Liverpool,LIV,DEF,3.9,i,0,Knee injury - Expected back 12 Dec,True,15,fa98a860ed64,0.0,LEE (H),0.01,TOT (H),0.01,HUL (A),0.01,AVL (A),0.01,COV (H),0.01,0.03
+83299,116,Dunk,Lewis Dunk,Brighton,BHA,DEF,4.5,i,0,Unspecified injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+84450,544,Xhaka,Granit Xhaka,Sunderland,SUN,MID,5.2,i,0,Calf injury - Unknown return date,True,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+86873,251,Lecomte,Benjamin Lecomte,Fulham,FUL,GK,4.0,i,0,Achilles injury - Unknown return date,True,15,fa98a860ed64,0.0,BRE (H),0.0,LEE (A),0.0,BHA (H),0.0,ARS (H),0.0,NFO (A),0.0,0.0
+101188,30,Digne,Lucas Digne,Aston Villa,AVL,DEF,4.5,u,0,Has joined Paris Saint-Germain permanently,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+105717,540,Masuaku,Arthur Masuaku,Sunderland,SUN,DEF,4.0,u,0,Has joined Konyaspor permanently,False,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+128295,21,Nørgaard,Christian Nørgaard,Everton,EVE,MID,4.8,i,0,Achilles injury - Unknown return date,True,15,fa98a860ed64,0.0,BHA (A),0.0,NFO (A),0.0,SUN (H),0.0,MCI (H),0.0,LEE (A),0.0,0.0
+149929,311,Burns,Wes Burns,Ipswich Town,IPS,MID,5.0,u,0,Has joined Leicester City permanently,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+155405,408,Phillips,Kalvin Phillips,Man City,MCI,MID,5.0,u,0,Has joined Sheffield United on loan for the rest of the season,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+168636,80,Enes Ünal,Enes Ünal,Bournemouth,BOU,FWD,5.5,u,0,Has joined Getafe permanently,False,15,fa98a860ed64,0.0,ARS (A),0.0,COV (H),0.0,TOT (A),0.0,CRY (A),0.0,AVL (H),0.0,0.0
+169359,556,Targett,Matt Targett,Hull City,HUL,DEF,3.9,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+172453,319,Szmodics,Sam Szmodics,Ipswich Town,IPS,MID,5.0,u,0,Has joined Derby County on loan for the rest of the season,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+174874,253,Andersen,Joachim Andersen,Fulham,FUL,DEF,5.0,i,0,Unspecified injury - Unknown return date,True,15,fa98a860ed64,0.0,BRE (H),0.0,LEE (A),0.0,BHA (H),0.0,ARS (H),0.0,NFO (A),0.0,0.0
+176297,429,Rashford,Marcus Rashford,Man Utd,MUN,MID,6.8,i,0,Hip injury - Unknown return date,True,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+176412,193,Wright,Haji Wright,Coventry City,COV,FWD,5.3,i,0,Lack of match fitness - Unknown return date,True,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+178301,55,Watkins,Ollie Watkins,Aston Villa,AVL,FWD,7.8,u,0,Has joined Al Hilal permanently,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+180736,143,Chalobah,Trevoh Chalobah,Chelsea,CHE,DEF,5.5,u,0,Has joined Como permanently,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+184254,494,Vicario,Guglielmo Vicario,Spurs,TOT,GK,4.5,u,0,Has joined Juventus on loan for the rest of the season,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+194010,89,Henry,Rico Henry,Brentford,BRE,DEF,4.3,i,0,Hip injury - Unknown return date,True,15,fa98a860ed64,0.0,FUL (A),0.0,NEW (H),0.0,IPS (A),0.0,COV (A),0.0,CRY (H),0.0,0.0
+200617,343,James,Daniel James,Leeds,LEE,MID,4.9,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+200641,24,Nelson,Reiss Nelson,Arsenal,ARS,MID,5.5,u,0,has departed the club as a free agent.,False,15,fa98a860ed64,0.0,BOU (H),0.0,MUN (H),0.0,CRY (A),0.0,FUL (A),0.0,IPS (H),0.0,0.0
+201595,326,Perri,Lucas Estella Perri,Leeds,LEE,GK,4.5,u,0,Has joined Torino on loan for the rest of the season,False,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+205651,27,G.Jesus,Gabriel Fernando de Jesus,Arsenal,ARS,FWD,5.9,u,0,Has joined FC Barcelona permanently,False,15,fa98a860ed64,0.0,BOU (H),0.0,MUN (H),0.0,CRY (A),0.0,FUL (A),0.0,IPS (H),0.0,0.0
+206915,373,C.Jones,Curtis Jones,Liverpool,LIV,MID,5.5,u,0,Has joined Internazionale permanently,False,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+210156,492,Awoniyi,Taiwo Awoniyi,Coventry City,COV,FWD,5.4,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+212319,527,Richarlison,Richarlison de Andrade,Spurs,TOT,FWD,5.9,u,0,not included in squad.,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+213292,296,Akintola,David Akintola,Hull City,HUL,MID,5.0,u,0,Has joined Omonoia FC permanently,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+215059,140,Sánchez,Robert Lynch Sánchez,Chelsea,CHE,GK,4.9,u,0,Has joined Como on loan for the rest of the season,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+215711,44,Bailey,Leon Bailey,Aston Villa,AVL,MID,5.4,u,0,Has joined Olympiakos permanently,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+218364,205,Sosa,Borna Sosa,Crystal Palace,CRY,DEF,4.5,u,0,Has joined FC Cologne on loan for the rest of the season,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+218543,619,Palacios,Exequiel Palacios,Ipswich Town,IPS,MID,5.0,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+219249,126,O'Riley,Matt O'Riley,Brighton,BHA,MID,5.4,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+220566,402,Rodrigo,Rodrigo 'Rodri' Hernandez Cascante,Man City,MCI,MID,6.5,u,0,Has joined Barcelona permanently,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+220583,180,Woolfenden,Luke Woolfenden,Coventry City,COV,DEF,3.9,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+221399,342,Harrison,Jack Harrison,Leeds,LEE,MID,5.0,u,0,Has joined New England Revolution permanently,False,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+221632,500,Romero,Cristian Romero,Spurs,TOT,DEF,5.0,u,0,Has joined Atletico Madrid permanently,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+222018,307,Johnson,Ben Johnson,Ipswich Town,IPS,DEF,4.0,u,0,Has joined Stoke City on loan for the rest of the season,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+222625,317,Hirst,George Hirst,Ipswich Town,IPS,FWD,5.0,u,0,Has joined Stoke City permanently,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+223434,118,Igor,Igor Julio dos Santos de Paulo,Brighton,BHA,DEF,4.5,u,0,Has joined Burnley permanently,False,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+223827,532,Ballard,Daniel Ballard,Sunderland,SUN,DEF,4.7,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+225796,142,James,Reece James,Chelsea,CHE,DEF,5.2,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+229164,314,Ogbene,Chiedozie Ogbene,Ipswich Town,IPS,MID,4.9,u,0,Has joined Lincoln City on loan until January,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+232112,433,Ugarte,Manuel Ugarte Ribeiro,Man Utd,MUN,MID,5.0,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+232571,530,Patterson,Anthony Patterson,Sunderland,SUN,GK,4.0,u,0,Has joined Wrexham permanently,False,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+232859,505,Spence,Djed Spence,Spurs,TOT,DEF,4.5,u,0,Has joined Internazionale permanently,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+232905,287,Millar,Liam Millar,Hull City,HUL,MID,5.0,u,0,Has joined Birmingham on loan for the rest of the season,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+235826,348,Piroe,Joël Piroe,Leeds,LEE,FWD,5.0,u,0,Has joined West Ham United on loan for the rest of the season,False,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+242880,146,B.Badiashile,Benoît Badiashile Mukinayi,Chelsea,CHE,DEF,4.5,u,0,Has joined Napoli on loan for the rest of the season,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+243571,234,Patterson,Nathan Patterson,Everton,EVE,DEF,4.5,u,0,Has joined Torino permanently,False,15,fa98a860ed64,0.0,BHA (A),0.0,NFO (A),0.0,SUN (H),0.0,MCI (H),0.0,LEE (A),0.0,0.0
+250199,487,Dominguez,Nicolás Domínguez,Nott'm Forest,NFO,MID,4.8,i,0,Muscular injury - Expected back 30 Dec,True,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.14,NEW (A),0.1,FUL (H),0.0,0.23
+432714,486,McAtee,James McAtee,Nott'm Forest,NFO,MID,5.5,i,0,Hamstring injury - Expected back 2 Jan,True,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),1.25,FUL (H),0.0,1.25
+432987,354,Jaros,Vitezslav Jaros,Liverpool,LIV,GK,4.0,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+433036,404,Reijnders,Tijjani Reijnders,Man City,MCI,MID,6.0,u,0,Has joined Al Qadsiah permanently,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+433590,281,Drameh,Cody Drameh,Hull City,HUL,DEF,4.0,u,0,Has joined Genoa permanently,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+436761,174,Kitching,Liam Kitching,Coventry City,COV,DEF,4.0,u,0,Has joined Sheffield United on loan for the rest of the season,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+436893,65,J.Araujo,Julián Araujo Zúñiga,Bournemouth,BOU,DEF,4.4,i,0,Thigh injury - Unknown return date,True,15,fa98a860ed64,0.0,ARS (A),0.0,COV (H),0.0,TOT (A),0.0,CRY (A),0.0,AVL (H),0.0,0.0
+437499,200,Lacroix,Maxence Lacroix,Chelsea,CHE,DEF,5.8,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+437738,333,Bornauw,Sebastiaan Bornauw,Leeds,LEE,DEF,4.5,u,0,Has joined Hamburg SV on loan for the rest of the season,False,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+438098,23,Fábio Vieira,Fábio Ferreira Vieira,Arsenal,ARS,MID,5.5,u,0,Has joined Hamburger SV permanently,False,15,fa98a860ed64,0.0,BOU (H),0.0,MUN (H),0.0,CRY (A),0.0,FUL (A),0.0,IPS (H),0.0,0.0
+439668,187,Eccles,Josh Eccles,Coventry City,COV,MID,4.7,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+441266,371,Gravenberch,Ryan Gravenberch,Liverpool,LIV,MID,5.8,i,0,Foot injury - Unknown return date,True,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+444145,18,Martinelli,Gabriel Martinelli Silva,Arsenal,ARS,MID,6.3,u,0,Has joined Al Hilal permanently,False,15,fa98a860ed64,0.0,BOU (H),0.0,MUN (H),0.0,CRY (A),0.0,FUL (A),0.0,IPS (H),0.0,0.0
+444172,59,Dennis,Will Dennis,Bournemouth,BOU,GK,4.0,u,0,Has joined MK Dons permanently,False,15,fa98a860ed64,0.0,ARS (A),0.0,COV (H),0.0,TOT (A),0.0,CRY (A),0.0,AVL (H),0.0,0.0
+444307,276,Lo-Tutala,Thimothée Lo-Tutala,Hull City,HUL,GK,4.0,u,0,Has joined Colchester United on loan for the rest of the season,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+444884,383,Elliott,Harvey Elliott,Liverpool,LIV,MID,5.4,u,0,Has joined Valencia on loan for the rest of the season,False,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+445028,563,Morita,Hidemasa Morita,Hull City,HUL,MID,4.9,i,0,Groin injury - Unknown return date,True,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+449428,283,Jacob,Matty Jacob,Hull City,HUL,DEF,4.0,u,0,Has joined Newport County on loan until January,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+449871,48,Onana,Amadou Onana,Aston Villa,AVL,MID,4.9,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+450542,219,J.Rak-Sakyi,Jesurun Rak-Sakyi,Crystal Palace,CRY,MID,4.9,u,0,has joined  Kasimpasa on loan for the rest of the seaon.,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+451302,413,Bayindir,Altay Bayındır,Man Utd,MUN,GK,4.5,u,0,Has joined Celta Vigo on loan for the rest of the season,False,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+451340,121,Mitoma,Mitoma Kaoru,Brighton,BHA,MID,5.9,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+461199,547,Mundle,Romaine Mundle,Sunderland,SUN,MID,4.8,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+462387,322,Al-Hamadi,Ali Al-Hamadi,Ipswich Town,IPS,FWD,5.0,u,0,Has joined Sheffield Wednesday on loan for the rest of the season,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+465525,291,Matazo,Eliot Matazo,Hull City,HUL,MID,4.5,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+465920,578,Mudryk,Mykhailo Mudryk,Spurs,TOT,MID,5.2,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+469247,49,Iling Jr,Samuel Iling-Junior,Aston Villa,AVL,MID,5.0,u,0,Has joined Bolton Wanderers on loan for the rest of the season,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+470313,463,Woltemade,Nick Woltemade,Newcastle,NEW,FWD,5.9,u,0,Has joined Juventus on loan for the rest of the season,False,15,fa98a860ed64,0.0,IPS (A),0.0,BRE (A),0.0,MCI (H),0.0,NFO (H),0.0,CHE (A),0.0,0.0
+475168,165,João Pedro,João Pedro Junqueira de Jesus,Chelsea,CHE,FWD,7.5,i,0,Thigh injury - Unknown return date,True,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+476887,485,Bakwa,Dilane Bakwa,Nott'm Forest,NFO,MID,5.5,u,0,Has joined Lille on loan for the rest of the season,False,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+477547,538,Hjelde,Leo Fuhr Hjelde,Sunderland,SUN,DEF,4.0,u,0,Has joined KV Mechelen on loan for the rest of the season,False,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+477555,264,Bobb,Oscar Bobb,Fulham,FUL,MID,5.5,i,0,Groin injury - Expected back 16 Jan,True,15,fa98a860ed64,0.0,BRE (H),0.0,LEE (A),0.0,BHA (H),0.0,ARS (H),0.0,NFO (A),0.0,0.0
+482442,518,P.M.Sarr,Pape Matar Sarr,Spurs,TOT,MID,4.9,u,0,Has joined Juventus on loan for the rest of the season,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+484389,171,Dovin,Oliver Dovin,Coventry City,COV,GK,4.0,u,0,not included in squad.,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+485047,470,Morato,Felipe Rodrigues da Silva,Nott'm Forest,NFO,DEF,5.0,u,0,Has joined West Ham on loan for the rest of the season,False,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+485711,439,Šeško,Benjamin Sesko,Man Utd,MUN,FWD,6.8,i,0,Shin injury - Unknown return date,True,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+486385,248,Beto,Norberto Bercique Gomes Betuncal,Everton,EVE,FWD,5.4,u,0,Has joined Fiorentina permanently,False,15,fa98a860ed64,0.0,BHA (A),0.0,NFO (A),0.0,SUN (H),0.0,MCI (H),0.0,LEE (A),0.0,0.0
+487117,139,Ferguson,Evan Ferguson,Brighton,BHA,FWD,4.9,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+489580,365,Ramsay,Calvin Ramsay,Liverpool,LIV,DEF,4.0,u,0,Has joined St Mirren on loan for the rest of the season,False,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+489706,215,Devenny,Justin Devenny,Crystal Palace,CRY,MID,5.0,u,0,Has joined Stoke City permanently,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+490094,240,Iroegbunam,Tim Iroegbunam,Hull City,HUL,MID,5.0,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+490145,528,Scarlett,Dane Scarlett,Spurs,TOT,FWD,4.5,u,0,Has joined Leyton Orient permanently,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+490161,293,Kamara,Abu Kamara,Hull City,HUL,MID,5.0,u,0,Has joined Portsmouth permanently,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+490881,436,Collyer,Toby Collyer,Man Utd,MUN,MID,5.0,u,0,Has joined West Brom permanently,False,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+491007,163,D.Essugo,Dário Luís Essugo,Chelsea,CHE,MID,4.5,u,0,Has joined RC Strasbourg on loan for the rest of the season,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+492498,191,Borges Rodrigues,Raphael Borges Rodrigues,Coventry City,COV,MID,4.5,u,0,Has joined Burton Albion on loan for the rest of the season,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+492859,341,Gnonto,Wilfried Gnonto,Leeds,LEE,MID,5.0,u,0,Has joined ACF Fiorentina on loan for the rest of the season,False,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+493362,513,Xavi,Xavi Simons,Spurs,TOT,MID,5.9,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+494307,394,Alleyne,Max Alleyne,Man City,MCI,DEF,5.0,u,0,Has joined Burnley on loan for the rest of the season,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+494928,573,Sanchez,Juanlu Sánchez,Bournemouth,BOU,DEF,4.4,i,0,Ankle injury - Unknown return date,True,15,fa98a860ed64,0.0,ARS (A),0.0,COV (H),0.0,TOT (A),0.0,CRY (A),0.0,AVL (H),0.0,0.0
+494950,275,Cartwright,Harvey Cartwright,Hull City,HUL,GK,4.0,u,0,Has joined Grimsby Town on loan for the rest of the season,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+499175,22,Nwaneri,Ethan Nwaneri,Arsenal,ARS,MID,5.4,u,0,Has joined Borussia Dortmund on loan for the rest of the season,False,15,fa98a860ed64,0.0,BOU (H),0.0,MUN (H),0.0,CRY (A),0.0,FUL (A),0.0,IPS (H),0.0,0.0
+499300,235,Aznou,Adam Aznou,Everton,EVE,DEF,4.0,u,0,Has joined Malaga on loan for the rest of the season,False,15,fa98a860ed64,0.0,BHA (A),0.0,NFO (A),0.0,SUN (H),0.0,MCI (H),0.0,LEE (A),0.0,0.0
+499309,168,Marc Guiu,Marc Guiu Paz,Chelsea,CHE,FWD,5.0,u,0,Has joined RB Leipzig permanently,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+499721,523,Moore,Mikey Moore,Spurs,TOT,MID,5.0,u,0,Has joined FC Köln on loan for the rest of the season,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+500151,475,Savona,Nicolò Savona,Nott'm Forest,NFO,DEF,4.5,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+500957,298,Destan,Enis Destan,Hull City,HUL,FWD,4.5,u,0,Has joined Konyaspor permanently,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+503301,484,Hutchinson,Omari Hutchinson,Nott'm Forest,NFO,MID,5.4,u,0,Has joined AC Milan on loan for the rest of the season,False,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+505079,252,McNally,Alfie McNally,Fulham,FUL,GK,4.0,u,0,Has joined York City on loan for the rest of the season,False,15,fa98a860ed64,0.0,BRE (H),0.0,LEE (A),0.0,BHA (H),0.0,ARS (H),0.0,NFO (A),0.0,0.0
+508479,141,Jörgensen,Filip Jörgensen,Chelsea,CHE,GK,5.0,u,0,Has joined RC Strasbourg on loan for the rest of the season,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+510281,403,Sávio,Sávio Moreira de Oliveira,Spurs,TOT,MID,6.4,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+510663,380,Ekitiké,Hugo Ekitiké,Liverpool,LIV,FWD,7.4,i,0,Achilles injury - Unknown return date,True,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+511499,514,Tel,Mathys Tel,Spurs,TOT,MID,5.6,i,0,Ankle injury - Expected back 6 Dec,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+515621,206,Chadi Riad,Chadi Riad Dnanou,Crystal Palace,CRY,DEF,4.3,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+519324,624,Cozier-Duberry,Amario Cozier-Duberry,Brighton,BHA,MID,5.0,u,0,Has joined Middlesbrough on loan for the rest of the season,False,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+519634,537,Seelt,Jenson Seelt,Sunderland,SUN,DEF,4.5,u,0,Has joined Swansea City on loan for the rest of the season,False,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+524180,602,Humphreys,Cameron Humphreys,Ipswich Town,IPS,MID,4.5,u,0,Has joined Huddersfield Town on loan for the rest of the season,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+534392,299,Burstow,Mason Burstow,Hull City,HUL,FWD,4.5,u,0,Has joined Sheffield Wednesday on loan for the rest of the season,False,15,fa98a860ed64,0.0,TOT (H),0.0,MCI (A),0.0,LIV (H),0.0,LEE (H),0.0,SUN (A),0.0,0.0
+535301,131,Baleba,Carlos Baleba,Man Utd,MUN,MID,4.9,i,0,Hamstring injury - Expected back 1 Feb,True,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+535818,546,Adingra,Simon Adingra,Sunderland,SUN,MID,4.9,u,0,Has joined Ajax on loan for the rest of the season,False,15,fa98a860ed64,0.0,NFO (H),0.0,CRY (H),0.0,EVE (A),0.0,MUN (A),0.0,HUL (H),0.0,0.0
+535928,376,Bajcetic,Stefan Bajčetić Maquieira,Liverpool,LIV,MID,5.0,u,0,Has joined Celta Vigo permanently,False,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+536694,217,M.França,Matheus França de Oliveira,Crystal Palace,CRY,MID,4.9,u,0,Has joined Alverca on loan for the rest of the season,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+536916,128,Buonanotte,Facundo Buonanotte,Brighton,BHA,MID,5.0,u,0,Has joined Elche on loan for the rest of the season,False,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+538638,479,Bindon,Tyler Bindon,Nott'm Forest,NFO,DEF,4.0,u,0,Has joined Charlton Athletic on loan for the rest of the season,False,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+539142,182,Amenda,Aurèle Amenda,Coventry City,COV,DEF,3.9,i,0,Calf injury - Unknown return date,True,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+545477,451,A.Murphy,Alex Murphy,Newcastle,NEW,DEF,4.0,u,0,Has joined FC Kaiserslautern on loan for the rest of the season,False,15,fa98a860ed64,0.0,IPS (A),0.0,BRE (A),0.0,MCI (H),0.0,NFO (H),0.0,CHE (A),0.0,0.0
+546600,554,Van Oevelen,Kayne van Oevelen,Ipswich Town,IPS,GK,4.5,u,0,Has joined Valencia on loan for the rest of the season,False,15,fa98a860ed64,0.0,NEW (H),0.0,BHA (A),0.0,BRE (H),0.0,CHE (H),0.0,ARS (A),0.0,0.0
+547676,425,Fredricson,Tyler Fredricson,Man Utd,MUN,DEF,4.0,u,0,Has joined Lausanne-Sport permanently,False,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+547686,610,De Fougerolles,Luc De Fougerolles,Fulham,FUL,DEF,4.0,u,0,has joined  Real Salt Lake on loan for the rest of the seaon.,False,15,fa98a860ed64,0.0,BRE (H),0.0,LEE (A),0.0,BHA (H),0.0,ARS (H),0.0,NFO (A),0.0,0.0
+548308,507,Phillips,Ashley Phillips,Spurs,TOT,DEF,4.5,u,0,Has joined Middlesbrough permanently,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+549067,477,Abbott,Zach Abbott,Nott'm Forest,NFO,DEF,4.0,u,0,Has joined Southampton on loan for the rest of the season,False,15,fa98a860ed64,0.0,SUN (A),0.0,EVE (H),0.0,MUN (A),0.0,NEW (A),0.0,FUL (H),0.0,0.0
+549074,133,Watson,Tom Watson,Brighton,BHA,MID,5.0,u,0,Has joined Leicester City on loan for the rest of the season,False,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+549653,197,Bassette,Norman Bassette,Coventry City,COV,FWD,4.5,u,0,Has joined KVC Westerlo on loan for the rest of the season,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+550839,517,Odobert,Wilson Odobert,Spurs,TOT,MID,5.5,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+551210,148,Hato,Jorrel Hato,Chelsea,CHE,DEF,4.4,i,0,Back injury - Unknown return date,True,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+551262,196,Markelo,Jahnoah Markelo,Coventry City,COV,FWD,5.0,u,0,Has joined Shabab Al-Ahli Dubai permanently,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+553746,609,Shahar,Leo Shahar,Newcastle,NEW,DEF,4.0,u,0,has joined Arouca on loan for the rest of the seaon.,False,15,fa98a860ed64,0.0,IPS (A),0.0,BRE (A),0.0,MCI (H),0.0,NFO (H),0.0,CHE (A),0.0,0.0
+554578,444,Jaouen,Ewen Jaouen,Newcastle,NEW,GK,4.4,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,IPS (A),0.0,BRE (A),0.0,MCI (H),0.0,NFO (H),0.0,CHE (A),0.0,0.0
+565297,349,Mateo Joseph,Mateo Joseph Fernández-Regatillo,Leeds,LEE,FWD,4.4,i,0,Knee injury - Unknown return date,True,15,fa98a860ed64,0.0,LIV (A),0.0,FUL (H),0.0,AVL (A),0.0,HUL (A),0.0,EVE (H),0.0,0.0
+571380,607,Lynch,Luka Lynch,Aston Villa,AVL,MID,4.5,u,0,Has joined Oxford United on loan until January,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+574458,150,M.Sarr,Mamadou Sarr,Chelsea,CHE,DEF,4.5,u,0,Has joined Real Sociedad on loan for the rest of the season,False,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+575204,407,Echeverri,Claudio Echeverri,Man City,MCI,MID,4.9,u,0,Has joined Benfica on loan for the rest of the season,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+577411,181,Brau,Miguel Brau,Coventry City,COV,DEF,4.0,u,0,Has joined Academico de Viseu on loan for the rest of the season,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+578545,39,Nedeljkovic,Kosta Nedeljkovic,Aston Villa,AVL,DEF,4.0,u,0,Has joined Rangers on loan for the rest of the season,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+586268,353,Pecsi,Armin Pecsi,Liverpool,LIV,GK,4.0,u,0,Has joined TSV Hartberg on loan for the rest of the season,False,15,fa98a860ed64,0.0,LEE (H),0.0,TOT (H),0.0,HUL (A),0.0,AVL (A),0.0,COV (H),0.0,0.0
+590014,220,Cardines,Rio Cardines,Crystal Palace,CRY,DEF,4.5,u,0,Has joined Bristol City on loan for the rest of the season,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+590039,409,Mukasa,Divine Mukasa,Man City,MCI,MID,4.5,u,0,has joined West Ham on loan for the rest of the seaon.,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+593174,107,Furo,Kaye Furo,Brentford,BRE,FWD,4.4,i,0,Unspecified injury - Unknown return date,True,15,fa98a860ed64,0.0,FUL (A),0.0,NEW (H),0.0,IPS (A),0.0,COV (A),0.0,CRY (H),0.0,0.0
+596047,441,Obi,Chido Obi,Man Utd,MUN,FWD,4.5,u,0,Has joined Willem II on loan for the rest of the season,False,15,fa98a860ed64,0.0,CRY (A),0.0,ARS (A),0.0,NFO (H),0.0,SUN (H),0.0,BHA (A),0.0,0.0
+597320,132,Howell,Harry Howell,Brighton,BHA,MID,4.5,u,0,Has joined Leicester City on loan for the rest of the season,False,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+599303,466,Neave,Sean Neave,Newcastle,NEW,FWD,4.5,u,0,Has joined Wolves on loan for the rest of the season,False,15,fa98a860ed64,0.0,IPS (A),0.0,BRE (A),0.0,MCI (H),0.0,NFO (H),0.0,CHE (A),0.0,0.0
+606798,38,A.García,Andrés García,Aston Villa,AVL,DEF,4.0,u,0,Has joined Getafe on loan for the rest of the season,False,15,fa98a860ed64,0.0,COV (A),0.0,CHE (A),0.0,LEE (H),0.0,LIV (H),0.0,BOU (A),0.0,0.0
+606921,216,Esse,Romain Esse,Crystal Palace,CRY,MID,5.0,u,0,Has joined Millwall on loan for the rest of the season,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+611695,605,Yalcouyé,Malick Yalcouyé,Brighton,BHA,MID,4.3,i,0,Unspecified injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0
+614574,76,Tóth.A,Alex Tóth,Bournemouth,BOU,MID,4.8,i,0,Hamstring injury - Unknown return date,True,15,fa98a860ed64,0.0,ARS (A),0.0,COV (H),0.0,TOT (A),0.0,CRY (A),0.0,AVL (H),0.0,0.0
+616221,511,Souza,João Victor de Souza Menezes,Spurs,TOT,DEF,4.0,u,0,Has joined FC Porto on loan for the rest of the season,False,15,fa98a860ed64,0.0,HUL (A),0.0,LIV (A),0.0,BOU (H),0.0,BHA (H),0.0,MCI (A),0.0,0.0
+622758,561,Anselmino,Aaron Anselmino,Chelsea,CHE,DEF,4.5,i,0,Thigh injury - Unknown return date,True,15,fa98a860ed64,0.0,MCI (A),0.0,AVL (H),0.0,COV (A),0.0,IPS (A),0.0,NEW (H),0.0,0.0
+629397,192,Andrews,Kai Andrews,Coventry City,COV,MID,4.5,u,0,Has joined Oxford United on loan for the rest of the season,False,15,fa98a860ed64,0.0,AVL (H),0.0,BOU (A),0.0,CHE (H),0.0,BRE (H),0.0,LIV (A),0.0,0.0
+649208,410,Monga,Jeremy Monga,Man City,MCI,MID,4.9,u,0,Has joined Swansea City on loan for the rest of the season,False,15,fa98a860ed64,0.0,CHE (H),0.0,HUL (H),0.0,NEW (A),0.0,EVE (A),0.0,TOT (H),0.0,0.0
+660392,225,Uche,Christantus Uche,Crystal Palace,CRY,FWD,5.0,u,0,has returned to Getafe CF,False,15,fa98a860ed64,0.0,MUN (H),0.0,SUN (A),0.0,ARS (H),0.0,BOU (H),0.0,BRE (A),0.0,0.0
+700308,135,Yohanna,Zadok Yohanna,Brighton,BHA,MID,4.7,i,0,Unspecified injury - Unknown return date,True,15,fa98a860ed64,0.0,EVE (H),0.0,IPS (H),0.0,FUL (A),0.0,TOT (A),0.0,MUN (H),0.0,0.0

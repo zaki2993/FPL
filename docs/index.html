@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef2ed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1610" media="(prefers-color-scheme: dark)">
+  <title>FPL Predictions</title>
+  <meta name="description" content="The best Fantasy Premier League team for the next gameweek, and the predicted points of every player.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FPL Predictions">
+  <meta property="og:description" content="The best Fantasy Premier League team for the next gameweek, and the predicted points of every player.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg id="kits" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs><clipPath id="shirt-clip"><path d="M15 3h6c1 2.6 2.9 4 5 4s4-1.4 5-4h6l12 8-5 9-6-3.4V45H14V16.6L8 20l-5-9z"/></clipPath></defs>
+  </svg>
+
+  <div class="wrap">
+    <header class="masthead">
+      <p class="brand">
+        <svg class="brand-mark" viewBox="0 0 52 48" aria-hidden="true"><path fill="currentColor" d="M15 3h6c1 2.6 2.9 4 5 4s4-1.4 5-4h6l12 8-5 9-6-3.4V45H14V16.6L8 20l-5-9z"/></svg>
+        FPL Predictions
+      </p>
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button id="tab-squad" class="tab-btn" data-tab="squad" role="tab" aria-selected="true" aria-controls="panel-squad" tabindex="0" type="button">Best team</button>
+        <button id="tab-players" class="tab-btn" data-tab="players" role="tab" aria-selected="false" aria-controls="panel-players" tabindex="-1" type="button">All players</button>
+        <button id="tab-fixtures" class="tab-btn" data-tab="fixtures" role="tab" aria-selected="false" aria-controls="panel-fixtures" tabindex="-1" type="button">Fixtures</button>
+      </div>
+      <div class="title-block">
+        <h1 id="gw-title" class="gw-title">Loading</h1>
+        <p id="deadline-row" class="deadline" hidden>
+          <span>Deadline <time id="deadline-time"></time></span>
+          <span id="countdown" class="countdown"></span>
+        </p>
+      </div>
+    </header>
+
+    <p id="error-box" class="msg msg-error" role="alert" hidden></p>
+    <p id="warn-box" class="msg msg-warn" role="status" hidden></p>
+
+    <noscript><p class="msg msg-error">This page needs JavaScript to show the predictions. You can still <a href="predictions.csv">download predictions.csv</a>.</p></noscript>
+
+    <main>
+      <section id="panel-squad" role="tabpanel" aria-labelledby="tab-squad">
+        <p id="squad-notice" class="msg msg-note" hidden></p>
+        <div id="squad-body" hidden>
+          <p id="squad-lede" class="lede">The best 15-player squad for this gameweek, chosen by the model within a budget of £100m. The number on each shirt is the predicted points. Tap a player for details.</p>
+          <div id="squad-grid" class="squad">
+            <div id="pitch-col" class="pitch-col">
+              <div id="pitch-frame" class="pitch-frame">
+                <div id="pitch" class="pitch">
+                  <svg class="turf" viewBox="0 0 10 12" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="0" y="1" width="10" height="1"/><rect x="0" y="3" width="10" height="1"/><rect x="0" y="5" width="10" height="1"/>
+                    <rect x="0" y="7" width="10" height="1"/><rect x="0" y="9" width="10" height="1"/><rect x="0" y="11" width="10" height="1"/>
+                  </svg>
+                  <svg class="marks marks-top" viewBox="0 0 680 260" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+                    <rect x="138" y="-2" width="404" height="167"/>
+                    <rect x="248" y="-2" width="184" height="57"/>
+                    <path d="M266.9 165 A91.5 91.5 0 0 0 413.1 165"/>
+                    <circle class="spot" cx="340" cy="110" r="4"/>
+                  </svg>
+                  <svg class="marks marks-bottom" viewBox="0 0 680 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+                    <path d="M248.5 100 A91.5 91.5 0 0 1 431.5 100"/>
+                    <circle class="spot" cx="340" cy="100" r="5"/>
+                  </svg>
+                </div>
+                <div class="bench">
+                  <p class="bench-label">Bench, in substitution order</p>
+                  <div id="bench-row" class="line" role="group" aria-label="Bench"></div>
+                </div>
+              </div>
+            </div>
+            <div id="side-col" class="side">
+              <section id="sheet" class="card" aria-label="Team summary"></section>
+              <section class="card" aria-labelledby="captains-title">
+                <h2 id="captains-title" class="card-title">Captain picks</h2>
+                <p class="card-sub">The players with the most predicted points this gameweek.</p>
+                <ol id="picks" class="picks"></ol>
+              </section>
+            </div>
+            <section id="track" class="card" aria-labelledby="track-title">
+              <h2 id="track-title" class="card-title">Track record</h2>
+              <p class="card-sub">The real points of the best team in each finished gameweek.</p>
+              <div id="track-body"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-players" role="tabpanel" aria-labelledby="tab-players" hidden>
+        <p id="players-lede" class="lede"></p>
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="search-input" class="field" type="search" placeholder="Search a player or club" aria-label="Search a player or club" autocomplete="off">
+          </label>
+          <div class="seg" id="pos-group" role="group" aria-label="Position">
+            <button class="seg-btn" data-pos="ALL" aria-pressed="true" type="button">All</button>
+            <button class="seg-btn" data-pos="GK" aria-pressed="false" type="button">GK</button>
+            <button class="seg-btn" data-pos="DEF" aria-pressed="false" type="button">DEF</button>
+            <button class="seg-btn" data-pos="MID" aria-pressed="false" type="button">MID</button>
+            <button class="seg-btn" data-pos="FWD" aria-pressed="false" type="button">FWD</button>
+          </div>
+          <label class="price">
+            Max price
+            <input id="max-price" type="range" min="4" max="15.5" step="0.5" value="15.5">
+            <output id="max-price-out" for="max-price">Any</output>
+          </label>
+          <label class="check">
+            <input id="show-unavail" type="checkbox">
+            Show players who are out for all gameweeks shown
+          </label>
+        </div>
+        <div class="table-meta">
+          <span id="row-count" aria-live="polite"></span>
+          <span id="horizon-note"></span>
+          <a class="download" href="predictions.csv" download="predictions.csv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            Download CSV
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Predicted points of every player">
+            <thead><tr id="table-head"></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-fixtures" role="tabpanel" aria-labelledby="tab-fixtures" hidden>
+        <p id="fixtures-lede" class="lede"></p>
+        <div class="table-wrap">
+          <table aria-label="Opponents and predicted points of each club">
+            <thead><tr id="club-head"></tr></thead>
+            <tbody id="club-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p id="footer-text"></p>
+      <p>The model predicts the points of each player from past match data, injury news and, when they exist, betting odds. Then it picks the best legal 15-player squad. Not affiliated with the Premier League. Data from the FPL API, FotMob, football-data.co.uk and <a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>. <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a>.</p>
+    </footer>
+  </div>
+
+  <div id="player-pop" class="pop" popover="auto" role="dialog" aria-modal="false" aria-labelledby="pop-name" tabindex="-1"></div>
+</body>
+</html>
