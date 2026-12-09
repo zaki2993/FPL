@@ -1075,11 +1075,9 @@ def build_live_features(bootstrap, fpl_fixtures, target_events, snap_dt, state, 
         direct_df[col] = coach_lk[col]
 
     act_df = pd.DataFrame(activity_rows, columns=["in_relative", "out_relative", "net_relative"])
-    tm_placeholder = pd.DataFrame({"tm_log_val": np.full(len(data), np.nan)})
 
     parts = [
         direct_df,
-        tm_placeholder,
         next_features.minutes_history(q, past_df),
         next_features.talent_history(q, past_df),
         next_features.pass_history(q, past_df),

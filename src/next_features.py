@@ -40,7 +40,6 @@ from fplcache_features import STATUS
 
 ROOT = Path(model.ROOT)
 OUT_PKL = ROOT / "data" / "processed" / "next_features.pkl"
-TM_DIR = ROOT / "data" / "raw" / "transfermarkt"
 SEASONS = ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 FINAL_PKL = ROOT / "data" / "processed" / "next_features_final.pkl"  # --final only
 FINAL_SEASON = "2026-27"
@@ -486,128 +485,6 @@ def load_fplcache_news_intel(seasons):
     df = pd.DataFrame(rows, columns=cols)
     df["fc_expected_back_dt"] = pd.to_datetime(df["fc_expected_back_dt"], utc=True)
     return df.drop_duplicates(["season", "gw", "code"]), real_deadlines
-
-
-def load_transfermarkt_features(query):
-    """Build strictly causal pre-deadline Transfermarkt market value, momentum, age, and height.
-
-    Matching uses only immutable player names (FPL name + pre-deadline fplcache alt name)
-    and season-local FPL position against the full unfiltered Transfermarkt registry,
-    with zero use of mutable post-deadline fields (current_club, last_season, latest value).
-    Valuation timestamps are shifted forward by +1 day before strict merge_asof (< deadline)
-    so only valuations dated strictly on an earlier calendar day than the deadline can match.
-    """
-    out_cols = ["tm_log_val", "tm_val_chg_1y", "tm_age", "tm_height"]
-    p_path = TM_DIR / "players.csv.gz"
-    v_path = TM_DIR / "player_valuations.csv.gz"
-    if not p_path.exists() or not v_path.exists():
-        return pd.DataFrame(np.nan, index=query.index, columns=out_cols)
-
-    tm_p = pd.read_csv(
-        p_path,
-        usecols=["player_id", "name", "position", "date_of_birth", "height_in_cm"],
-    )
-    tm_p["n"] = tm_p["name"].map(_norm_name)
-    tm_p["fpl_pos"] = tm_p["position"].map({
-        "Goalkeeper": "GK", "Defender": "DEF", "Midfield": "MID", "Attack": "FWD",
-    })
-    tm_p["dob"] = pd.to_datetime(tm_p["date_of_birth"], errors="coerce", utc=True)
-    tm_p["height_in_cm"] = pd.to_numeric(tm_p["height_in_cm"], errors="coerce")
-
-    def _tm_pos_compatible(fpl_pos, tm_pos):
-        if pd.isna(tm_pos):
-            return True
-        if pd.isna(fpl_pos):
-            return False
-        if fpl_pos == tm_pos:
-            return True
-        return {fpl_pos, tm_pos} <= {"MID", "FWD"}
-
-    c1 = tm_p.groupby("n").size()
-    uniq_n_df = tm_p.loc[tm_p["n"].isin(c1[c1 == 1].index)]
-    uniq_n = {
-        r.n: (r.player_id, r.fpl_pos)
-        for r in uniq_n_df[["n", "player_id", "fpl_pos"]].itertuples(index=False)
-    }
-    c2 = tm_p.groupby(["n", "fpl_pos"]).size()
-    uniq_np_df = tm_p.merge(c2[c2 == 1].reset_index()[["n", "fpl_pos"]], on=["n", "fpl_pos"])
-    uniq_np = uniq_np_df.set_index(["n", "fpl_pos"])["player_id"].to_dict()
-
-    n_fpl = query["name"].map(_norm_name)
-    n_alt = query["fc_alt_name"].fillna("")
-    pos = query["position"]
-
-    tm_ids = np.full(len(query), np.nan, dtype=float)
-    for i, (nf, na, p) in enumerate(zip(n_fpl, n_alt, pos)):
-        pid = None
-        if nf:
-            cand = uniq_n.get(nf)
-            if cand is not None and _tm_pos_compatible(p, cand[1]):
-                pid = cand[0]
-            if pid is None:
-                pid = uniq_np.get((nf, p))
-        if pid is None and na:
-            cand = uniq_n.get(na)
-            if cand is not None and _tm_pos_compatible(p, cand[1]):
-                pid = cand[0]
-            if pid is None:
-                pid = uniq_np.get((na, p))
-        if pid is not None:
-            tm_ids[i] = float(pid)
-
-    meta = tm_p.set_index("player_id")[["dob", "height_in_cm"]]
-    q_tm = pd.DataFrame({
-        "row": query.index,
-        "tm_id": tm_ids,
-        "deadline": query["deadline"].to_numpy(),
-    })
-    matched = q_tm.dropna(subset=["tm_id"]).copy()
-    out = pd.DataFrame(np.nan, index=query.index, columns=out_cols)
-    if matched.empty:
-        return out
-    matched["tm_id"] = matched["tm_id"].astype(np.int64)
-    matched["deadline"] = pd.to_datetime(matched["deadline"], utc=True)
-    matched["dob"] = matched["tm_id"].map(meta["dob"])
-    matched["tm_height"] = matched["tm_id"].map(meta["height_in_cm"])
-    matched["tm_age"] = (matched["deadline"] - matched["dob"]).dt.total_seconds() / (365.25 * 86400.0)
-    matched.loc[(matched["tm_age"] < 15.0) | (matched["tm_age"] > 45.0), "tm_age"] = np.nan
-
-    tm_v = pd.read_csv(v_path, usecols=["player_id", "date", "market_value_in_eur"])
-    tm_v = tm_v.rename(columns={"player_id": "tm_id"})
-    tm_v["tm_id"] = tm_v["tm_id"].astype(np.int64)
-    # Shift date-only valuations forward by +1 day so allow_exact_matches=False guarantees
-    # valuation calendar date is strictly earlier than the deadline date (no intraday ambiguity).
-    tm_v["val_ready"] = pd.to_datetime(tm_v["date"], errors="coerce", utc=True) + timedelta(days=1)
-    tm_v["val"] = pd.to_numeric(tm_v["market_value_in_eur"], errors="coerce")
-    tm_v = (
-        tm_v.dropna(subset=["val_ready", "val"])
-        .sort_values("val_ready", kind="stable")
-        .drop_duplicates(["tm_id", "val_ready"], keep="last")
-    )
-
-    left_now = matched[["row", "tm_id", "deadline"]].sort_values("deadline", kind="stable")
-    val_now = pd.merge_asof(
-        left_now, tm_v[["tm_id", "val_ready", "val"]],
-        left_on="deadline", right_on="val_ready",
-        by="tm_id", allow_exact_matches=False,
-    ).set_index("row")["val"]
-
-    left_1y = matched[["row", "tm_id", "deadline"]].copy()
-    left_1y["deadline_1y"] = left_1y["deadline"] - timedelta(days=365)
-    left_1y = left_1y.sort_values("deadline_1y", kind="stable")
-    val_1y = pd.merge_asof(
-        left_1y, tm_v[["tm_id", "val_ready", "val"]],
-        left_on="deadline_1y", right_on="val_ready",
-        by="tm_id", allow_exact_matches=False,
-    ).set_index("row")["val"]
-
-    out.loc[matched["row"], "tm_age"] = matched["tm_age"].to_numpy()
-    out.loc[matched["row"], "tm_height"] = matched["tm_height"].to_numpy()
-    log_now = np.log1p(val_now.clip(lower=0.0) / 1e6)
-    log_1y = np.log1p(val_1y.clip(lower=0.0) / 1e6)
-    out.loc[log_now.index, "tm_log_val"] = log_now.to_numpy()
-    out.loc[log_now.index, "tm_val_chg_1y"] = (log_now - log_1y).to_numpy()
-    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1104,7 +981,7 @@ def context_inputs(rows, extra, in_snapshot, fc_team):
     k["transfers_relative"] = extra["in_relative"].fillna(0.0) - extra["out_relative"].fillna(0.0)
     for c in (
         "role_depth", "role_wide", "talent20_cbit", "talent20_ex_bps",
-        "shrunk_share_xg", "shrunk_share_xa", "tm_log_val",
+        "shrunk_share_xg", "shrunk_share_xa",
     ):
         k[c] = extra[c]
     k["miss_start"] = k["p_start_shape"].fillna(0.0) * k["unavailable"]
@@ -1116,7 +993,6 @@ def context_inputs(rows, extra, in_snapshot, fc_team):
     rank_cols = (
         "strong", "coach_fit", "m_price", "m_ownership", "p_pts_6", "transfers_relative",
         "talent20_cbit", "talent20_ex_bps", "role_depth", "role_wide", "shrunk_share_xg",
-        "tm_log_val",
     )
     ks = k.copy()
     for c in sum_cols:
@@ -1149,8 +1025,6 @@ def context_inputs(rows, extra, in_snapshot, fc_team):
     result["team_rank_ex_bps"] = club_r["talent20_ex_bps"].rank(pct=True)
     result["match_rank_ex_bps"] = match_r["talent20_ex_bps"].rank(pct=True)
     result["team_rank_xg_share"] = club_r["shrunk_share_xg"].rank(pct=True)
-    result["role_rank_tm_val"] = role_r["tm_log_val"].rank(pct=True)
-    result["team_rank_tm_val"] = club_r["tm_log_val"].rank(pct=True)
 
     # Opponent missing attacking firepower and missing starters (masked by valid_pool)
     opp_miss = (
@@ -1256,7 +1130,6 @@ def make(data):
     )
     in_snapshot = q["fc_in_snapshot"]
     fc_team = q["fc_team"]
-    tm_feats = load_transfermarkt_features(q)
     q = q.drop(columns=["fc_expected_back_dt", "fc_in_snapshot", "fc_team", "fc_alt_name", "name"])
 
     # Attach pre-deadline fields to past rows ONLY for causal history computation
@@ -1287,7 +1160,6 @@ def make(data):
     ]
     parts = [
         q[direct_fields],
-        tm_feats,
         minutes_history(q, p),
         talent_history(q, p),
         pass_history(q, p),
@@ -1332,8 +1204,6 @@ def main():
 
     print("\nDixon-Coles opening market coverage by season:")
     print(out.groupby("season")["mkt_has_odds"].mean().round(3).to_string())
-    print("\nTransfermarkt causal valuation coverage by season:")
-    print(out.groupby("season")[["tm_log_val", "tm_val_chg_1y", "tm_age", "tm_height"]].agg(lambda s: s.notna().mean()).round(3).to_string())
     print("\nNews text intelligence coverage (non-zero share):")
     for col in ("fc_news_has_text", "fc_news_loan_out", "fc_news_suspended", "fc_news_illness_knock", "fc_news_muscle_joint"):
         print(f"  {col:24} {out[col].fillna(0).mean():.4f}")

@@ -28,9 +28,9 @@ import next_features
 CACHE_DIR = Path(model.ROOT) / "models" / "eval" / "next_cache"
 MODEL_DIR = Path(model.ROOT) / "models" / "next_v4"
 TRAIN_SEASONS = list(next_features.SEASONS)
-EXPERT_NAMES = ("baseline", "xgb", "scoring", "lineup", "glm_ridge", "mlp_nn")
+EXPERT_NAMES = ("baseline", "scoring", "lineup")  # xgb, glm_ridge, mlp_nn: tested, not chosen, removed 2026-12-09
 DEFAULT_SUBSET = ("baseline", "scoring", "lineup")  # "bsl": the stack chosen on 2022/23-2025/26 (frozen 2026-11-19)
-PRIOR = np.array([0.20, 0.14, 0.24, 0.16, 0.14, 0.12], dtype=float)
+PRIOR = np.array([0.20, 0.24, 0.16], dtype=float)
 NUM_COHORTS = 4  # 0: DEF/GK rot, 1: DEF/GK reg, 2: ATT rot, 3: ATT reg
 _TRAIN_SEASONS_LOCK = threading.Lock()
 
@@ -158,7 +158,7 @@ class Backtest:
     def _single_expert(self, exp_name, season, seeds):
         """Fit or load a single expert forecast (N,) for (exp_name, season, seeds)."""
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        seed_tag = "det" if exp_name == "glm_ridge" else "-".join(map(str, seeds))
+        seed_tag = "-".join(map(str, seeds))
         cache_path = CACHE_DIR / f"expv4_{exp_name}_{season}_s{seed_tag}_{self.fp}.npz"
         rows = self.inputs.loc[self.inputs["season"].eq(season)]
         if cache_path.exists():
@@ -173,21 +173,12 @@ class Backtest:
         train = self.inputs.loc[self.inputs["season"].isin(seasons)]
         t0 = time.monotonic()
         with _TRAIN_SEASONS_LOCK, evaluate.train_seasons(seasons):
-            if exp_name == "xgb":
-                fit_obj = experts.fit_xgb(train, self.columns, seeds=seeds)
-                pred = experts.predict_xgb(fit_obj, rows, self.columns)
-            elif exp_name == "scoring":
+            if exp_name == "scoring":
                 sc_fit, sc_set = experts.fit_scoring(train, self.columns, seeds=seeds)
                 pred = experts.predict_scoring(sc_fit, sc_set, rows, self.columns)
             elif exp_name == "lineup":
                 fit_obj = experts.fit_lineup(train, self.columns, seeds=seeds)
                 pred = experts.predict_lineup(fit_obj, rows, self.columns)
-            elif exp_name == "glm_ridge":
-                fit_obj = experts.fit_glm_ridge(train)
-                pred = experts.predict_glm_ridge(fit_obj, rows)
-            elif exp_name == "mlp_nn":
-                fit_obj = experts.fit_mlp_nn(train, seeds=seeds)
-                pred = experts.predict_mlp_nn(fit_obj, rows)
             else:
                 raise ValueError(f"Unknown expert: {exp_name}")
         dt = time.monotonic() - t0
@@ -283,17 +274,6 @@ def train_and_save(subset=None, prior=None, seeds=model.SEEDS, directory=MODEL_D
                     m.save_model(str(art_dir / fname))
                     comp_files[k] = fname
                 artifacts[name] = {"one_part": one_files, "components": comp_files}
-            elif name == "xgb":
-                boosters = experts.fit_xgb(train_df, cols, seeds=seeds)
-                files = []
-                for i, b in enumerate(boosters):
-                    fname = f"xgb_seed{i}.json"
-                    b.save_model(str(art_dir / fname))
-                    files.append(fname)
-                artifacts[name] = {
-                    "files": files,
-                    "feature_names": list(boosters[0].feature_names or []),
-                }
             elif name == "scoring":
                 sc_fit, sc_set = experts.fit_scoring(train_df, cols, seeds=seeds)
                 sub_files = {}
@@ -321,33 +301,6 @@ def train_and_save(subset=None, prior=None, seeds=model.SEEDS, directory=MODEL_D
                     "models": sub_files,
                     "min_inputs": list(lu_fit["min_inputs"]),
                 }
-            elif name == "glm_ridge":
-                glm_fit = experts.fit_glm_ridge(train_df)
-                fname = "glm_ridge.npz"
-                med, mu, sd = glm_fit["stats"]
-                tmp_npz = art_dir / f"{fname}.{os.getpid()}.{threading.get_ident()}.tmp.npz"
-                np.savez(
-                    tmp_npz,
-                    beta=glm_fit["beta"],
-                    med=med,
-                    mu=mu,
-                    sd=sd,
-                    alpha=np.array([glm_fit["alpha"]], dtype=float),
-                )
-                os.replace(tmp_npz, art_dir / fname)
-                artifacts[name] = {"file": fname, "alpha": float(glm_fit["alpha"])}
-            elif name == "mlp_nn":
-                mlp_fit = experts.fit_mlp_nn(train_df, seeds=seeds)
-                fname = "mlp_nn.npz"
-                med, mu, sd = mlp_fit["stats"]
-                payload = {"med": med, "mu": mu, "sd": sd}
-                for i, net in enumerate(mlp_fit["nets"]):
-                    for k, arr in net.items():
-                        payload[f"net{i}_{k}"] = arr
-                tmp_npz = art_dir / f"{fname}.{os.getpid()}.{threading.get_ident()}.tmp.npz"
-                np.savez(tmp_npz, **payload)
-                os.replace(tmp_npz, art_dir / fname)
-                artifacts[name] = {"file": fname, "n_nets": len(mlp_fit["nets"])}
             print(f"  [train] {name:10s} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     manifest = {
@@ -384,16 +337,6 @@ def load_saved(directory=MODEL_DIR):
                 "one_part": [lgb.Booster(model_file=str(art_dir / p)) for p in art["one_part"]],
                 "components": {k: lgb.Booster(model_file=str(art_dir / p)) for k, p in art["components"].items()},
             }
-        elif name == "xgb":
-            import xgboost as xgb
-            boosters = []
-            for p in art["files"]:
-                b = xgb.Booster()
-                b.load_model(str(art_dir / p))
-                if b.feature_names is None and art.get("feature_names"):
-                    b.feature_names = list(art["feature_names"])
-                boosters.append(b)
-            models[name] = boosters
         elif name == "scoring":
             fit_obj = {
                 k: [lgb.Booster(model_file=str(art_dir / p)) for p in paths]
@@ -408,23 +351,6 @@ def load_saved(directory=MODEL_DIR):
             }
             fit_obj["min_inputs"] = list(art["min_inputs"])
             models[name] = fit_obj
-        elif name == "glm_ridge":
-            with np.load(art_dir / art["file"]) as z:
-                models[name] = {
-                    "beta": z["beta"],
-                    "stats": (z["med"], z["mu"], z["sd"]),
-                    "alpha": float(z["alpha"][0]),
-                }
-        elif name == "mlp_nn":
-            with np.load(art_dir / art["file"]) as z:
-                nets = [
-                    {k: z[f"net{i}_{k}"] for k in ("W1", "b1", "W2", "b2", "W3", "b3", "Ws")}
-                    for i in range(int(art["n_nets"]))
-                ]
-                models[name] = {
-                    "nets": nets,
-                    "stats": (z["med"], z["mu"], z["sd"]),
-                }
         else:
             raise ValueError(f"Unknown saved expert in manifest: {name}")
 
@@ -462,17 +388,11 @@ def predict_points(rows, bundle=None, directory=MODEL_DIR):
             comp = model.predict_component(b_mod["components"], df, base_cols)
             raw_base = model.BLEND_WEIGHT * one_part + (1.0 - model.BLEND_WEIGHT) * comp
             preds.append(with_news(df, raw_base))
-        elif name == "xgb":
-            preds.append(experts.predict_xgb(models["xgb"], df, cols))
         elif name == "scoring":
             sc_fit, sc_set = models["scoring"]
             preds.append(experts.predict_scoring(sc_fit, sc_set, df, cols))
         elif name == "lineup":
             preds.append(experts.predict_lineup(models["lineup"], df, cols))
-        elif name == "glm_ridge":
-            preds.append(experts.predict_glm_ridge(models["glm_ridge"], df))
-        elif name == "mlp_nn":
-            preds.append(experts.predict_mlp_nn(models["mlp_nn"], df))
         else:
             raise ValueError(f"Unknown expert: {name}")
 

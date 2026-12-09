@@ -1,28 +1,24 @@
-"""Diverse multi-paradigm experts for FPL expected points forecasting (v4).
+"""The experts of the v4 FPL points model (the baseline expert is model.py).
 
-Paradigms:
-  1. xgb        Depthwise GBDT direct regressor (XGBoost, 2 seeds).
-  2. scoring    Market-anchored structural component GBDT (LightGBM) with
-                Dixon-Coles CS, dedicated GK saves Poisson expectation,
-                Rao-Blackwell attack shares, DC, and conserved team goal budget.
-  3. lineup     Poisson-binomial fixed-places (1 GK + 10 outfield) lineup GBDT
-                with separate starter and bench models.
-  4. glm_ridge  Pure tree-free 1-part parametric Ridge GLM with physics-informed
-                availability x market x talent interactions (deterministic).
-  5. mlp_nn     Pure tree-free 2-layer Residual Neural Network (SiLU + skip +
-                AdamW + cosine LR, pure NumPy, 2 seeds).
+  scoring   Market-anchored structural component GBDT (LightGBM) with
+            Dixon-Coles CS, dedicated GK saves Poisson expectation,
+            Rao-Blackwell attack shares, DC, and conserved team goal budget.
+  lineup    Poisson-binomial fixed-places (1 GK + 10 outfield) lineup GBDT
+            with separate starter and bench models.
+
+Three other experts (xgb, glm_ridge, mlp_nn) were tested and not chosen. They were removed on
+2026-12-09; git history has them.
 
 All experts are strictly causal: every scaler, bonus rate, share scale, clean
 sheet factor, and early-stopping epoch is fit strictly on train (and early
 seasons only when selecting stopping iterations/hyperparameters on late).
 """
-import math
 
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize_scalar
-from scipy.special import expit, gammaln
+from scipy.special import gammaln
 
 import model
 
@@ -240,56 +236,7 @@ def _pred_lgb_seeds(models, rows, columns):
 
 
 # ---------------------------------------------------------------------------
-# Expert 1: Multi-seed XGBoost (depthwise trees on curated features)
-# ---------------------------------------------------------------------------
-
-def fit_xgb(train, columns, seeds=(0, 1, 2)):
-    import xgboost as xgb
-    _assert_no_target_leak(columns)
-    x = pd.get_dummies(train[columns], columns=["position", "fc_status"], dtype=float)
-    late = late_rows(train).to_numpy()
-    y = train[model.TARGET].to_numpy(dtype=float)
-
-    d_early = xgb.DMatrix(x.loc[~late], label=y[~late], nthread=4)
-    d_late = xgb.DMatrix(x.loc[late], label=y[late], nthread=4)
-    d_all = xgb.DMatrix(x, label=y, nthread=4)
-
-    boosters = []
-    for s in tuple(seeds[:2]):
-        params = {
-            "objective": "reg:squarederror",
-            "tree_method": "hist",
-            "max_depth": 5,
-            "min_child_weight": 120,
-            "learning_rate": 0.035,
-            "reg_lambda": 23.0,
-            "subsample": 0.8,
-            "colsample_bytree": 0.72,
-            "nthread": 4,
-            "seed": int(s),
-            "max_bin": 128,
-        }
-        first = xgb.train(
-            params, d_early, num_boost_round=1500,
-            evals=[(d_late, "late")], early_stopping_rounds=100, verbose_eval=False,
-        )
-        b = xgb.train(params, d_all, num_boost_round=first.best_iteration + 1)
-        boosters.append(b)
-    return boosters
-
-
-def predict_xgb(boosters, rows, columns):
-    import xgboost as xgb
-    x = pd.get_dummies(rows[columns], columns=["position", "fc_status"], dtype=float)
-    x = x.reindex(columns=boosters[0].feature_names, fill_value=0.0)
-    dmat = xgb.DMatrix(x, nthread=4)
-    pred = np.mean([b.predict(dmat) for b in boosters], axis=0)
-    pred[absence(rows).to_numpy()] = 0.0
-    return pred
-
-
-# ---------------------------------------------------------------------------
-# Expert 2: Constrained Lineup-Conditional 2-Part Model (clean starter + bench)
+# Line-up expert: Constrained Lineup-Conditional 2-Part Model (clean starter + bench)
 # ---------------------------------------------------------------------------
 
 def fixed_places(prob, count):
@@ -359,7 +306,7 @@ def predict_lineup(fit_obj, rows, columns):
 
 
 # ---------------------------------------------------------------------------
-# Expert 3: Structural Component Model (scoring_v3 — clean sixty conditioning)
+# Scoring expert: Structural Component Model (scoring_v3 — clean sixty conditioning)
 # ---------------------------------------------------------------------------
 
 def _bonus_rates(played):
@@ -600,301 +547,5 @@ def predict_scoring(boosters, settings, rows, columns):
     team_resp = np.bincount(ids, responsibility * pool_w)[ids]
     chance = team_pen * responsibility / np.maximum(team_resp, 0.05)
     pred = predicted + goal * chance
-    pred[absence(rows).to_numpy()] = 0.0
-    return pred
-
-
-# ---------------------------------------------------------------------------
-# Shared Physics-Informed Feature Matrix for Non-Tree Experts (GLM + MLP)
-# ---------------------------------------------------------------------------
-
-PARAMETRIC_COLS = [
-    # Core minutes / availability
-    "p_min_shape", "p_start_shape", "p_60_shape", "p_min_last", "p_since_played",
-    "mins2_start", "mins12_start", "healthy_start", "coach_start",
-    "start_min_ewm", "sub_min_ewm", "p_min_14d", "p_starts_14d",
-    "m_rest_days", "m_games_14d", "m_dgw", "m_home",
-    "fc_chance", "fc_ep_next", "fc_form", "fc_cost_change_start",
-    "fc_news_suspended", "fc_days_to_back",
-    # Core market / quality
-    "m_price", "m_ownership", "price_change_season",
-    "best_attack", "best_against", "mkt_dc_cs", "mkt_ah_team",
-    # Core talent & matchup
-    "p_pts_6", "p_rating_10", "shrunk_match_xg", "shrunk_match_xa",
-    "shrunk_ex_bps", "shrunk_cbit", "shrunk_saves",
-    "opp_work", "match_set_threat", "match_save_env",
-    # Squad / opponent context
-    "role_other_strong", "role_rank_strong", "role_missing_starts",
-    "team_missing_xg_share", "opp_missing_xg_share", "in_relative", "out_relative",
-]
-
-
-def _col_arr(rows, name, fill=0.0):
-    if name not in rows.columns:
-        return np.full(len(rows), fill, dtype=float)
-    return rows[name].astype("float64").fillna(fill).to_numpy(dtype=float)
-
-
-def _build_parametric_features(rows, stats=None):
-    """Standardized, imputed feature matrix with FPL physics interaction terms (col 0 = intercept)."""
-    avail = _col_arr(rows, "fc_chance", fill=100.0) / 100.0
-    p60 = _col_arr(rows, "p_60_shape") * avail
-    pstart_raw = _col_arr(rows, "p_start_shape")
-    pstart = pstart_raw * avail
-    h_raw = _col_arr(rows, "healthy_start", fill=np.nan)
-    h_start_arr = np.where(np.isfinite(h_raw), h_raw, pstart_raw)
-    h_start = h_start_arr * avail
-    c_raw = _col_arr(rows, "coach_start", fill=np.nan)
-    c_start = np.where(np.isfinite(c_raw), c_raw, h_start_arr) * avail
-    m2_start = _col_arr(rows, "mins2_start") * avail
-    pm = (_col_arr(rows, "p_min_shape") / 90.0) * avail
-
-    att = _col_arr(rows, "attack", fill=1.45)
-    ag = _col_arr(rows, "against", fill=1.45)
-    dc_cs = _col_arr(rows, "mkt_dc_cs", fill=np.nan)
-    p_cs = np.where(np.isfinite(dc_cs), np.clip(dc_cs, 1e-6, 1.0), np.exp(-ag))
-    conc = _conceded_pairs(ag)
-
-    is_gk = rows["position"].eq("GK").to_numpy(dtype=float)
-    is_def = rows["position"].eq("DEF").to_numpy(dtype=float)
-    is_mid = rows["position"].eq("MID").to_numpy(dtype=float)
-    is_fwd = rows["position"].eq("FWD").to_numpy(dtype=float)
-    pen1 = (_col_arr(rows, "fc_pen_order") == 1.0).astype(float)
-    opp_miss_xg = _col_arr(rows, "opp_missing_xg_share")
-
-    g_w = 10.0 * is_gk + 6.0 * is_def + 5.0 * is_mid + 4.0 * is_fwd
-    cs_w = 4.0 * (is_gk + is_def) + 1.0 * is_mid
-
-    feats = [
-        is_gk, is_def, is_mid, is_fwd,
-        avail, p60, pstart, h_start, c_start, m2_start, pm,
-        # Exact FPL scoring rule physics terms
-        p60 * cs_w * p_cs,
-        p60 * (is_gk + is_def) * conc,
-        pm * g_w * _col_arr(rows, "shrunk_match_xg"),
-        pm * g_w * _col_arr(rows, "shrunk_match_g"),
-        pm * g_w * _col_arr(rows, "shrunk_match_open_xg"),
-        pm * 3.0 * _col_arr(rows, "shrunk_match_xa"),
-        pm * 3.0 * _col_arr(rows, "shrunk_match_a"),
-        pm * g_w * _col_arr(rows, "match_set_threat"),
-        pm * g_w * pen1 * att,
-        pm * g_w * _col_arr(rows, "p_pen_xg_38"),
-        pm * is_gk * _col_arr(rows, "match_save_env"),
-        pm * is_def * _col_arr(rows, "shrunk_def_hit"),
-        pm * is_def * opp_miss_xg,
-        pm * (is_mid + is_fwd) * _col_arr(rows, "shrunk_mid_hit"),
-        pm * _col_arr(rows, "shrunk_ex_bps"),
-        pm * _col_arr(rows, "p_pts_played_6"),
-        pstart * _col_arr(rows, "fc_ep_next"),
-        pstart * att,
-        pstart * ag,
-    ]
-    for c in PARAMETRIC_COLS:
-        if c in rows.columns:
-            feats.append(rows[c].to_numpy(dtype=float, na_value=np.nan))
-        else:
-            feats.append(np.full(len(rows), np.nan, dtype=float))
-
-    x = np.column_stack(feats)
-    if stats is None:
-        med = np.nanmedian(x, axis=0)
-        med = np.where(np.isfinite(med), med, 0.0)
-        x_imp = np.where(np.isfinite(x), x, med[None, :])
-        mu = x_imp.mean(axis=0)
-        sd = x_imp.std(axis=0)
-        sd = np.where(sd > 1e-6, sd, 1.0)
-        x_std = np.clip((x_imp - mu) / sd, -6.0, 6.0)
-        return np.column_stack([np.ones(len(x_std), dtype=float), x_std]), (med, mu, sd)
-    med, mu, sd = stats
-    x_imp = np.where(np.isfinite(x), x, med[None, :])
-    x_std = np.clip((x_imp - mu) / sd, -6.0, 6.0)
-    return np.column_stack([np.ones(len(x_std), dtype=float), x_std]), stats
-
-
-# ---------------------------------------------------------------------------
-# Expert 4: Pure Tree-Free 1-Part Ridge GLM (deterministic, unpenalized intercept)
-# ---------------------------------------------------------------------------
-
-def fit_glm_ridge(train):
-    """Fit 1-part L2-regularized Ridge GLM with causal alpha CV on late season."""
-    late = late_rows(train).to_numpy()
-    alphas = (100.0, 300.0, 1000.0, 3000.0, 10000.0)
-    best_a = 1000.0
-    if (~late).any() and late.any():
-        x_tr, st_tr = _build_parametric_features(train.loc[~late])
-        x_va, _ = _build_parametric_features(train.loc[late], st_tr)
-        y_tr = train.loc[~late, model.TARGET].to_numpy(dtype=float)
-        y_va = train.loc[late, model.TARGET].to_numpy(dtype=float)
-        reg = np.eye(x_tr.shape[1])
-        reg[0, 0] = 0.0
-        xtx, xty = x_tr.T @ x_tr, x_tr.T @ y_tr
-        best_mse = float("inf")
-        for a in alphas:
-            b = np.linalg.solve(xtx + a * reg, xty)
-            mse = float(np.mean((y_va - x_va @ b) ** 2))
-            if mse < best_mse:
-                best_mse = mse
-                best_a = a
-    x_all, st_all = _build_parametric_features(train)
-    y_all = train[model.TARGET].to_numpy(dtype=float)
-    reg_all = np.eye(x_all.shape[1])
-    reg_all[0, 0] = 0.0
-    beta = np.linalg.solve(x_all.T @ x_all + best_a * reg_all, x_all.T @ y_all)
-    return {"beta": beta, "stats": st_all, "alpha": best_a}
-
-
-def predict_glm_ridge(fit_obj, rows):
-    x, _ = _build_parametric_features(rows, fit_obj["stats"])
-    pred = np.clip(x @ fit_obj["beta"], -1.0, 25.0)
-    pred[absence(rows).to_numpy()] = 0.0
-    return pred
-
-
-# ---------------------------------------------------------------------------
-# Expert 5: Pure Tree-Free Residual Neural Network (2-Layer SiLU MLP, pure NumPy)
-# ---------------------------------------------------------------------------
-
-def _silu(z):
-    sig = expit(z).astype(np.float32)
-    return z * sig, sig
-
-
-def _mlp_init(d_in, h1, h2, y_mean, rng):
-    return {
-        "W1": rng.normal(0.0, math.sqrt(2.0 / d_in), size=(d_in, h1)).astype(np.float32),
-        "b1": np.zeros(h1, dtype=np.float32),
-        "W2": rng.normal(0.0, math.sqrt(2.0 / h1), size=(h1, h2)).astype(np.float32),
-        "b2": np.zeros(h2, dtype=np.float32),
-        "W3": rng.normal(0.0, math.sqrt(1.0 / h2), size=(h2, 1)).astype(np.float32),
-        "b3": np.array([y_mean], dtype=np.float32),
-        "Ws": np.zeros((d_in, 1), dtype=np.float32),
-    }
-
-
-def _mlp_forward(params, x):
-    z1 = x @ params["W1"] + params["b1"]
-    a1, s1 = _silu(z1)
-    z2 = a1 @ params["W2"] + params["b2"]
-    a2, s2 = _silu(z2)
-    pred = (a2 @ params["W3"] + params["b3"] + x @ params["Ws"]).ravel()
-    return pred, (z1, a1, s1, z2, a2, s2)
-
-
-def _train_mlp_one(x_tr, y_tr, w_tr, x_va, y_va, seed, max_epochs=24, batch_size=512,
-                   lr_init=2.5e-3, wd=4e-3, h1=64, h2=32, fixed_epochs=None):
-    rng = np.random.default_rng(int(seed))
-    n, d_in = x_tr.shape
-    y_mean = float(np.average(y_tr, weights=w_tr))
-    params = _mlp_init(d_in, h1, h2, y_mean, rng)
-    m = {k: np.zeros_like(v) for k, v in params.items()}
-    v = {k: np.zeros_like(v) for k, v in params.items()}
-    decay_keys = {"W1", "W2", "W3", "Ws"}
-    step = 0
-    beta1, beta2, eps = 0.9, 0.999, 1e-8
-
-    n_epochs = int(fixed_epochs) if fixed_epochs is not None else max_epochs
-    best_val = float("inf")
-    best_epoch = 1
-    no_imp = 0
-
-    for ep in range(1, n_epochs + 1):
-        # Always follow the same max_epochs cosine schedule so refit matches validation exactly
-        lr = lr_init * 0.5 * (1.0 + math.cos(math.pi * (ep - 1) / max(max_epochs, 1)))
-        perm = rng.permutation(n)
-        for start in range(0, n, batch_size):
-            idx = perm[start:start + batch_size]
-            xb = x_tr[idx]
-            yb = y_tr[idx]
-            wb = w_tr[idx]
-            w_sum = float(wb.sum())
-            if w_sum <= 0.0:
-                continue
-
-            pred, (z1, a1, s1, z2, a2, s2) = _mlp_forward(params, xb)
-            # Weighted MSE derivative dL/dpred
-            dpred = ((2.0 / w_sum) * wb * (pred - yb))[:, None]
-
-            gWs = xb.T @ dpred
-            gW3 = a2.T @ dpred
-            gb3 = dpred.sum(axis=0)
-
-            da2 = dpred @ params["W3"].T
-            dz2 = da2 * (s2 * (1.0 + z2 * (1.0 - s2)))
-            gW2 = a1.T @ dz2
-            gb2 = dz2.sum(axis=0)
-
-            da1 = dz2 @ params["W2"].T
-            dz1 = da1 * (s1 * (1.0 + z1 * (1.0 - s1)))
-            gW1 = xb.T @ dz1
-            gb1 = dz1.sum(axis=0)
-
-            grads = {"W1": gW1, "b1": gb1, "W2": gW2, "b2": gb2, "W3": gW3, "b3": gb3, "Ws": gWs}
-            step += 1
-            b1_corr = 1.0 - beta1 ** step
-            b2_corr = 1.0 - beta2 ** step
-            for k, g in grads.items():
-                np.clip(g, -5.0, 5.0, out=g)
-                m[k] = beta1 * m[k] + (1.0 - beta1) * g
-                v[k] = beta2 * v[k] + (1.0 - beta2) * (g * g)
-                m_hat = m[k] / b1_corr
-                v_hat = v[k] / b2_corr
-                if k in decay_keys:
-                    params[k] -= lr * (m_hat / (np.sqrt(v_hat) + eps) + wd * params[k])
-                else:
-                    params[k] -= lr * (m_hat / (np.sqrt(v_hat) + eps))
-
-        if fixed_epochs is None and x_va is not None:
-            vp, _ = _mlp_forward(params, x_va)
-            val_mse = float(np.mean((y_va - vp) ** 2))
-            if val_mse < best_val - 1e-5:
-                best_val = val_mse
-                best_epoch = ep
-                no_imp = 0
-            else:
-                no_imp += 1
-                if no_imp >= 5:
-                    break
-
-    return params, best_epoch
-
-
-def fit_mlp_nn(train, seeds=(0, 1, 2)):
-    """Fit 2-seed Residual MLP with strictly causal validation-season early stopping."""
-    late = late_rows(train).to_numpy()
-    # Drop intercept column (MLP has explicit bias b1/b2/b3)
-    x_all_full, st_all = _build_parametric_features(train)
-    x_all = x_all_full[:, 1:].astype(np.float32)
-    y_all = train[model.TARGET].to_numpy(dtype=np.float32)
-    # Mild strictly pre-deadline relevance weight upweighting active players
-    w_all = (1.0 + 0.5 * train["p_start_shape"].fillna(0.0).to_numpy(dtype=np.float32)).astype(np.float32)
-
-    has_split = (~late).any() and late.any()
-    if has_split:
-        x_tr_f, st_tr = _build_parametric_features(train.loc[~late])
-        x_va_f, _ = _build_parametric_features(train.loc[late], st_tr)
-        x_tr = x_tr_f[:, 1:].astype(np.float32)
-        x_va = x_va_f[:, 1:].astype(np.float32)
-        y_tr = train.loc[~late, model.TARGET].to_numpy(dtype=np.float32)
-        y_va = train.loc[late, model.TARGET].to_numpy(dtype=np.float32)
-        w_tr = w_all[~late]
-
-    nets = []
-    for s in tuple(seeds[:2]):
-        if has_split:
-            _, best_ep = _train_mlp_one(x_tr, y_tr, w_tr, x_va, y_va, seed=int(s))
-        else:
-            best_ep = 12
-        params, _ = _train_mlp_one(
-            x_all, y_all, w_all, None, None, seed=int(s), fixed_epochs=best_ep
-        )
-        nets.append(params)
-    return {"nets": nets, "stats": st_all}
-
-
-def predict_mlp_nn(fit_obj, rows):
-    x_full, _ = _build_parametric_features(rows, fit_obj["stats"])
-    x = x_full[:, 1:].astype(np.float32)
-    pred = np.mean([_mlp_forward(p, x)[0].astype(float) for p in fit_obj["nets"]], axis=0)
-    pred = np.clip(pred, -1.0, 25.0)
     pred[absence(rows).to_numpy()] = 0.0
     return pred

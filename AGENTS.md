@@ -121,14 +121,14 @@ Test each change of the model with `evaluate.evaluate(name, candidate, "squad")`
 - Run one heavy job at a time. Two jobs that each use all the CPU cores are each much slower.
 
 Old tests with the top-20 rule (all DROP, not tested with the squad score yet): A opponent-adjusted
-ratings, B weighted form of the last 3 matches, T1 fplcache news (`src/test_fplcache.py T1`, the
-closest), X24 24 extra inputs, the market team-goals model (branch market-model).
+ratings, B weighted form of the last 3 matches, T1 fplcache news (the
+closest; its script was removed on 2026-12-09, see git history), X24 24 extra inputs, the market team-goals model (branch market-model).
 
 The v4 model (`src/next_model.py`, "bsl" = the baseline + a scoring model + a line-up model):
 +2.36 points a gameweek on 2022/23-2025/26 (2 SE 1.43), +3.32 on 2021/22 (a fresh check, 2 SE
 1.66). Its inputs are in `data/processed/next_features.pkl` (`src/next_features.py`).
-Only the expert `xgb` needs XGBoost (`--subset` with `xgb`; `pip install xgboost-cpu`). It is not in
-`requirements.txt`: the default stack, training and live runs do not need it.
+Three other experts (xgb, glm_ridge, mlp_nn) were tested and not chosen. They were removed on 2026-12-09
+(see git history).
 Final test on 2026/27 (`src/final_test.py`, squad score, 6 seed groups). Run 1 (2026-11-21, GW1-10,
 `models/eval/final_test/`): v4 692. Run 2 (2026-12-09, GW1-14, v4 without Transfermarkt,
 `models/eval/final_test_gw14/`): v4 947, v3 907, ep_next 734, last5 695. v4 vs ep_next +15.2 a gameweek
