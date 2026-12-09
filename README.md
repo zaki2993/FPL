@@ -81,6 +81,8 @@ Without the data and a trained model, `live.py` stops at once and names the miss
 
 ## Data
 
+**Data ownership and permission.** All third-party data belongs to its providers. This project does not own that data and gives no permission or rights to use it. This project is free and non-profit. If you want to use any provider's data—especially for profit or commercial use—read that provider's terms and ask the provider for permission first.
+
 This repository has no raw third-party data. The scripts download it to `data/` on your computer.
 
 - FPL API (`fantasy.premierleague.com/api`): players, prices, fixtures and deadlines.
@@ -96,4 +98,4 @@ The FotMob pages are not in this repository. Each source has its own terms. Read
 
 The MIT license in `LICENSE` covers the code and the documents of this repository. It does not cover the FPL fields in `docs/` or data from other sources. Their owners keep their rights. The Barlow fonts in `docs/fonts/` use the SIL Open Font License. See `docs/fonts/OFL.txt`.
 
-This project is not affiliated with the Premier League, FPL or FotMob. The predictions are not advice.
+This project is not affiliated with or endorsed by the Premier League, FPL, FotMob or football-data.co.uk. The predictions are not advice.
