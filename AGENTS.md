@@ -126,6 +126,11 @@ The v4 model (`src/next_model.py`, "bsl" = the baseline + a scoring model + a li
 1.66). Its inputs are in `data/processed/next_features.pkl` (`src/next_features.py`).
 Only the expert `xgb` needs XGBoost (`--subset` with `xgb`; `pip install xgboost-cpu`). It is not in
 `requirements.txt`: the default stack, training and live runs do not need it.
+Final test on 2026/27 (`src/final_test.py`, squad score, 6 seed groups). Run 1 (2026-11-21, GW1-10,
+`models/eval/final_test/`): v4 692. Run 2 (2026-12-09, GW1-14, v4 without Transfermarkt,
+`models/eval/final_test_gw14/`): v4 947, v3 907, ep_next 734, last5 695. v4 vs ep_next +15.2 a gameweek
+(2 SE 12.7) BETTER, vs last5 BETTER, vs v3 CAN'T TELL. FPLBench GW1-14: rank 2 of 20 (Solio 965). GW11-14
+alone: v3 261, v4 244 (4 gameweeks, information only). A next run needs a new output folder and a new rule.
 Known limits of the live run: FotMob pages are saved 3 days after a match, so the live inputs miss the
 newest matches (`live.py` prints a warning). Not proven yet: the times of the odds (17:00 cutoff).
 

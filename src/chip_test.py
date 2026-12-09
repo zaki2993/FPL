@@ -105,6 +105,7 @@ from optimize import START, choose, selling_price
 
 FPL = model.ROOT
 OUT = os.path.join(evaluate.EVAL_DIR, "chip_test")
+FC_FEATURES = os.path.join(FPL, "data", "processed", "fplcache_features.csv")  # final_test.py sets the final file
 SEASONS = ["2022-23", "2023-24", "2024-25", "2025-26"]
 DECIDE = SEASONS[:3]
 WEIGHTS = [1.0, 0.85, 0.72]
@@ -147,8 +148,7 @@ def season_table(data, season):
 
 def copies(season):
     """{gw: {code: {club, position, price, status, chance}}} from the fplcache copy of each gameweek."""
-    fc = pd.read_csv(os.path.join(FPL, "data", "processed", "fplcache_features.csv"),
-                     usecols=["season", "gw", "fc_snapshot"])
+    fc = pd.read_csv(FC_FEATURES, usecols=["season", "gw", "fc_snapshot"])
     snaps = fc[fc["season"] == season].dropna().groupby("gw")["fc_snapshot"].unique()
     out = {}
     for gw, stamps in snaps.items():
