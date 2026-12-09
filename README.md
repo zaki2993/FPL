@@ -1,8 +1,8 @@
-# FPL Predictions
+# FPL Forecast
 
 This project predicts the points of each Premier League player. Then it picks the best Fantasy Premier League (FPL) squad for the next gameweek.
 
-**Open the site: https://zaki2993.github.io/FPL/**
+**Open the site: https://zaki2993.github.io/fpl-forecast/**
 
 The site is free. You do not need an account or an install. It works on a phone and on a computer.
 
@@ -70,8 +70,8 @@ The author runs the pipeline on his own computer before each deadline and publis
 To install the packages and read the options of the live run (Python 3.14, tested on Linux):
 
 ```
-git clone https://github.com/zaki2993/FPL.git
-cd FPL
+git clone https://github.com/zaki2993/fpl-forecast.git
+cd fpl-forecast
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/live.py --help

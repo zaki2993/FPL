@@ -1,4 +1,4 @@
-/* FPL Predictions: shows docs/team.json and docs/predictions.csv. No build step, no dependencies. */
+/* FPL Forecast: shows docs/team.json and docs/predictions.csv. No build step, no dependencies. */
 (function () {
   "use strict";
 
@@ -320,7 +320,7 @@
     const t = state.team;
     state.heading = t.next_gw ? `Gameweek ${t.next_gw}` : "No more deadlines";
     state.deadlineReady = true;
-    document.title = t.next_gw ? `FPL Predictions: Gameweek ${t.next_gw}` : "FPL Predictions";
+    document.title = t.next_gw ? `FPL Forecast: Gameweek ${t.next_gw}` : "FPL Forecast";
     const row = $("deadline-row");
     if (t.deadline) {
       state.deadline = new Date(t.deadline);
