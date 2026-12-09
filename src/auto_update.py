@@ -7,8 +7,9 @@ Usage:
 The timer starts this script every 3 hours. The script runs live.py when the next deadline is between
 MIN_LEFT and WINDOW away and docs/team.json is not from this window yet. Thus it runs one time for each
 gameweek, also for a midweek gameweek. One run a gameweek keeps the football-data downloads low.
-After the run it commits docs/ and pushes master. It does nothing on another branch, or when docs/ has
-changes before the run (they can be your own work).
+After the run it commits docs/ and pushes master. A later check pushes again if a push failed.
+It stops on another branch, or when docs/ has changes that are not committed (your own work, or a
+failed run). After the last deadline it runs one more time, when the last gameweek is final, to score it.
 """
 import argparse
 import json
@@ -23,27 +24,63 @@ ROOT = Path(__file__).resolve().parent.parent
 TEAM = ROOT / "docs" / "team.json"
 WINDOW = timedelta(hours=24)  # run in the last 24 hours before the deadline (fresh injury news)
 MIN_LEFT = timedelta(hours=2)  # a run takes some minutes: do not start too near the deadline
+SEASON_END = timedelta(days=14)  # after the last deadline, try the season end run for 14 days only
 
 
 def git(*args):
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout.strip()
+    # stderr is not captured: it goes to the journal, so a failed push shows its reason.
+    return subprocess.run(["git", "-C", str(ROOT), *args], stdout=subprocess.PIPE, text=True,
+                          check=True).stdout.strip()
 
 
-def next_event(now):
-    """The next gameweek with a deadline after now, from the FPL API."""
-    events = json.loads(fetch.get(fetch.FPL_URL.format(path="bootstrap-static/")))["events"]
-    future = [e for e in events if datetime.fromisoformat(e["deadline_time"].replace("Z", "+00:00")) > now]
-    return min(future, key=lambda e: e["deadline_time"]) if future else None
+def deadline_of(event):
+    return datetime.fromisoformat(event["deadline_time"].replace("Z", "+00:00"))
+
+
+def read_team():
+    """docs/team.json, or {} when it is missing or broken."""
+    try:
+        return json.loads(TEAM.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
 def already_done(gw, deadline):
     """True when docs/team.json is for this gameweek and was made inside the window."""
+    team = read_team()
     try:
-        team = json.loads(TEAM.read_text(encoding="utf-8"))
         made = datetime.fromisoformat(team["snapshot_time"].replace("Z", "+00:00"))
-    except (OSError, KeyError, ValueError):
+    except (KeyError, ValueError):
         return False
     return team.get("next_gw") == gw and made >= deadline - WINDOW
+
+
+def check_checkout():
+    """Stop unless the checkout is on master and docs/ has no change that is not committed."""
+    branch = git("branch", "--show-current")
+    if branch != "master":
+        raise SystemExit(f"The checkout is on branch {branch}, not master. Stop.")
+    if git("status", "--porcelain", "--", "docs"):
+        raise SystemExit("docs/ has changes that are not committed (your work, or a failed run). "
+                         "Commit or remove them first. Stop.")
+
+
+def push_pending():
+    """Push master when it has commits that are not on GitHub yet (for example after a failed push)."""
+    if git("rev-list", "--count", "origin/master..master") != "0":
+        git("push", "origin", "master")
+        print("Pushed master.")
+
+
+def run_and_publish(message):
+    check_checkout()
+    subprocess.run([sys.executable, str(ROOT / "src" / "live.py")], cwd=ROOT, check=True)
+    git("add", "--", "docs")
+    if git("diff", "--cached", "--name-only", "--", "docs"):
+        git("commit", "-m", message, "--", "docs")
+    else:
+        print("live.py changed nothing in docs/.")
+    push_pending()
 
 
 def main():
@@ -52,12 +89,21 @@ def main():
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc)
-    event = next_event(now)
-    if event is None:
-        print("No deadline after now: the season is over.")
+    events = json.loads(fetch.get(fetch.FPL_URL.format(path="bootstrap-static/")))["events"]
+    future = [e for e in events if deadline_of(e) > now]
+    if not future:
+        # After the last deadline: one more run when the last gameweek is final, to score it in the track record.
+        last = max(events, key=lambda e: e["id"])
+        if read_team().get("status") == "season_complete" or now > deadline_of(last) + SEASON_END:
+            print("The season is over and published. Nothing to do.")
+        elif not (last.get("finished") and last.get("data_checked")):
+            print(f"The season is over. GW{last['id']} is not final yet. Nothing to do.")
+        else:
+            run_and_publish("Season end update")
         return
-    gw = int(event["id"])
-    deadline = datetime.fromisoformat(event["deadline_time"].replace("Z", "+00:00"))
+
+    event = min(future, key=deadline_of)
+    gw, deadline = int(event["id"]), deadline_of(event)
     left = deadline - now
     print(f"Next: GW{gw}, deadline {event['deadline_time']} ({left.total_seconds() / 3600:.1f} hours from now)")
     if not args.force:
@@ -65,23 +111,12 @@ def main():
             print("Not inside the window. Nothing to do.")
             return
         if already_done(gw, deadline):
-            print(f"docs/ already has GW{gw} from this window. Nothing to do.")
+            print(f"docs/ already has GW{gw} from this window.")
+            if git("branch", "--show-current") == "master":
+                check_checkout()  # a failed run can leave changes: show it now, not at the next gameweek
+                push_pending()
             return
-
-    branch = git("branch", "--show-current")
-    if branch != "master":
-        raise SystemExit(f"The checkout is on branch {branch}, not master. Stop.")
-    if git("status", "--porcelain", "--", "docs"):
-        raise SystemExit("docs/ has changes before the run. Commit or remove them first. Stop.")
-
-    subprocess.run([sys.executable, str(ROOT / "src" / "live.py")], cwd=ROOT, check=True)
-
-    git("add", "--", "docs")
-    if not git("diff", "--cached", "--name-only", "--", "docs"):
-        print("live.py changed nothing in docs/. Nothing to publish.")
-        return
-    git("commit", "-m", f"GW{gw} update", "--", "docs")
-    git("push", "origin", "master")
+    run_and_publish(f"GW{gw} update")
     print(f"Published GW{gw}.")
 
 
