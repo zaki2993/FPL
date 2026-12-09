@@ -38,7 +38,7 @@ The model did not see 2026/27 in its training. For this test, the model made its
 The FPLBench totals were read on 2026-12-09. The last row is a check of our scoring, not a model.
 
 - This model is not on the FPLBench table. FPLBench took the predictions of the other models before each deadline. We made our predictions after the gameweeks, with only the data from before each deadline. Our squad optimizer is not the same as the FPLBench optimizer (for example, the weight of the bench). Our scoring of the official FPL predictions is 52 points lower than the FPLBench scoring. Thus the places are a comparison of totals, not an exact rank.
-- The replay used all match statistics that existed before each deadline. A live run gets the FotMob statistics of a match only 3 days after the match, and the times of the odds are an estimate (see `AGENTS.md`). Thus the live results can be a little lower.
+- The replay used all match statistics that existed before each deadline. A live run gets the FotMob statistics of a match only 3 days after the match. The replay also has small limits (see `AGENTS.md`): it uses the final kickoff times (a few matches moved after the deadline), and the times of the odds are an estimate. Thus the live results can be a little lower.
 - The model got more points than the official FPL predictions in 11 of 14 gameweeks: +15 points a gameweek. This gain met the rule of the test (larger than 2 standard errors). The gaps to Solio, FPL Review and Fantasy Football Scout are small, and 14 gameweeks cannot show if they are real.
 - From GW15, the track record on the site shows the real result of the predictions that were published before each deadline.
 

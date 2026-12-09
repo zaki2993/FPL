@@ -8,8 +8,8 @@ The timer starts this script every 3 hours. The script runs live.py when the nex
 MIN_LEFT and WINDOW away and docs/team.json is not from this window yet. Thus it runs one time for each
 gameweek, also for a midweek gameweek. One run a gameweek keeps the football-data downloads low.
 After the run it commits docs/ and pushes master. A later check pushes again if a push failed.
-It stops on another branch, or when docs/ has changes that are not committed (your own work, or a
-failed run). After the last deadline it runs one more time, when the last gameweek is final, to score it.
+It stops on another branch, when docs/ has changes that are not committed (your own work, or a
+failed run), or when master has commits that are not on GitHub and change files outside docs/. After the last deadline it runs one more time, when the last gameweek is final, to score it.
 """
 import argparse
 import json
@@ -55,21 +55,41 @@ def already_done(gw, deadline):
     return team.get("next_gw") == gw and made >= deadline - WINDOW
 
 
+def local_changes():
+    """The files that the commits of master change and that are not on GitHub yet."""
+    return git("diff", "--name-only", "origin/master...master").splitlines()
+
+
 def check_checkout():
-    """Stop unless the checkout is on master and docs/ has no change that is not committed."""
+    """Stop unless the checkout is on master, docs/ has no change that is not committed, and the
+    commits that are not on GitHub change only docs/ (the script must not publish your code)."""
     branch = git("branch", "--show-current")
     if branch != "master":
         raise SystemExit(f"The checkout is on branch {branch}, not master. Stop.")
     if git("status", "--porcelain", "--", "docs"):
         raise SystemExit("docs/ has changes that are not committed (your work, or a failed run). "
                          "Commit or remove them first. Stop.")
+    other = [f for f in local_changes() if not f.startswith("docs/")]
+    if other:
+        raise SystemExit(f"master has commits that are not on GitHub and change files outside docs/ "
+                         f"({', '.join(other[:5])}). Push them or move them to a branch first. Stop.")
 
 
 def push_pending():
     """Push master when it has commits that are not on GitHub yet (for example after a failed push)."""
-    if git("rev-list", "--count", "origin/master..master") != "0":
+    if local_changes():
         git("push", "origin", "master")
         print("Pushed master.")
+
+
+def retry_publish():
+    """For a run that is already done: on master, push the site if an earlier push or run failed."""
+    if git("branch", "--show-current") != "master":
+        return
+    if git("status", "--porcelain", "--", "docs") or git("rev-list", "--count", "origin/master..master",
+                                                         "--", "docs") != "0":
+        check_checkout()  # a failed run can leave changes: show it now, not at the next gameweek
+        push_pending()
 
 
 def run_and_publish(message):
@@ -94,8 +114,11 @@ def main():
     if not future:
         # After the last deadline: one more run when the last gameweek is final, to score it in the track record.
         last = max(events, key=lambda e: e["id"])
-        if read_team().get("status") == "season_complete" or now > deadline_of(last) + SEASON_END:
-            print("The season is over and published. Nothing to do.")
+        if now > deadline_of(last) + SEASON_END:
+            print("The season is over. Nothing to do.")
+        elif read_team().get("status") == "season_complete":
+            print("The season is over and the last run is done.")
+            retry_publish()
         elif not (last.get("finished") and last.get("data_checked")):
             print(f"The season is over. GW{last['id']} is not final yet. Nothing to do.")
         else:
@@ -107,14 +130,15 @@ def main():
     left = deadline - now
     print(f"Next: GW{gw}, deadline {event['deadline_time']} ({left.total_seconds() / 3600:.1f} hours from now)")
     if not args.force:
-        if left > WINDOW or left < MIN_LEFT:
+        if left > WINDOW:
             print("Not inside the window. Nothing to do.")
             return
         if already_done(gw, deadline):
             print(f"docs/ already has GW{gw} from this window.")
-            if git("branch", "--show-current") == "master":
-                check_checkout()  # a failed run can leave changes: show it now, not at the next gameweek
-                push_pending()
+            retry_publish()
+            return
+        if left < MIN_LEFT:
+            print("Too near the deadline to start a run. Nothing to do.")
             return
     run_and_publish(f"GW{gw} update")
     print(f"Published GW{gw}.")
