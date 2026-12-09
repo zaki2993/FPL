@@ -22,21 +22,20 @@ The footer of the site shows when the predictions were made.
 
 No model is right every week, and FPL has luck. The track record shows the real points of each team that the site published. `AGENTS.md` has the tests of the model on past seasons.
 
-## Run it yourself
+## The code
 
-You do not need this to use the site. It is for people who want to run the model on their own computer.
+The code is open so that you can read how the predictions are made. You do not need it to use the site.
 
-**Read this first.** Three sources limit the automated use of their data:
+You cannot run the full pipeline from this repository alone:
 
+- The old odds and cup lists come from footP, a private project of the author.
 - FotMob forbids robots and bulk retrieval without its written consent (its terms, section "Data usage & scraping").
-- football-data.co.uk is for private individuals, for personal betting and academic research. It allows manual download or at most 2 automated downloads a week. It is not for commercial or AI data training projects.
+- football-data.co.uk is for private individuals, for personal betting and academic research. It allows at most 2 automated downloads a week.
 - The FPL terms restrict automated extraction of data from the game.
 
-`src/fetch.py` downloads more than 2,400 FotMob match pages and 1 odds file. A default run of `src/live.py` (without `--no-fetch`) downloads new FotMob pages and up to 2 odds files. The setup below can make 3 odds downloads in one week. Run these scripts only if you have the right to do so. This repository has no FotMob data.
+The author runs the pipeline on his own computer before each deadline and publishes the result in `docs/`. `AGENTS.md` describes each script and the order of the steps.
 
-You need Python 3.14, git and about 2 GB of free disk space. LightGBM needs the OpenMP runtime. Most Linux systems have it. A minimal system needs the package `libgomp`. The code is tested on Linux. The first full run takes a long time. The downloads alone need more than 40 minutes: the history has more than 2,400 match pages, and the scripts wait 1 second between requests to a website.
-
-To install the packages and see the options:
+To install the packages and read the options of the live run (Python 3.14, tested on Linux):
 
 ```
 git clone https://github.com/zaki2993/FPL.git
@@ -46,21 +45,7 @@ python -m venv .venv
 .venv/bin/python src/live.py --help
 ```
 
-The data and the trained model are not in git. To make them, run these commands in this order:
-
-```
-git clone https://github.com/zaki2993/footP data/raw/footP                      # the old odds and cup lists
-git clone https://github.com/alan-turing-institute/AIrsenal data/raw/AIrsenal   # the injury news of 2025/26 and 2026/27
-.venv/bin/python src/fetch.py               # download the raw data
-.venv/bin/python src/build.py               # make the tables
-.venv/bin/python src/features.py            # make the model inputs, part 1
-.venv/bin/python src/fplcache_features.py   # part 2
-.venv/bin/python src/next_features.py       # part 3
-.venv/bin/python src/next_model.py --train  # train the model
-.venv/bin/python src/live.py                # predict, choose the team and write docs/
-```
-
-If a file is missing, `live.py` shows which file and which command makes it. `AGENTS.md` describes each script. To report a bug, open an issue.
+Without the data and a trained model, `live.py` stops at once and names the missing files. To report a bug in the site or the code, open an issue.
 
 ## Data
 
@@ -71,7 +56,7 @@ This repository has no raw third-party data. The scripts download it to `data/` 
 - FotMob (`fotmob.com`): match statistics of each player.
 - football-data.co.uk: betting odds.
 - fplcache (`github.com/Randdalf/fplcache`) and AIrsenal (`github.com/alan-turing-institute/AIrsenal`): injury news.
-- footP (`github.com/zaki2993/footP`): the old odds and cup lists.
+- footP (private): the old odds and cup lists.
 
 The FotMob pages are not in this repository. Each source has its own terms. Read them before you download data. The folder `docs/` has the files of the site and the output of the model: the predictions, the best team and the track record. It also has some FPL fields that the site shows: the name, club, position, price and injury news of each player.
 

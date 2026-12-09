@@ -1467,7 +1467,7 @@ def check_setup(no_build):
         lines = [f"  {shown(path)} is missing. Run: {fix}" for fix, path in fixes.items()]
         raise SystemExit(
             "This run needs files that are not in git:\n" + "\n".join(lines)
-            + '\nThe steps are in README.md, section "Run it yourself".'
+            + '\nAGENTS.md describes the steps.'
         )
 
 
