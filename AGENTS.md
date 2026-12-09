@@ -91,6 +91,9 @@ docs/               the public site (GitHub Pages): predictions, best team, trac
 GitHub Pages serves `docs/` as the public site.
 
 - Run it each week before the FPL deadline. Then commit `docs/` and push.
+- `src/auto_update.py` does this one time for each gameweek, in the last 24 hours before the deadline.
+  A systemd user timer (`~/.config/systemd/user/fpl-update.timer`, not in git) starts it every 3 hours.
+  Log: `journalctl --user -u fpl-update`. A failed run shows a desktop notification.
 - Only a live run writes `docs/history/` (one copy of each published team) and `docs/track.json`.
 - `--snapshot DATE` replays a saved snapshot. `--out-dir DIR` makes a dry run when DIR is outside `docs/`
   (a folder inside `docs/` is refused). Neither changes `docs/`.
