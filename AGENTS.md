@@ -94,6 +94,8 @@ GitHub Pages serves `docs/` as the public site.
 - `src/auto_update.py` does this one time for each gameweek, in the last 24 hours before the deadline.
   A systemd user timer (`~/.config/systemd/user/fpl-update.timer`, not in git) starts it every 3 hours.
   Log: `journalctl --user -u fpl-update`. A failed run shows a desktop notification.
+- football-data.co.uk allows at most 2 automated downloads a week. `fetch.odds_allowed()` counts each day
+  with a download as one: at most 2 days a week (Monday to Sunday), one copy of each file a day.
 - Only a live run writes `docs/history/` (one copy of each published team) and `docs/track.json`.
 - `--snapshot DATE` replays a saved snapshot. `--out-dir DIR` makes a dry run when DIR is outside `docs/`
   (a folder inside `docs/` is refused). Neither changes `docs/`.

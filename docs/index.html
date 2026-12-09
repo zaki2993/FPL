@@ -33,6 +33,7 @@
         <button id="tab-squad" class="tab-btn" data-tab="squad" role="tab" aria-selected="true" aria-controls="panel-squad" tabindex="0" type="button">Best team</button>
         <button id="tab-players" class="tab-btn" data-tab="players" role="tab" aria-selected="false" aria-controls="panel-players" tabindex="-1" type="button">All players</button>
         <button id="tab-fixtures" class="tab-btn" data-tab="fixtures" role="tab" aria-selected="false" aria-controls="panel-fixtures" tabindex="-1" type="button">Fixtures</button>
+        <button id="tab-about" class="tab-btn" data-tab="about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1" type="button">About</button>
       </div>
       <div class="title-block">
         <h1 id="gw-title" class="gw-title">Loading</h1>
@@ -144,8 +145,42 @@
           </table>
         </div>
       </section>
-    </main>
 
+      <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+        <div class="about">
+          <section class="card">
+            <h2 class="card-title">How to use it</h2>
+            <ul class="about-list">
+              <li><strong>Transfers.</strong> Open <a href="#players">All players</a>. Sort by "Next 3" or "Next 5", and compare players at the same price. A transfer for one gameweek only is rarely worth a hit.</li>
+              <li><strong>Captain.</strong> See "Captain picks" next to the best team.</li>
+              <li><strong>Injuries.</strong> The "Chance" column is the FPL chance of playing. The predictions already include it.</li>
+              <li><strong>Wildcard or Free Hit.</strong> The best team is a new squad of 15 for this gameweek, with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.</li>
+              <li><strong>Fixtures.</strong> See which clubs have the most predicted points in the coming gameweeks.</li>
+            </ul>
+          </section>
+          <section class="card">
+            <h2 class="card-title">When it updates</h2>
+            <p>The site updates one time for each gameweek, in the last 24 hours before the deadline. The text at the bottom of the page shows the time of the data. Injury news after that time is not included.</p>
+          </section>
+          <section class="card">
+            <h2 class="card-title">How good is it?</h2>
+            <p>In a replay test on GW1-14 of 2026/27, the best team of this model scored 947 points. Compared with the totals of the 19 public models on <a href="https://fplbench.com">FPLBench</a>, that is place 2 (Solio Analytics 965, FPL Review Premium 944). The official FPL predictions scored 786. The model did not see 2026/27 in its training.</p>
+            <p><a href="https://github.com/zaki2993/FPL#test-results-202627-gw1-14">Read the details and the limits of the test.</a> From GW15, the track record shows the real points of each team that this site published before the deadline.</p>
+          </section>
+          <section class="card">
+            <h2 class="card-title">Data</h2>
+            <p>This is a free, non-profit project. It uses data from these sources:</p>
+            <ul class="about-list">
+              <li><a href="https://fantasy.premierleague.com">FPL</a>: players, prices, fixtures, injury news and FPL points.</li>
+              <li><a href="https://www.fotmob.com">FotMob</a>: the match statistics of each player.</li>
+              <li><a href="https://www.football-data.co.uk">football-data.co.uk</a>: betting odds.</li>
+              <li><a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>, <a href="https://github.com/Randdalf/fplcache">fplcache</a> and <a href="https://github.com/alan-turing-institute/AIrsenal">AIrsenal</a>: past seasons and injury news.</li>
+            </ul>
+            <p>The site shows only the predictions and a few FPL fields (name, club, position, price, injury news). It does not publish the raw data. Not affiliated with the Premier League, FPL, FotMob or football-data.co.uk. The predictions are not advice. <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a>.</p>
+          </section>
+        </div>
+      </section>
+    </main>
     <footer>
       <p id="footer-text"></p>
       <p>The model predicts the points of each player from past match data, injury news and, when they exist, betting odds. Then it picks the best legal 15-player squad. Not affiliated with the Premier League. Data from the FPL API, FotMob, football-data.co.uk and <a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>. <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a>.</p>

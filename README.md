@@ -6,6 +6,16 @@ This project predicts the points of each Premier League player. Then it picks th
 
 The site is free. You do not need an account or an install. It works on a phone and on a computer.
 
+## How to use it
+
+- **Transfers.** Open "All players". Sort by "Next 3" or "Next 5", and compare players at the same price.
+- **Captain.** See "Captain picks" next to the best team.
+- **Injuries.** The "Chance" column is the FPL chance of playing. The predictions already include it.
+- **Wildcard or Free Hit.** The best team is a new squad of 15 with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.
+- **Updates.** The site updates one time for each gameweek, in the last 24 hours before the deadline.
+
+In a replay test on GW1-14 of 2026/27, the model got place 2 when compared with the totals of the 19 public models on FPLBench. See [Test results](#test-results-202627-gw1-14).
+
 ## What the site shows
 
 - **Best team.** The best legal squad of 15 players for the next gameweek. It shows the 11 starters, the bench, the captain and the vice-captain. It also shows a track record: the predicted points, the real points and the FPL average of each finished gameweek.

@@ -275,10 +275,35 @@ def odds_path():
     return os.path.join(RAW, "football_data", CURRENT, TODAY, "E0.csv")
 
 
+ODDS_DAYS_PER_WEEK = 2  # football-data.co.uk allows at most 2 automated downloads a week
+
+
+def odds_allowed():
+    """True when football-data files can be downloaded today.
+
+    Each day with a download counts as one download. Today is allowed when it already has a
+    download, or when fewer than ODDS_DAYS_PER_WEEK days of this week (Monday to Sunday) have one.
+    """
+    today = date.fromisoformat(TODAY)
+    days = set()
+    for folder in glob.glob(os.path.join(RAW, "football_data", CURRENT, "*")):
+        try:
+            day = date.fromisoformat(os.path.basename(folder))
+        except ValueError:
+            continue
+        if day.isocalendar()[:2] == today.isocalendar()[:2] and glob.glob(os.path.join(folder, "*.csv")):
+            days.add(day)
+    if today in days or len(days) < ODDS_DAYS_PER_WEEK:
+        return True
+    print(f"football-data: {len(days)} download days this week already (limit {ODDS_DAYS_PER_WEEK}). "
+          "Use the saved copy.", flush=True)
+    return False
+
+
 def fetch_odds():
     """Save the football-data odds of the current season, one copy each day."""
     path = odds_path()
-    if os.path.exists(path):
+    if os.path.exists(path) or not odds_allowed():
         return
     code = CURRENT[2:4] + CURRENT[5:7]  # '2026-27' -> '2627'
     data = get(ODDS_URL.format(code=code))

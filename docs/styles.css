@@ -194,7 +194,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 .seg { --n: 5; padding: 3px; border-radius: 10px; }
 
-.tabs { grid-area: tabs; }
+.tabs { grid-area: tabs; --n: 4; }
 
 .tabs::before, .seg::before {
   content: "";
@@ -218,6 +218,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 .tabs:has(.tab-btn:nth-child(2)[aria-selected="true"]) { --i: 1; }
 .tabs:has(.tab-btn:nth-child(3)[aria-selected="true"]) { --i: 2; }
+.tabs:has(.tab-btn:nth-child(4)[aria-selected="true"]) { --i: 3; }
 .seg:has(.seg-btn:nth-child(2)[aria-pressed="true"]) { --i: 1; }
 .seg:has(.seg-btn:nth-child(3)[aria-pressed="true"]) { --i: 2; }
 .seg:has(.seg-btn:nth-child(4)[aria-pressed="true"]) { --i: 3; }
@@ -250,6 +251,7 @@ a { color: inherit; text-underline-offset: 3px; }
     gap: 18px;
   }
   .tabs { display: grid; width: 100%; }
+  .tab-btn { padding: 10px 6px; font-size: 14px; }
 }
 
 /* ===== Messages ===== */
@@ -477,6 +479,20 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 
 .card-sub { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+
+/* ===== About ===== */
+.about {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.about .card-title { margin-bottom: 10px; }
+.about p { margin: 0 0 10px; max-width: 64ch; text-wrap: pretty; }
+.about p:last-child { margin-bottom: 0; }
+.about-list { margin: 0 0 10px; padding-left: 20px; }
+.about-list li { margin: 0 0 8px; }
+.about-list:last-child, .about-list li:last-child { margin-bottom: 0; }
 
 .sheet-total {
   display: flex;

@@ -147,9 +147,12 @@ def fetch_fresh_fpl_snapshot():
 
 
 def fetch_upcoming_odds():
-    """Save football-data upcoming fixture odds to a timestamped raw file."""
+    """Save football-data upcoming fixture odds to a timestamped raw file (one copy each day)."""
+    today_dir = os.path.join(build.RAW, "football_data", build.CURRENT, fetch.TODAY)
+    if glob.glob(os.path.join(today_dir, "fixtures_*.csv")) or not fetch.odds_allowed():
+        return
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    path = os.path.join(build.RAW, "football_data", build.CURRENT, fetch.TODAY, f"fixtures_{stamp}.csv")
+    path = os.path.join(today_dir, f"fixtures_{stamp}.csv")
     try:
         data = fetch.get(UPCOMING_ODDS_URL)
         header = next(csv.reader([data.decode("utf-8-sig", errors="replace").splitlines()[0]]))
