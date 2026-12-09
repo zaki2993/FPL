@@ -1,5 +1,10 @@
 """The final test on 2026/27 (PLAN.md step 6). Run it ONE time. After it, never choose a setting with 2026/27.
 
+Second run (2026-12-09, GW1-14): the first run (2026-11-21, GW1-10) is in models/eval/final_test/. This run
+tests the model of master on 2026-12-09 (v4 without the Transfermarkt inputs) on GW1-14. No setting was chosen
+with 2026/27 between the two runs. GW11-14 are new to the model: the script also shows them alone
+(information only, 4 gameweeks are too few for a result). The rule below is the same, now on GW1-14.
+
 Before the run (in this order):
   .venv/bin/python src/fetch.py --fplcache --final       the fplcache copies of the finished 2026/27 gameweeks
   .venv/bin/python src/fplcache_features.py --final      -> data/processed/fplcache_features_final.csv
@@ -21,7 +26,7 @@ The models:
 Information only (they do not decide): actual (the squad chosen with the actual points: near the best
 squad, but the choice gives the bench a small weight), and the FPL average and highest score of each
 gameweek (real managers cannot use a free hit each week).
-The gameweeks: GW1-10 only (fixed before the run). All must be finished and have an fplcache copy.
+The gameweeks: GW1-14 only (fixed before the run). All must be finished and have an fplcache copy.
 Known limits (the same as in the training seasons): the matches of a gameweek use their final kickoff
 times (features.py league_known, rule 2), and the odds have no time of each quote (the cutoff of
 next_features.conservative_odds_time is used).
@@ -31,16 +36,16 @@ gameweek (evaluate.squad_gws: 100.0, 2/5/5/3, max 3 for each club, captain x2, t
 For v4 and v3: the mean of the 6 seed groups in each gameweek. For each rival X (v3, ep_next, last5):
   d = v4 - X in each gameweek, mean m, SE = the larger of sd(d)/sqrt(n) and evaluate.block_se(d, 2).
   BETTER: m - 2 SE > 0. WORSE: m + 2 SE < 0. Else CAN'T TELL.
-The limit: with 10 gameweeks, 2 SE is about 6-9 points, so only a large gap can be BETTER or WORSE.
+The limit: with 14 gameweeks, 2 SE is about 5-8 points, so only a large gap can be BETTER or WORSE.
 
 FPLBench (fplbench.com, information only): 19 public models in a game with similar rules (a free-hit squad each
 gameweek, 100.0, 2/5/5/3, max 3 for each club, captain x2, automatic substitutions, official points), with their
 predictions taken in the 24 hours before each deadline. The script shows the rank of our models among
-them. Check: FPLBench also scores the official FPL ep_next (593). If our ep_next total is near it, our
+them. Check: FPLBench also scores the official FPL ep_next (786 after GW14). If our ep_next total is near it, our
 squad score and theirs agree; the gap shows how much our optimizer and data change a total.
 
-Output: models/eval/final_test/gws.csv (each gameweek, each model and seed group) and summary.json.
-First the script makes all the predictions and shows no score. Then it writes models/eval/final_test/started
+Output: models/eval/final_test_gw14/gws.csv (each gameweek, each model and seed group) and summary.json.
+First the script makes all the predictions and shows no score. Then it writes models/eval/final_test_gw14/started
 and only after that it scores. The script stops if "started" exists (the test is done one time only).
 """
 import glob
@@ -60,14 +65,21 @@ import next_features
 import next_model
 
 FINAL = "2026-27"
-OUT = os.path.join(evaluate.EVAL_DIR, "final_test")
+OUT = os.path.join(evaluate.EVAL_DIR, "final_test_gw14")
 SUMMARY = os.path.join(OUT, "summary.json")
 STARTED = os.path.join(OUT, "started")
-GAMEWEEKS = list(range(1, 11))  # fixed before the run
+GAMEWEEKS = list(range(1, 15))  # fixed before the run
+NEW_GAMEWEEKS = list(range(11, 15))  # not in the first run: shown alone, information only
 RIVALS = ("v3", "ep_next", "last5")
 FORM_MATCHES = 5
-# FPLBench totals of GW1-10 of 2026/27, read from fplbench.com on 2026-11-21 (fixed before the run).
-FPLBENCH = {"Solio Analytics": 717, "FPL Review (Premium)": 711, "Fantasy Football Scout": 696, "FantaLens": 665,
+# FPLBench totals of GW1-14 of 2026/27, read from fplbench.com on 2026-12-09 (fixed before the run).
+FPLBENCH = {"Solio Analytics": 965, "FPL Review (Premium)": 944, "Fantasy Football Scout": 909,
+            "The Fantasy Tool": 894, "Fantasy Football Pundit": 877, "Fantasy Football Hub": 877,
+            "Fantasy Football Fix": 874, "FPL Review (Free)": 872, "The Transfer Algorithm": 871, "SmartPlay": 869,
+            "Dep La": 866, "FantaLens": 862, "FPL Copilot": 848, "FPL Form": 841, "Drafthound": 832,
+            "PLFantasyTool": 828, "FPL Prophet": 825, "What The FPL": 822, "Official FPL API": 786}
+# FPLBench totals of GW1-10, read on 2026-11-21 (the first run). GW11-14 = FPLBENCH - FPLBENCH_GW10.
+FPLBENCH_GW10 = {"Solio Analytics": 717, "FPL Review (Premium)": 711, "Fantasy Football Scout": 696, "FantaLens": 665,
             "Fantasy Football Pundit": 660, "PLFantasyTool": 660, "FPL Review (Free)": 653, "What The FPL": 652,
             "The Fantasy Tool": 651, "Fantasy Football Fix": 645, "Fantasy Football Hub": 643,
             "The Transfer Algorithm": 640, "Drafthound": 640, "Dep La": 639, "FPL Copilot": 638, "FPL Prophet": 614,
@@ -116,7 +128,8 @@ def check_rows(data, study):
     events = fpl_events()
     gws = sorted(int(g) for g in rows["gw"].unique())
     if gws != GAMEWEEKS or not all(events[g].get("finished") for g in gws):
-        raise ValueError(f"{FINAL}: the rows have gameweeks {gws}, the test needs GW1-10, all finished")
+        raise ValueError(f"{FINAL}: the rows have gameweeks {gws}, the test needs GW{GAMEWEEKS[0]}-{GAMEWEEKS[-1]}, "
+                         "all finished")
     missing = sorted(set(gws) - set(chip_test.copies(FINAL)))
     if missing:
         raise ValueError(f"{FINAL}: no fplcache copy for GW {missing} (run fetch.py --fplcache --final)")
@@ -157,6 +170,32 @@ def decide(d):
     se = max(d.std(ddof=1) / np.sqrt(len(d)), evaluate.block_se(d, 2))
     result = "BETTER" if mean - 2 * se > 0 else "WORSE" if mean + 2 * se < 0 else "CAN'T TELL"
     return float(mean), float(se), result
+
+
+def report(week, bench, label):
+    """Print and return v4 minus each rival, and the FPLBench rank of each of our models (bench: name -> total)."""
+    out = {"rivals": {}, "fplbench": {}}
+    print(f"\n{label}: v4 minus each rival (points a gameweek):")
+    for x in RIVALS:
+        d = (week["v4"] - week[x]).rename("d")
+        d.index = pd.MultiIndex.from_product([[FINAL], d.index], names=["season", "gw"])
+        mean, se, result = decide(d)
+        wins = f"{int((d > 0).sum())}-{int((d < 0).sum())}-{int((d == 0).sum())}"
+        out["rivals"][x] = {"mean": mean, "se": se, "result": result, "won_lost_tied": wins}
+        print(f"  {x:8s} {mean:+.2f} (2 SE {2 * se:.2f}), weeks won {wins} -> {result}")
+
+    # FPLBench (information only): the rank of each of our models among the 19 public models.
+    print(f"FPLBench {label} (information only; the rank of our model among the 19 public models):")
+    for m in ("v4", "v3", "ep_next", "last5"):
+        total = round(float(week[m].sum()), 9)  # a mean of 6 groups: round, so an equal total is a tie
+        rank = 1 + sum(v > total for v in bench.values())
+        out["fplbench"][m] = {"total": total, "rank": rank}
+        print(f"  {m:8s} {total:6.1f} -> rank {rank} of {len(bench) + 1}")
+    gap = float(week["ep_next"].sum()) - bench[FPLBENCH_EP_NEXT]
+    out["fplbench"]["ep_next_check"] = gap
+    print(f"  Check: our ep_next {week['ep_next'].sum():.1f} vs FPLBench {FPLBENCH_EP_NEXT} "
+          f"{bench[FPLBENCH_EP_NEXT]} (gap {gap:+.1f})")
+    return out
 
 
 def main():
@@ -216,28 +255,14 @@ def main():
     print("Total: " + " ".join(f"{m} {week[m].sum():.1f}" for m in order))
 
     summary = {"commit": sha, "fingerprint": fp, "v4_fingerprint": study.fp, "gameweeks": [int(g) for g in week.index],
-               "totals": {m: float(week[m].sum()) for m in order}, "rivals": {}}
-    print("\nv4 minus each rival (points a gameweek):")
-    for x in RIVALS:
-        d = (week["v4"] - week[x]).rename("d")
-        d.index = pd.MultiIndex.from_product([[FINAL], d.index], names=["season", "gw"])
-        mean, se, result = decide(d)
-        wins = f"{int((d > 0).sum())}-{int((d < 0).sum())}-{int((d == 0).sum())}"
-        summary["rivals"][x] = {"mean": mean, "se": se, "result": result, "won_lost_tied": wins}
-        print(f"  {x:8s} {mean:+.2f} (2 SE {2 * se:.2f}), weeks won {wins} -> {result}")
-
-    # FPLBench (information only): the rank of each of our models among the 19 public models.
-    print("\nFPLBench GW1-10 (information only; the rank of our model among the 19 public models):")
-    summary["fplbench"] = {}
-    for m in ("v4", "v3", "ep_next", "last5"):
-        total = round(float(week[m].sum()), 9)  # a mean of 6 groups: round, so an equal total is a tie
-        rank = 1 + sum(v > total for v in FPLBENCH.values())
-        summary["fplbench"][m] = {"total": total, "rank": rank}
-        print(f"  {m:8s} {total:6.1f} -> rank {rank} of {len(FPLBENCH) + 1}")
-    gap = float(week["ep_next"].sum()) - FPLBENCH[FPLBENCH_EP_NEXT]
-    summary["fplbench"]["ep_next_check"] = gap
-    print(f"  Check: our ep_next {week['ep_next'].sum():.1f} vs FPLBench {FPLBENCH_EP_NEXT} "
-          f"{FPLBENCH[FPLBENCH_EP_NEXT]} (gap {gap:+.1f})")
+               "totals": {m: float(week[m].sum()) for m in order}}
+    summary.update(report(week, FPLBENCH, f"GW{GAMEWEEKS[0]}-{GAMEWEEKS[-1]} (THE RESULT)"))
+    new = week.loc[NEW_GAMEWEEKS]
+    new_bench = {name: total - FPLBENCH_GW10[name] for name, total in FPLBENCH.items()}
+    print(f"\nGW{NEW_GAMEWEEKS[0]}-{NEW_GAMEWEEKS[-1]} alone (information only):")
+    print("Total: " + " ".join(f"{m} {new[m].sum():.1f}" for m in order))
+    summary["new_gameweeks"] = {"gameweeks": NEW_GAMEWEEKS, "totals": {m: float(new[m].sum()) for m in order},
+                                **report(new, new_bench, f"GW{NEW_GAMEWEEKS[0]}-{NEW_GAMEWEEKS[-1]} (information only)")}
     with open(SUMMARY, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print(f"Saved {SUMMARY}")
