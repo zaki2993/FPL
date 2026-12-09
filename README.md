@@ -35,7 +35,7 @@ The model did not see 2026/27 in its training. For this test, the model made its
 | Official FPL predictions (FPLBench) | 786 | 20 |
 | Official FPL predictions (our replay) | 734 | - |
 
-The FPLBench totals were read on 2026-12-09. The last row is a check of our scoring, not a model.
+The FPLBench totals were read on 2026-12-09. The last row is a check of our scoring, not a model. The total of this model is the mean of 6 runs with different random seeds. The runs scored 937 to 959: place 2 in 3 runs and place 3 in 3 runs.
 
 - This model is not on the FPLBench table. FPLBench took the predictions of the other models before each deadline. We made our predictions after the gameweeks, with only the data from before each deadline. Our squad optimizer is not the same as the FPLBench optimizer (for example, the weight of the bench). Our scoring of the official FPL predictions is 52 points lower than the FPLBench scoring. Thus the places are a comparison of totals, not an exact rank.
 - The replay used all match statistics that existed before each deadline. A live run gets the FotMob statistics of a match only 3 days after the match. The replay also has small limits (see `AGENTS.md`): it uses the final kickoff times (a few matches moved after the deadline), and the times of the odds are an estimate. Thus the live results can be a little lower.

@@ -55,31 +55,41 @@ def already_done(gw, deadline):
     return team.get("next_gw") == gw and made >= deadline - WINDOW
 
 
-def local_changes():
-    """The files that the commits of master change and that are not on GitHub yet."""
-    return git("diff", "--name-only", "origin/master...master").splitlines()
-
-
-def check_checkout():
-    """Stop unless the checkout is on master, docs/ has no change that is not committed, and the
-    commits that are not on GitHub change only docs/ (the script must not publish your code)."""
-    branch = git("branch", "--show-current")
-    if branch != "master":
-        raise SystemExit(f"The checkout is on branch {branch}, not master. Stop.")
-    if git("status", "--porcelain", "--", "docs"):
-        raise SystemExit("docs/ has changes that are not committed (your work, or a failed run). "
-                         "Commit or remove them first. Stop.")
-    other = [f for f in local_changes() if not f.startswith("docs/")]
+def check_only_docs(rev):
+    """Stop when a commit up to rev that is not on GitHub changes a file outside docs/.
+    The script publishes only the site, never your code."""
+    files = git("log", "--format=", "--name-only", f"origin/master..{rev}").splitlines()
+    other = sorted({f for f in files if f and not f.startswith("docs/")})
     if other:
         raise SystemExit(f"master has commits that are not on GitHub and change files outside docs/ "
                          f"({', '.join(other[:5])}). Push them or move them to a branch first. Stop.")
 
 
+def check_master():
+    branch = git("branch", "--show-current")
+    if branch != "master":
+        raise SystemExit(f"The checkout is on branch {branch}, not master. Stop.")
+
+
+def check_checkout():
+    """Stop unless the checkout is on master, docs/ has no change that is not committed, and the
+    commits that are not on GitHub change only docs/."""
+    check_master()
+    if git("status", "--porcelain", "--", "docs"):
+        raise SystemExit("docs/ has changes that are not committed (your work, or a failed run). "
+                         "Commit or remove them first. Stop.")
+    check_only_docs("master")
+
+
 def push_pending():
-    """Push master when it has commits that are not on GitHub yet (for example after a failed push)."""
-    if local_changes():
-        git("push", "origin", "master")
-        print("Pushed master.")
+    """Push master when it has commits that are not on GitHub yet (for example after a failed push).
+    Check the commits right before the push, and push exactly the checked commit."""
+    sha = git("rev-parse", "master")
+    if git("rev-list", "--count", f"origin/master..{sha}") == "0":
+        return
+    check_only_docs(sha)
+    git("push", "origin", f"{sha}:refs/heads/master")
+    print("Pushed master.")
 
 
 def retry_publish():
@@ -95,6 +105,7 @@ def retry_publish():
 def run_and_publish(message):
     check_checkout()
     subprocess.run([sys.executable, str(ROOT / "src" / "live.py")], cwd=ROOT, check=True)
+    check_master()  # the run takes minutes: the checkout can change in that time
     git("add", "--", "docs")
     if git("diff", "--cached", "--name-only", "--", "docs"):
         git("commit", "-m", message, "--", "docs")
