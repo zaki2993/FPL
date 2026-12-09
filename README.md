@@ -8,9 +8,9 @@ The site is free. You do not need an account or an install. It works on a phone 
 
 ## How to use it
 
-- **Transfers.** Open "All players". Sort by "Next 3" or "Next 5", and compare players at the same price.
+- **Transfers.** Open "All players". The list shows the coming gameweeks, best first. Use "Max price" to find players you can afford.
 - **Captain.** See "Captain picks" next to the best team.
-- **Injuries.** The "Chance" column is the FPL chance of playing. The predictions already include it.
+- **Injuries.** A yellow or red tag next to a name shows that the player may miss the match. The predictions already include the injury news.
 - **Wildcard or Free Hit.** The best team is a new squad of 15 with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.
 - **Updates.** The site updates one time for each gameweek, in the last 24 hours before the deadline.
 
@@ -19,7 +19,7 @@ In a replay test on GW1-14 of 2026/27, the model got place 2 when compared with 
 ## What the site shows
 
 - **Best team.** The best legal squad of 15 players for the next gameweek. It shows the 11 starters, the bench, the captain and the vice-captain. It also shows a track record: the predicted points, the real points and the FPL average of each finished gameweek.
-- **All players.** The predicted points of each player for the next 5 gameweeks. You can search the list and filter it by position.
+- **All players.** The predicted points of each player for the next 5 gameweeks. You can search the list and filter it by position and price.
 - **Fixtures.** The opponents and the predicted points of each club for the next 5 gameweeks.
 
 The footer of the site shows when the predictions were made.

@@ -33,7 +33,6 @@
     default: { body: "#f7faf7", trim: "#24553a" },
   };
 
-  const POS_RANK = { GK: 0, DEF: 1, MID: 2, FWD: 3 };
   const POS_NAME = { GK: "Goalkeeper", DEF: "Defender", MID: "Midfielder", FWD: "Forward" };
   const TABS = ["squad", "players", "fixtures", "about"];
   const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -65,9 +64,9 @@
   function fmtDeadline(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    const day = d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
-    const time = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-    return `${day} at ${time}`;
+    const day = d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+    const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    return `${day}, ${time}`;
   }
 
   function fmtDay(iso) {
@@ -98,12 +97,13 @@
     pos: "ALL",
     search: "",
     maxPrice: null,
-    showUnavail: false,
     sortKey: "pred_0",
     sortDir: -1,
     clubSortKey: "total",
     clubSortDir: -1,
     deadline: null,
+    heading: "Loading",
+    deadlineReady: false,
   };
 
   /* ---------- Kits ---------- */
@@ -236,15 +236,12 @@
         club: r.club || "",
         club_short: r.club_short || "",
         position: r.position || "",
-        posRank: POS_RANK[r.position] ?? 9,
         price,
         status: r.status || "",
         chance,
-        chanceSort: chance === null ? -1 : chance,
         news: r.news || "",
         buyable: String(r.buyable).toLowerCase() === "true",
         pred_0: parseFloat(r.pred_0) || 0,
-        pred_3gw: parseFloat(r.pred_3gw) || 0,
       };
       let total = 0;
       state.gws.forEach((_, i) => {
@@ -254,7 +251,6 @@
         total += v;
       });
       p.pred_total = total;
-      p.value = price > 0 ? p.pred_0 / price : 0;
       return p;
     });
   }
@@ -279,11 +275,12 @@
   }
 
   function availability(p) {
-    if (p.chance === null) return { cls: "chance-doubt", tag: "?", text: p.news || "No news about this player." };
-    if (p.status === "a" && p.chance === 100) return { cls: "chance-fit", tag: "100%", text: p.news || "No injury news." };
-    if (p.chance > 0) return { cls: "chance-doubt", tag: `${p.chance}%`, text: p.news || "Doubtful for the next match." };
+    if (p.chance === null) return { cls: "chance-doubt", tag: "?", text: p.news || "No news about this player.", label: "availability unknown" };
+    if (p.status === "a" && p.chance === 100) return { cls: "chance-fit", tag: "100%", text: p.news || "No injury news.", label: "" };
+    if (p.chance > 0) return { cls: "chance-doubt", tag: `${p.chance}%`, text: p.news || "Doubtful for the next match.", label: `${p.chance}% chance of playing` };
     const tag = p.status === "s" ? "Banned" : p.status === "u" ? "Left" : "Out";
-    return { cls: "chance-out", tag, text: p.news || "Not available." };
+    const label = tag === "Banned" ? "banned" : tag === "Left" ? "left the club" : "out";
+    return { cls: "chance-out", tag, text: p.news || "Not available.", label };
   }
 
   // Betting odds of the first gameweek. The live run counts the matches that have odds (team.json "odds").
@@ -297,15 +294,14 @@
     return { kind: "some", gw, text: `Betting odds exist for ${o.with_odds} of ${o.fixtures} matches in ${gw}. The other matches use past results instead.` };
   }
 
+  // A note only when the odds are missing. In a normal week the table needs no note.
   function horizonNote() {
     const i = oddsInfo();
     if (!i.gw) return "";
-    const later = state.gws.length > 1 ? " Later gameweeks use past results instead." : "";
-    if (i.kind === "blank") return `No matches in ${i.gw}.${later}`;
-    if (i.kind === "all") return `${i.gw} uses the betting odds.${later}`;
+    if (i.kind === "blank") return `No matches in ${i.gw}.`;
     if (i.kind === "none") return `No betting odds for ${i.gw} yet. The model rates the matches from past results instead.`;
     if (i.kind === "some") return i.text;
-    return `${i.gw} uses betting odds when they exist.${later}`;
+    return "";
   }
 
   function oppLines(opp, tag, cls) {
@@ -314,12 +310,18 @@
   }
 
   /* ---------- Masthead and countdown ---------- */
+  function renderTitle() {
+    const about = state.tab === "about";
+    $("gw-title").textContent = about ? "About" : state.heading;
+    $("deadline-row").hidden = about || !state.deadlineReady;
+  }
+
   function renderMasthead() {
     const t = state.team;
-    $("gw-title").textContent = t.next_gw ? `Gameweek ${t.next_gw}` : "No more deadlines";
+    state.heading = t.next_gw ? `Gameweek ${t.next_gw}` : "No more deadlines";
+    state.deadlineReady = true;
     document.title = t.next_gw ? `FPL Predictions: Gameweek ${t.next_gw}` : "FPL Predictions";
     const row = $("deadline-row");
-    row.hidden = false;
     if (t.deadline) {
       state.deadline = new Date(t.deadline);
       $("deadline-time").textContent = fmtDeadline(t.deadline);
@@ -331,7 +333,8 @@
     } else {
       row.textContent = `The ${t.season} season has no more deadlines.`;
     }
-    $("footer-text").textContent = `Predictions made ${fmtDay(t.updated)} from data of ${fmtDay(t.data_date)}. Season ${t.season}.`;
+    $("footer-text").textContent = `Predictions made ${fmtDay(t.updated)} from data of ${fmtDay(t.data_date)}.`;
+    renderTitle();
   }
 
   function tickCountdown() {
@@ -430,10 +433,7 @@
       h("dl", null,
         sheetRow("Captain", cap ? cap.name : "None", cap ? `${pts(cap.pred_0)} × 2` : ""),
         sheetRow("Vice-captain", vice ? vice.name : "None", vice ? pts(vice.pred_0) : ""),
-        sheetRow("Squad cost", money(t.cost), `of £${Number(t.budget).toFixed(0)}m`),
-        sheetRow("Bench", `${pts(t.bench_points)} pts`)),
-      h("p", { class: "sheet-foot" },
-        "A legal FPL squad: 2 goalkeepers, 5 defenders, 5 midfielders, 3 forwards, and no more than 3 players from one club."),
+        sheetRow("Squad cost", money(t.cost), `of £${Number(t.budget).toFixed(0)}m`)),
       oddsLine ? h("p", { class: "sheet-foot sheet-warn" }, oddsLine) : null);
     renderPicks();
     renderTrack();
@@ -445,7 +445,7 @@
     const top = state.players
       .filter((p) => p.buyable && p.pred_0 > 0)
       .sort((a, b) => b.pred_0 - a.pred_0 || a.code - b.code)
-      .slice(0, 5);
+      .slice(0, 3);
     top.forEach((p, i) => {
       const name = h("span", { class: "pick-name" }, p.name);
       if (p.code === state.team.captain) name.append(h("span", { class: "tag" }, "Captain"));
@@ -470,8 +470,12 @@
     const body = $("track-body");
     body.replaceChildren();
     const rows = trackRows();
+    $("track").classList.toggle("is-empty", !rows.length);
     if (!rows.length) {
-      body.append(h("p", { class: "track-note" }, "The record starts when the first gameweek with a published team ends."));
+      const gw = state.team.next_gw;
+      body.append(h("p", { class: "track-note" }, gw
+        ? `The track record starts when gameweek ${gw} ends.`
+        : "The track record starts when the first published gameweek ends."));
       return;
     }
     const sorted = [...rows].sort((a, b) => b.gw - a.gw);
@@ -546,43 +550,34 @@
   }
 
   function playerColumns() {
+    const n = state.gws.length;
     const cols = [
-      { key: "rank", label: "#", num: true, cls: "rank hide-sm" },
       { key: "name", label: "Player", sortable: true, cls: "col-player" },
-      { key: "posRank", label: "Pos", sortable: true, cls: "hide-sm" },
       { key: "price", label: "Price", num: true, sortable: true, cls: "hide-sm" },
-      { key: "chanceSort", label: "Chance", sortable: true, descFirst: true, cls: "hide-sm" },
     ];
+    if (n >= 2) cols.push({ key: "pred_total", label: `Next ${n}`, num: true, sortable: true, cls: "col-total" });
     state.gws.forEach((gw, i) => cols.push({ key: `pred_${i}`, label: `GW${gw}`, num: true, sortable: true, heat: true, cls: "ctr", i }));
-    if (state.gws.length >= 3) cols.push({ key: "pred_3gw", label: "Next 3", num: true, sortable: true, cls: "col-total" });
-    if (state.gws.length >= 4) cols.push({ key: "pred_total", label: `Next ${state.gws.length}`, num: true, sortable: true, cls: "col-total" });
-    if (state.gws.length) cols.push({ key: "value", label: "Pts per £m", num: true, sortable: true });
     return cols;
   }
 
-  function playerCell(col, p, idx) {
+  function playerCell(col, p) {
     const cls = [col.num ? "num" : "", col.cls || ""].filter(Boolean).join(" ");
     switch (col.key) {
-      case "rank":
-        return h("td", { class: cls }, idx + 1);
       case "name": {
-        const sub = h("span", { class: "who-club" }, p.club, h("span", { class: "sm-only" }, `, ${p.position}, ${money(p.price)}`));
-        const text = h("span", null, h("span", { class: "who-name" }, p.name), sub);
+        const a = availability(p);
+        const top = h("span", { class: "who-top" }, h("span", { class: "who-name" }, p.name));
+        if (a.cls !== "chance-fit") top.append(h("span", { class: `chance ${a.cls}` }, a.tag));
+        // A wide screen shows the position beside the club (the price has a column). A phone shows it on a second line.
+        const sub = h("span", { class: "who-club" }, p.club, h("span", { class: "lg-only" }, ` · ${p.position}`));
+        const text = h("span", { class: "who-text" }, top, sub, h("span", { class: "who-club sm-only" }, `${p.position} · ${money(p.price)}`));
         if (p.news) text.append(h("span", { class: "p-news" }, p.news));
+        const label = `${p.full_name || p.name}, ${p.club}${a.label ? `, ${a.label}` : ""}. Show details`;
         return h("th", { class: cls, scope: "row" },
-          h("button", { class: "who", type: "button", "aria-haspopup": "dialog", "aria-label": `${p.full_name || p.name}, ${p.club}. Show details` },
+          h("button", { class: "who", type: "button", "aria-haspopup": "dialog", "aria-label": label },
             h("span", { html: shirt(p.club_short, null, "who-shirt") }), text));
       }
-      case "posRank":
-        return h("td", { class: `pos ${cls}` }, p.position);
       case "price":
         return h("td", { class: cls }, money(p.price));
-      case "chanceSort": {
-        const a = availability(p);
-        return h("td", { class: cls }, h("span", { class: `chance ${a.cls}`, title: a.text }, a.tag));
-      }
-      case "value":
-        return h("td", { class: cls }, p.value.toFixed(2));
       default: {
         if (col.heat) {
           const v = p[col.key];
@@ -611,7 +606,8 @@
     const q = state.search.trim().toLowerCase();
     const rows = state.players.filter((p) => {
       if (state.pos !== "ALL" && p.position !== state.pos) return false;
-      if (!state.showUnavail && (!p.buyable || (p.chance === 0 && p.pred_total === 0))) return false;
+      // Players who are out are hidden, unless the search names them.
+      if (!q && (!p.buyable || (p.chance === 0 && p.pred_total === 0))) return false;
       if (state.maxPrice !== null && p.price > state.maxPrice) return false;
       if (q && !`${p.name} ${p.full_name} ${p.club} ${p.club_short}`.toLowerCase().includes(q)) return false;
       return true;
@@ -625,7 +621,7 @@
       return String(av).localeCompare(String(bv)) * dir || a.code - b.code;
     });
 
-    $("row-count").textContent = `${rows.length} of ${state.players.length} players`;
+    $("row-count").textContent = `${rows.length} ${rows.length === 1 ? "player" : "players"}`;
     $("horizon-note").textContent = horizonNote();
 
     const frag = document.createDocumentFragment();
@@ -633,9 +629,9 @@
       frag.append(h("tr", { class: "empty-row" },
         h("td", { colspan: cols.length }, "No player matches these filters. Clear the search or raise the max price.")));
     }
-    rows.forEach((p, idx) => {
+    rows.forEach((p) => {
       const tr = h("tr", { "data-player": p.code, "data-pop": "below" });
-      for (const col of cols) tr.append(playerCell(col, p, idx));
+      for (const col of cols) tr.append(playerCell(col, p));
       frag.append(tr);
     });
     $("table-body").replaceChildren(frag);
@@ -651,9 +647,11 @@
       $("club-body").replaceChildren();
       return;
     }
+    const hasTotal = n >= 2;
+    if (!hasTotal && state.clubSortKey === "total") state.clubSortKey = "gw0";
     const cols = [{ key: "name", label: "Club", sortable: true, cls: "col-player" }];
+    if (hasTotal) cols.push({ key: "total", label: `Next ${n}`, sortable: true, num: true, cls: "col-total" });
     state.gws.forEach((gw, i) => cols.push({ key: `gw${i}`, label: `GW${gw}`, sortable: true, num: true, cls: "ctr", i }));
-    cols.push({ key: "total", label: `Next ${n}`, sortable: true, num: true, cls: "col-total" });
     renderHead("club-head", cols, state.clubSortKey, state.clubSortDir, (col) => {
       if (state.clubSortKey === col.key) {
         state.clubSortDir *= -1;
@@ -681,6 +679,7 @@
       const tr = h("tr", { class: "no-click" });
       tr.append(h("th", { class: "col-player", scope: "row" },
         h("span", { class: "club-cell" }, h("span", { html: shirt(c.short, null, "who-shirt") }), c.name)));
+      if (hasTotal) tr.append(h("td", { class: "num col-total" }, pts(c.total)));
       for (const cell of c.cells) {
         const double = !cell.blank && cell.opp.includes(",");
         const fx = h("span", { class: "fx" },
@@ -691,7 +690,6 @@
         td.style.setProperty("--h", cell.blank || hi === lo ? "0" : ((cell.value - lo) / (hi - lo)).toFixed(3));
         tr.append(td);
       }
-      tr.append(h("td", { class: "num col-total" }, pts(c.total)));
       frag.append(tr);
     }
     $("club-body").replaceChildren(frag);
@@ -739,11 +737,10 @@
             h("span", { class: "fc-val" }, pts(vals[i])),
             h("span", { class: "fc-bar", style: `--v:${(vals[i] / max).toFixed(3)}` })),
           h("div", null, h("span", { class: "fc-gw" }, `GW${gw}`), ...oppLines(p[`opp_${i}`], "span", "fc-opp"))))));
-      const stats = [];
-      if (gws.length >= 3) stats.push(["Next 3", pts(p.pred_3gw)]);
-      if (gws.length >= 4) stats.push([`Next ${gws.length}`, pts(p.pred_total)]);
-      stats.push(["Per £m", p.value.toFixed(2)]);
-      children.push(h("dl", { class: "pop-stats" }, stats.map(([k, v]) => h("div", null, h("dt", null, k), h("dd", null, v)))));
+      if (gws.length >= 2) {
+        children.push(h("p", { class: "pop-total" },
+          h("span", null, `Total for the next ${gws.length} gameweeks`), h("b", null, pts(p.pred_total))));
+      }
     }
     pop.replaceChildren(...children);
   }
@@ -806,6 +803,7 @@
   function setTab(tab, opts) {
     const o = opts || {};
     state.tab = tab;
+    renderTitle();
     document.querySelectorAll(".tab-btn").forEach((b) => {
       const on = b.dataset.tab === tab;
       b.setAttribute("aria-selected", String(on));
@@ -861,10 +859,6 @@
       updatePriceLabel();
       renderPlayers();
     });
-    $("show-unavail").addEventListener("change", (e) => {
-      state.showUnavail = e.target.checked;
-      renderPlayers();
-    });
 
     // Any element with data-player opens the player card. A table row opens it from the name button.
     document.addEventListener("click", (e) => {
@@ -905,11 +899,9 @@
       state.gws = Array.isArray(state.team.gws) ? state.team.gws : (state.team.next_gw ? [state.team.next_gw] : []);
       const rows = parseCSV(await csvRes.text());
       checkSync(rows, state.team);
-      if (!state.gws.length) state.sortKey = "price";
       state.players = mapPlayers(rows);
-      // The first gameweek is empty when it has no match: sort by the first one that has predictions.
-      const firstLive = state.gws.findIndex((_, i) => state.players.some((p) => p[`pred_${i}`] > 0));
-      if (firstLive > 0) state.sortKey = `pred_${firstLive}`;
+      // Best first: by the total of the gameweeks shown, so a blank first gameweek does not matter.
+      state.sortKey = !state.gws.length ? "price" : state.gws.length >= 2 ? "pred_total" : "pred_0";
       state.byCode = new Map(state.players.map((p) => [p.code, p]));
       // Full shade at the 98th percentile of the predicted points of every gameweek shown (a blank first week must not break it).
       const all = state.players.flatMap((p) => state.gws.map((_, i) => p[`pred_${i}`])).filter((v) => v > 0).sort((a, b) => a - b);
@@ -924,8 +916,9 @@
         input.value = input.max;
       }
       updatePriceLabel();
-      $("players-lede").textContent = state.gws.length
-        ? `Predicted points of every player in the next ${state.gws.length} gameweeks. Tap a player for details.`
+      const n = state.gws.length;
+      $("players-lede").textContent = n
+        ? `Predicted points for ${n === 1 ? "the next gameweek" : `the next ${n} gameweeks`}. Tap a player for details, or a column title to sort.`
         : "There are no upcoming gameweeks to predict.";
 
       try {
@@ -939,7 +932,8 @@
       renderPlayers();
       renderClubs();
     } catch (err) {
-      $("gw-title").textContent = "No predictions";
+      state.heading = "No predictions";
+      renderTitle();
       showMsg("error-box", phase === "fetch"
         ? "The page cannot load team.json and predictions.csv. Open it through GitHub Pages or a local web server, for example: python -m http.server -d docs"
         : (err && err.message ? err.message : "The prediction files are not valid."));

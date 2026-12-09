@@ -53,7 +53,7 @@
       <section id="panel-squad" role="tabpanel" aria-labelledby="tab-squad">
         <p id="squad-notice" class="msg msg-note" hidden></p>
         <div id="squad-body" hidden>
-          <p id="squad-lede" class="lede">The best 15-player squad for this gameweek, chosen by the model within a budget of £100m. The number on each shirt is the predicted points. Tap a player for details.</p>
+          <p id="squad-lede" class="lede">The best squad of 15 within £100m. The numbers on the shirts are predicted points. Tap a player for details.</p>
           <div id="squad-grid" class="squad">
             <div id="pitch-col" class="pitch-col">
               <div id="pitch-frame" class="pitch-frame">
@@ -83,7 +83,7 @@
               <section id="sheet" class="card" aria-label="Team summary"></section>
               <section class="card" aria-labelledby="captains-title">
                 <h2 id="captains-title" class="card-title">Captain picks</h2>
-                <p class="card-sub">The players with the most predicted points this gameweek.</p>
+                <p class="card-sub">The 3 players with the most predicted points this gameweek.</p>
                 <ol id="picks" class="picks"></ol>
               </section>
             </div>
@@ -115,18 +115,10 @@
             <input id="max-price" type="range" min="4" max="15.5" step="0.5" value="15.5">
             <output id="max-price-out" for="max-price">Any</output>
           </label>
-          <label class="check">
-            <input id="show-unavail" type="checkbox">
-            Show players who are out for all gameweeks shown
-          </label>
         </div>
         <div class="table-meta">
           <span id="row-count" aria-live="polite"></span>
           <span id="horizon-note"></span>
-          <a class="download" href="predictions.csv" download="predictions.csv">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-            Download CSV
-          </a>
         </div>
         <div class="table-wrap">
           <table aria-label="Predicted points of every player">
@@ -151,21 +143,21 @@
           <section class="card">
             <h2 class="card-title">How to use it</h2>
             <ul class="about-list">
-              <li><strong>Transfers.</strong> Open <a href="#players">All players</a>. Sort by "Next 3" or "Next 5", and compare players at the same price. A transfer for one gameweek only is rarely worth a hit.</li>
-              <li><strong>Captain.</strong> See "Captain picks" next to the best team.</li>
-              <li><strong>Injuries.</strong> The "Chance" column is the FPL chance of playing. The predictions already include it.</li>
-              <li><strong>Wildcard or Free Hit.</strong> The best team is a new squad of 15 for this gameweek, with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.</li>
-              <li><strong>Fixtures.</strong> See which clubs have the most predicted points in the coming gameweeks.</li>
+              <li><strong>Best team.</strong> A full squad of 15 for this gameweek, with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.</li>
+              <li><strong>Transfers.</strong> Open <a href="#players">All players</a>. The list shows the coming gameweeks, best first. Use Max price to find players you can afford.</li>
+              <li><strong>Captain.</strong> The 3 players with the most predicted points are on the <a href="#squad">Best team</a> page.</li>
+              <li><strong>Injuries.</strong> A yellow or red tag marks a player who may miss the match. The predictions already include the injury news.</li>
             </ul>
           </section>
           <section class="card">
-            <h2 class="card-title">When it updates</h2>
-            <p>The site updates one time for each gameweek, in the last 24 hours before the deadline. The text at the bottom of the page shows the time of the data. Injury news after that time is not included.</p>
+            <h2 class="card-title">How it works</h2>
+            <p>The model predicts the points of each player from past match data, injury news and, when they exist, betting odds. Betting odds exist only for the next gameweek, so the later gameweeks are less certain. Then it picks the best legal squad of 15.</p>
+            <p>The site updates one time for each gameweek, in the last 24 hours before the deadline. Injury news after the time at the bottom of the page is not included.</p>
           </section>
           <section class="card">
             <h2 class="card-title">How good is it?</h2>
             <p>In a replay test on GW1-14 of 2026/27, the best team of this model scored 947 points. Compared with the totals of the 19 public models on <a href="https://fplbench.com">FPLBench</a>, that is place 2 (Solio Analytics 965, FPL Review Premium 944). The official FPL predictions scored 786. The model did not see 2026/27 in its training.</p>
-            <p><a href="https://github.com/zaki2993/FPL#test-results-202627-gw1-14">Read the details and the limits of the test.</a> From GW15, the track record shows the real points of each team that this site published before the deadline.</p>
+            <p><a href="https://github.com/zaki2993/FPL#test-results-202627-gw1-14">Read the details and the limits of the test.</a> From GW15, the track record on the Best team page shows the real points of each team that this site published before the deadline.</p>
           </section>
           <section class="card">
             <h2 class="card-title">Data</h2>
@@ -176,14 +168,15 @@
               <li><a href="https://www.football-data.co.uk">football-data.co.uk</a>: betting odds.</li>
               <li><a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>, <a href="https://github.com/Randdalf/fplcache">fplcache</a> and <a href="https://github.com/alan-turing-institute/AIrsenal">AIrsenal</a>: past seasons and injury news.</li>
             </ul>
-            <p>The site shows only the predictions and a few FPL fields (name, club, position, price, injury news). It does not publish the raw data. Not affiliated with the Premier League, FPL, FotMob or football-data.co.uk. The predictions are not advice. <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a>.</p>
+            <p>The site shows only the predictions and a few FPL fields (name, club, position, price, injury news). It does not publish the raw data. Not affiliated with the Premier League, FPL, FotMob or football-data.co.uk. The predictions are not advice.</p>
           </section>
         </div>
       </section>
     </main>
     <footer>
       <p id="footer-text"></p>
-      <p>The model predicts the points of each player from past match data, injury news and, when they exist, betting odds. Then it picks the best legal 15-player squad. Not affiliated with the Premier League. Data from the FPL API, FotMob, football-data.co.uk and <a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>. <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a>.</p>
+      <p>Data from FPL, FotMob, football-data.co.uk and <a href="https://github.com/vaastav/Fantasy-Premier-League">vaastav's FPL dataset</a>. Not affiliated with the Premier League.</p>
+      <p class="footer-links"><a href="predictions.csv" download="predictions.csv">Download CSV</a> <a href="https://github.com/zaki2993/FPL">Source code on GitHub</a></p>
     </footer>
   </div>
 
