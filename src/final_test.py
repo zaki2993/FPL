@@ -1,4 +1,4 @@
-"""The final test on 2026/27 (PLAN.md step 6). Run it ONE time. After it, never choose a setting with 2026/27.
+"""The final test on 2026/27. Run it ONE time for each output folder. After it, never choose a setting with 2026/27.
 
 Second run (2026-12-09, GW1-14): the first run (2026-11-21, GW1-10) is in models/eval/final_test/. This run
 tests the model of master on 2026-12-09 (v4 without the Transfermarkt inputs) on GW1-14. No setting was chosen
