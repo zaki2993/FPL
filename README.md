@@ -1,10 +1,21 @@
 # FPL Forecast
 
-This project predicts the points of each Premier League player. Then it picks the best Fantasy Premier League (FPL) squad for the next gameweek.
+[![Open the site](https://img.shields.io/badge/site-open%20FPL%20Forecast-2e7d32)](https://zaki2993.github.io/fpl-forecast/)
+[![GitHub stars](https://img.shields.io/github/stars/zaki2993/fpl-forecast?style=flat)](https://github.com/zaki2993/fpl-forecast/stargazers)
+[![Last update](https://img.shields.io/github/last-commit/zaki2993/fpl-forecast/master?label=last%20update)](https://github.com/zaki2993/fpl-forecast/commits/master)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Free predicted points for each Premier League player, and the best Fantasy Premier League (FPL) squad for the next gameweek. It updates before each deadline.
 
 **Open the site: https://zaki2993.github.io/fpl-forecast/**
 
-The site is free. You do not need an account or an install. It works on a phone and on a computer.
+[![The best team for gameweek 15 on the FPL Forecast site](docs/screenshot.png)](https://zaki2993.github.io/fpl-forecast/)
+
+- **Place 2 of 20** in a replay of GW1-14 of 2026/27, when compared with the totals of the public models on [FPLBench](https://fplbench.com). See [Test results](#test-results-202627-gw1-14) for the limits of this test.
+- **Free and open.** No account, no install, no ads. It works on a phone and on a computer.
+- **Honest track record.** From GW15, the site shows the real points of each team that it published before the deadline.
+
+If the site helps your team, please give the repository a star. It helps other FPL players find it.
 
 ## How to use it
 
@@ -13,8 +24,6 @@ The site is free. You do not need an account or an install. It works on a phone 
 - **Injuries.** A yellow or red tag next to a name shows that the player may miss the match. The predictions already include the injury news.
 - **Wildcard or Free Hit.** The best team is a new squad of 15 with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.
 - **Updates.** The site updates one time for each gameweek, in the last 24 hours before the deadline.
-
-In a replay test on GW1-14 of 2026/27, the model got place 2 when compared with the totals of the 19 public models on FPLBench. See [Test results](#test-results-202627-gw1-14).
 
 ## What the site shows
 
@@ -77,7 +86,20 @@ python -m venv .venv
 .venv/bin/python src/live.py --help
 ```
 
-Without the data and a trained model, `live.py` stops at once and names the missing files. To report a bug in the site or the code, open an issue.
+Without the data and a trained model, `live.py` stops at once and names the missing files.
+
+## Help and ideas
+
+- To report a bug in the site or the code, [open an issue](https://github.com/zaki2993/fpl-forecast/issues/new).
+- To ask for a feature, open an issue too. Ideas from FPL players are welcome.
+
+To run the site on your computer, start a local web server in `docs/`:
+
+```
+python -m http.server -d docs
+```
+
+Then open http://localhost:8000.
 
 ## Data
 
