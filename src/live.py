@@ -1563,9 +1563,10 @@ def main():
         pred = np.clip(next_model.predict_points(feat_df, bundle=bundle), 0.0, None)
         pred[feat_df["_confirmed_absent"].to_numpy(dtype=bool)] = 0.0
         feat_df["pred"] = pred
-        p_start = next_model.predict_start(feat_df, bundle=bundle)
-        p_start[feat_df["_confirmed_absent"].to_numpy(dtype=bool)] = 0.0
-        feat_df["p_start"] = p_start
+        if "lineup" in bundle["models"]:  # a model saved with --subset can have no line-up expert
+            p_start = next_model.predict_start(feat_df, bundle=bundle)
+            p_start[feat_df["_confirmed_absent"].to_numpy(dtype=bool)] = 0.0
+            feat_df["p_start"] = p_start
 
     players_df = summarize_players(bootstrap, fpl_fixtures, target_events, feat_df, run_id=run_id)
 

@@ -634,8 +634,10 @@
     const key = state.sortKey;
     const dir = state.sortDir;
     rows.sort((a, b) => {
-      const av = a[key] ?? -1;  // a player with no start chance sorts below 0%
-      const bv = b[key] ?? -1;
+      const av = a[key];
+      const bv = b[key];
+      // A player with no start chance (no match) is last in both directions.
+      if (av === null || bv === null) return (av === null) - (bv === null) || a.code - b.code;
       if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir || a.code - b.code;
       return String(av).localeCompare(String(bv)) * dir || a.code - b.code;
     });
@@ -750,7 +752,7 @@
     if (state.hasStart && gws.length && p.opp_0 !== "BLANK") {
       const first = p.opp_0.includes(",") ? " (first match)" : "";
       children.push(h("p", { class: "pop-total" },
-        h("span", null, `Chance to start in GW${gws[0]}${first}`), h("b", null, p.start === null ? "–" : `${p.start}%`)));
+        h("span", null, `Predicted chance to start in GW${gws[0]}${first}`), h("b", null, p.start === null ? "–" : `${p.start}%`)));
     }
 
     if (gws.length) {
@@ -944,7 +946,9 @@
     state.gws = Array.isArray(team.gws) ? team.gws : (team.next_gw ? [team.next_gw] : []);
     state.players = mapPlayers(rows);
     state.byCode = new Map(state.players.map((p) => [p.code, p]));
-    state.hasStart = rows.length > 0 && "start_0" in rows[0];
+    // No column when no player has a start chance: an older CSV, or a gameweek with no matches.
+    state.hasStart = state.players.some((p) => p.start !== null);
+    if (!state.hasStart && state.sortKey === "start") state.sortKey = state.gws.length >= 2 ? "pred_total" : "pred_0";
     state.roles.clear();
     if (team.status === "ok" && Array.isArray(team.starters)) {
       for (const p of team.starters) state.roles.set(p.code, p.is_captain ? "captain" : p.is_vice ? "vice" : "start");
