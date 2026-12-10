@@ -933,6 +933,10 @@
   }
 
   /* ---------- Start ---------- */
+  function defaultSortKey() {
+    return !state.gws.length ? "price" : state.gws.length >= 2 ? "pred_total" : "pred_0";
+  }
+
   function applyData(teamText, csvText, trackText) {
     const team = JSON.parse(teamText);
     const rows = parseCSV(csvText);
@@ -948,7 +952,10 @@
     state.byCode = new Map(state.players.map((p) => [p.code, p]));
     // No column when no player has a start chance: an older CSV, or a gameweek with no matches.
     state.hasStart = state.players.some((p) => p.start !== null);
-    if (!state.hasStart && state.sortKey === "start") state.sortKey = state.gws.length >= 2 ? "pred_total" : "pred_0";
+    if (!state.hasStart && state.sortKey === "start") {
+      state.sortKey = defaultSortKey();
+      state.sortDir = -1;
+    }
     state.roles.clear();
     if (team.status === "ok" && Array.isArray(team.starters)) {
       for (const p of team.starters) state.roles.set(p.code, p.is_captain ? "captain" : p.is_vice ? "vice" : "start");
@@ -962,7 +969,7 @@
     if (!state.controlsReady) {
       state.controlsReady = true;
       // Best first: by the total of the gameweeks shown, so a blank first gameweek does not matter.
-      state.sortKey = !state.gws.length ? "price" : state.gws.length >= 2 ? "pred_total" : "pred_0";
+      state.sortKey = defaultSortKey();
       const prices = state.players.map((p) => p.price).filter((v) => v > 0);
       if (prices.length) {
         const input = $("max-price");
