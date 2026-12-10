@@ -1,0 +1,83 @@
+name: Check weekly update
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that docs/team.json is updated before the deadline
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          WINDOW = timedelta(hours=24)
+          ALERT_BEFORE = timedelta(hours=12)
+          FPL_URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
+
+          team = json.loads(Path("docs/team.json").read_text(encoding="utf-8"))
+          if team.get("status") == "season_complete":
+              print("Season is complete. OK.")
+              sys.exit(0)
+
+          now = datetime.now(timezone.utc)
+          made = datetime.fromisoformat(team["snapshot_time"].replace("Z", "+00:00"))
+
+          def parse_utc(value):
+              return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+          gw = None
+          deadline = None
+          try:
+              req = urllib.request.Request(FPL_URL, headers={"User-Agent": "fpl-forecast-check/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  events = json.loads(resp.read().decode("utf-8"))["events"]
+              future = [e for e in events if parse_utc(e["deadline_time"]) > now]
+              if not future:
+                  print("No future FPL deadline. OK.")
+                  sys.exit(0)
+              nxt = min(future, key=lambda e: parse_utc(e["deadline_time"]))
+              gw = int(nxt["id"])
+              deadline = parse_utc(nxt["deadline_time"])
+              print(f"FPL API OK: next is GW{gw}, deadline {nxt['deadline_time']}.")
+          except Exception as exc:
+              print(f"Warning: could not read FPL API ({exc}). Falling back to docs/team.json.")
+              if team.get("deadline") and team.get("next_gw"):
+                  dl = parse_utc(team["deadline"])
+                  if dl > now:
+                      gw = int(team["next_gw"])
+                      deadline = dl
+              if deadline is None:
+                  print("No future deadline in docs/team.json to check. Skipping.")
+                  sys.exit(0)
+
+          left = deadline - now
+          done = team.get("next_gw") == gw and made >= deadline - WINDOW
+          print(f"Time left: {left.total_seconds() / 3600:.1f}h | team.json: GW{team.get('next_gw')} at {team['snapshot_time']} | updated: {done}")
+
+          if done:
+              print(f"GW{gw} is up to date. OK.")
+              sys.exit(0)
+
+          if left > ALERT_BEFORE:
+              print(f"More than {int(ALERT_BEFORE.total_seconds() // 3600)}h left before GW{gw}. Not due yet. OK.")
+              sys.exit(0)
+
+          print(
+              f"::error::Missed update for GW{gw}! Deadline is in {left.total_seconds() / 3600:.1f}h "
+              f"({deadline.isoformat()}), but docs/team.json is still GW{team.get('next_gw')} from {team['snapshot_time']}."
+          )
+          sys.exit(1)
+          PY
