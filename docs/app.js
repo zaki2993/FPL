@@ -106,7 +106,6 @@
     heading: "Loading",
     deadlineReady: false,
     ready: false,
-    animated: false,
     controlsReady: false,
     rendered: { squad: false, players: false, fixtures: false },
   };
@@ -375,7 +374,7 @@
   }
 
   /* ---------- Best team ---------- */
-  function tokenButton(p, line, index) {
+  function tokenButton(p) {
     const role = p.is_captain ? "captain" : p.is_vice ? "vice-captain" : "";
     const label = `${p.full_name || p.name}, ${POS_NAME[p.position] || p.position}, ${p.club}, `
       + `${pts(p.pred_0)} predicted points, ${p.opp_0 || "no match"}${role ? `, ${role}` : ""}. Show details`;
@@ -386,7 +385,6 @@
       "data-pop": "side",
       "aria-haspopup": "dialog",
       "aria-label": label,
-      style: `--i:${line};--j:${index}`,
     });
     const kit = h("span", { class: "shirt", html: shirt(p.club_short, pts(p.pred_0), "shirt-svg") });
     if (p.is_captain) kit.append(h("span", { class: "armband", "aria-hidden": "true" }, "C"));
@@ -427,19 +425,12 @@
 
     const pitch = $("pitch");
     pitch.querySelectorAll(".line").forEach((n) => n.remove());
-    [["GK", "Goalkeeper"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]].forEach(([pos, name], line) => {
+    [["GK", "Goalkeeper"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]].forEach(([pos, name]) => {
       const row = h("div", { class: "line", role: "group", "aria-label": name });
-      t.starters.filter((p) => p.position === pos).forEach((p, j) => row.append(tokenButton(p, line, j)));
+      t.starters.filter((p) => p.position === pos).forEach((p) => row.append(tokenButton(p)));
       pitch.append(row);
     });
-    $("bench-row").replaceChildren(...t.bench.map((p, j) => tokenButton(p, 4, j)));
-
-    if (!state.animated) {
-      state.animated = true;
-      const frame = $("pitch-frame");
-      frame.classList.add("enter");
-      setTimeout(() => frame.classList.remove("enter"), 1600);
-    }
+    $("bench-row").replaceChildren(...t.bench.map((p) => tokenButton(p)));
 
     const cap = t.starters.find((p) => p.is_captain);
     const vice = t.starters.find((p) => p.is_vice);

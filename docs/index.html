@@ -81,9 +81,9 @@
                 </div>
               </div>
             </div>
-            <div id="side-col" class="side">
-              <section id="sheet" class="card" aria-label="Team summary"></section>
-              <section class="card" aria-labelledby="captains-title">
+            <div id="side-col" class="side card">
+              <section id="sheet" aria-label="Team summary"></section>
+              <section class="side-picks" aria-labelledby="captains-title">
                 <h2 id="captains-title" class="card-title">Captain picks</h2>
                 <p class="card-sub">The 3 players with the most predicted points this gameweek.</p>
                 <ol id="picks" class="picks"></ol>
@@ -142,7 +142,7 @@
 
       <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
         <div class="about">
-          <section class="card">
+          <section class="about-section">
             <h2 class="card-title">How to use it</h2>
             <ul class="about-list">
               <li><strong>Best team.</strong> A full squad of 15 for this gameweek, with no transfer limit. Use it as an idea for a Wildcard or a Free Hit, not as a list of transfers.</li>
@@ -151,17 +151,17 @@
               <li><strong>Injuries.</strong> A yellow or red tag marks a player who may miss the match. The predictions already include the injury news.</li>
             </ul>
           </section>
-          <section class="card">
+          <section class="about-section">
             <h2 class="card-title">How it works</h2>
             <p>The model predicts the points of each player from past match data, injury news and, when they exist, betting odds. Betting odds exist only for the next gameweek, so the later gameweeks are less certain. Then it picks the best legal squad of 15.</p>
             <p>The site updates one time for each gameweek, in the last 24 hours before the deadline. Injury news after the time at the bottom of the page is not included.</p>
           </section>
-          <section class="card">
+          <section class="about-section">
             <h2 class="card-title">How good is it?</h2>
             <p>In a replay test on GW1-14 of 2026/27, the best team of this model scored 947 points. Compared with the totals of the 19 public models on <a href="https://fplbench.com">FPLBench</a>, that is place 2 (Solio Analytics 965, FPL Review Premium 944). The official FPL predictions scored 786. The model did not see 2026/27 in its training.</p>
             <p><a href="https://github.com/zaki2993/fpl-forecast#test-results-202627-gw1-14">Read the details and the limits of the test.</a> From GW15, the track record on the Best team page shows the real points of each team that this site published before the deadline.</p>
           </section>
-          <section class="card">
+          <section class="about-section">
             <h2 class="card-title">Data</h2>
             <p>This is a free, non-profit project. It uses data from these sources:</p>
             <ul class="about-list">
