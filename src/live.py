@@ -16,7 +16,8 @@ Usage:
   .venv/bin/python src/live.py --horizon 5            predict this many upcoming gameweeks (default 5)
 
 Output:
-  docs/predictions.csv   one row for each FPL player with pred_0..pred_{H-1}
+  docs/predictions.csv   one row for each FPL player with pred_0..pred_{H-1} and start_0 (the % chance to start
+                         the first match of the next gameweek, empty when the player has no match)
   docs/team.json         best legal 15-player squad for the next gameweek
   docs/history/          one copy of team.json for each gameweek (live runs only)
   docs/track.json        predicted and real points of each saved team, after its gameweek ends
@@ -1124,6 +1125,12 @@ def summarize_players(bootstrap, fpl_fixtures, target_events, fixture_rows, run_
         pred_by_elem_gw = fixture_rows.groupby(["element", "gw"])["pred"].sum().to_dict()
     else:
         pred_by_elem_gw = {}
+    # The chance to start the first match of the next gameweek (a double gameweek has two matches).
+    start_by_elem = {}
+    if target_gws and not fixture_rows.empty and "p_start" in fixture_rows.columns:
+        first = fixture_rows.loc[fixture_rows["gw"].eq(target_gws[0])].sort_values(["kickoff", "fixture"])
+        first = first.drop_duplicates("element")
+        start_by_elem = dict(zip(first["element"].astype(int), first["p_start"]))
 
     rows = []
     for e in bootstrap["elements"]:
@@ -1156,6 +1163,7 @@ def summarize_players(bootstrap, fpl_fixtures, target_events, fixture_rows, run_
             "status": raw_status,
             "chance": chance_val,
             "news": (e.get("news") or "").strip(),
+            "start_0": int(round(100 * float(start_by_elem[elem_id]))) if elem_id in start_by_elem else "",
             "buyable": buyable,
             "next_gw": target_gws[0] if target_gws else "",
             "run_id": run_id,
@@ -1555,6 +1563,9 @@ def main():
         pred = np.clip(next_model.predict_points(feat_df, bundle=bundle), 0.0, None)
         pred[feat_df["_confirmed_absent"].to_numpy(dtype=bool)] = 0.0
         feat_df["pred"] = pred
+        p_start = next_model.predict_start(feat_df, bundle=bundle)
+        p_start[feat_df["_confirmed_absent"].to_numpy(dtype=bool)] = 0.0
+        feat_df["p_start"] = p_start
 
     players_df = summarize_players(bootstrap, fpl_fixtures, target_events, feat_df, run_id=run_id)
 

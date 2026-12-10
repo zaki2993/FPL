@@ -287,17 +287,22 @@ def fit_lineup(train, columns, seeds=(0, 1, 2)):
     }
 
 
-def predict_lineup(fit_obj, rows, columns):
-    min_inputs = fit_obj["min_inputs"]
-    p_start = _pred_lgb_seeds(fit_obj["start"], rows, min_inputs)
-    absent = absence(rows).to_numpy()
-    p_start[absent] = 0.0
+def predict_start(fit_obj, rows):
+    """The chance that each player starts the match (each club starts 1 keeper and 10 others)."""
+    p_start = _pred_lgb_seeds(fit_obj["start"], rows, fit_obj["min_inputs"])
+    p_start[absence(rows).to_numpy()] = 0.0
     in_pool = _in_deadline_pool(rows)
     teams = rows.assign(keeper=rows["position"].eq("GK")).groupby([*TEAM_KEY, "keeper"], observed=True)
     for key, indices in teams.indices.items():
         pool_idx = indices[in_pool[indices]]
         if len(pool_idx):
             p_start[pool_idx] = fixed_places(p_start[pool_idx], 1 if key[-1] else 10)
+    return p_start
+
+
+def predict_lineup(fit_obj, rows, columns):
+    p_start = predict_start(fit_obj, rows)
+    absent = absence(rows).to_numpy()
     pts_start = _pred_lgb_seeds(fit_obj["start_pts"], rows, columns)
     pts_bench = _pred_lgb_seeds(fit_obj["bench_pts"], rows, columns)
     pred = p_start * pts_start + (1.0 - p_start) * pts_bench

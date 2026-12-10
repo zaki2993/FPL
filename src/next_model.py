@@ -364,16 +364,29 @@ def load_saved(directory=MODEL_DIR):
     }
 
 
-def predict_points(rows, bundle=None, directory=MODEL_DIR):
-    """Predict pre-deadline expected FPL points (already news-adjusted) for `rows`."""
-    if bundle is None:
-        bundle = load_saved(directory)
-
+def _model_rows(rows):
+    """A copy of `rows` with the goal rates and the category types that the saved models need."""
     df = experts.goal_rates(rows) if ("attack" not in rows.columns or "against" not in rows.columns) else rows.copy()
     if not isinstance(df["position"].dtype, pd.CategoricalDtype):
         df["position"] = df["position"].astype("category")
     if "fc_status" in df.columns and not isinstance(df["fc_status"].dtype, pd.CategoricalDtype):
         df["fc_status"] = pd.Categorical(df["fc_status"], categories=next_features.STATUS)
+    return df
+
+
+def predict_start(rows, bundle=None, directory=MODEL_DIR):
+    """The chance that each player starts the match, from the line-up expert (0 when the news says out)."""
+    if bundle is None:
+        bundle = load_saved(directory)
+    return experts.predict_start(bundle["models"]["lineup"], _model_rows(rows))
+
+
+def predict_points(rows, bundle=None, directory=MODEL_DIR):
+    """Predict pre-deadline expected FPL points (already news-adjusted) for `rows`."""
+    if bundle is None:
+        bundle = load_saved(directory)
+
+    df = _model_rows(rows)
 
     names = bundle["names"]
     base_cols = bundle["base_columns"]

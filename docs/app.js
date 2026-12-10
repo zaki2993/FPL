@@ -108,6 +108,7 @@
     ready: false,
     controlsReady: false,
     rendered: { squad: false, players: false, fixtures: false },
+    hasStart: false,
   };
 
   function readCache() {
@@ -259,6 +260,8 @@
         status: r.status || "",
         chance,
         news: r.news || "",
+        // The % chance to start the first match of the next gameweek. Null: no match, or an older CSV without it.
+        start: /^\d+$/.test(r.start_0 || "") ? parseInt(r.start_0, 10) : null,
         buyable: String(r.buyable).toLowerCase() === "true",
         pred_0: parseFloat(r.pred_0) || 0,
       };
@@ -568,6 +571,7 @@
       { key: "name", label: "Player", sortable: true, cls: "col-player" },
       { key: "price", label: "Price", num: true, sortable: true, cls: "hide-sm" },
     ];
+    if (state.hasStart) cols.push({ key: "start", label: "Start", num: true, sortable: true });
     if (n >= 2) cols.push({ key: "pred_total", label: `Next ${n}`, num: true, sortable: true, cls: "col-total" });
     state.gws.forEach((gw, i) => cols.push({ key: `pred_${i}`, label: `GW${gw}`, num: true, sortable: true, heat: true, cls: "ctr", i }));
     return cols;
@@ -591,6 +595,8 @@
       }
       case "price":
         return h("td", { class: cls }, money(p.price));
+      case "start":
+        return h("td", { class: cls }, p.start === null ? "–" : `${p.start}%`);
       default: {
         if (col.heat) {
           const v = p[col.key];
@@ -628,8 +634,8 @@
     const key = state.sortKey;
     const dir = state.sortDir;
     rows.sort((a, b) => {
-      const av = a[key];
-      const bv = b[key];
+      const av = a[key] ?? -1;  // a player with no start chance sorts below 0%
+      const bv = b[key] ?? -1;
       if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir || a.code - b.code;
       return String(av).localeCompare(String(bv)) * dir || a.code - b.code;
     });
@@ -741,6 +747,11 @@
     ];
     if (roleText) children.push(h("p", { class: "pop-role" }, roleText));
     children.push(h("p", { class: "pop-status" }, h("span", { class: `chance ${a.cls}` }, a.tag), h("span", null, a.text)));
+    if (state.hasStart && gws.length && p.opp_0 !== "BLANK") {
+      const first = p.opp_0.includes(",") ? " (first match)" : "";
+      children.push(h("p", { class: "pop-total" },
+        h("span", null, `Chance to start in GW${gws[0]}${first}`), h("b", null, p.start === null ? "–" : `${p.start}%`)));
+    }
 
     if (gws.length) {
       const summary = gws.map((gw, i) => `GW${gw} ${pts(vals[i])}${p[`opp_${i}`] === "BLANK" ? ", no match" : ` against ${p[`opp_${i}`]}`}`).join("; ");
@@ -933,6 +944,7 @@
     state.gws = Array.isArray(team.gws) ? team.gws : (team.next_gw ? [team.next_gw] : []);
     state.players = mapPlayers(rows);
     state.byCode = new Map(state.players.map((p) => [p.code, p]));
+    state.hasStart = rows.length > 0 && "start_0" in rows[0];
     state.roles.clear();
     if (team.status === "ok" && Array.isArray(team.starters)) {
       for (const p of team.starters) state.roles.set(p.code, p.is_captain ? "captain" : p.is_vice ? "vice" : "start");
