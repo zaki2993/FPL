@@ -84,6 +84,7 @@
   }
 
   /* ---------- State ---------- */
+  const CACHE_KEY = `fpl-forecast:v1:${location.pathname}`;
   const state = {
     team: null,
     track: null,
@@ -104,7 +105,26 @@
     deadline: null,
     heading: "Loading",
     deadlineReady: false,
+    ready: false,
+    animated: false,
+    controlsReady: false,
+    rendered: { squad: false, players: false, fixtures: false },
   };
+
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return obj && typeof obj.team === "string" && typeof obj.csv === "string" ? obj : null;
+    } catch { return null; }
+  }
+
+  function writeCache(team, csv, track) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ team, csv, track }));
+    } catch { /* ignore quota or private mode */ }
+  }
 
   /* ---------- Kits ---------- */
   function buildKits() {
@@ -318,6 +338,8 @@
 
   function renderMasthead() {
     const t = state.team;
+    $("error-box").hidden = true;
+    $("warn-box").hidden = true;
     state.heading = t.next_gw ? `Gameweek ${t.next_gw}` : "No more deadlines";
     state.deadlineReady = true;
     document.title = t.next_gw ? `FPL Forecast: Gameweek ${t.next_gw}` : "FPL Forecast";
@@ -403,9 +425,6 @@
     notice.hidden = true;
     body.hidden = false;
 
-    for (const p of t.starters) state.roles.set(p.code, p.is_captain ? "captain" : p.is_vice ? "vice" : "start");
-    for (const p of t.bench) state.roles.set(p.code, "bench");
-
     const pitch = $("pitch");
     pitch.querySelectorAll(".line").forEach((n) => n.remove());
     [["GK", "Goalkeeper"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]].forEach(([pos, name], line) => {
@@ -415,9 +434,12 @@
     });
     $("bench-row").replaceChildren(...t.bench.map((p, j) => tokenButton(p, 4, j)));
 
-    const frame = $("pitch-frame");
-    frame.classList.add("enter");
-    setTimeout(() => frame.classList.remove("enter"), 1600);
+    if (!state.animated) {
+      state.animated = true;
+      const frame = $("pitch-frame");
+      frame.classList.add("enter");
+      setTimeout(() => frame.classList.remove("enter"), 1600);
+    }
 
     const cap = t.starters.find((p) => p.is_captain);
     const vice = t.starters.find((p) => p.is_vice);
@@ -806,6 +828,21 @@
     }
   }
 
+  function renderActiveTab() {
+    if (!state.ready) return;
+    if (state.tab === "squad" && !state.rendered.squad) {
+      state.rendered.squad = true;
+      renderSquad();
+    } else if (state.tab === "players" && !state.rendered.players) {
+      state.rendered.players = true;
+      renderPlayers();
+    } else if (state.tab === "fixtures" && !state.rendered.fixtures) {
+      if (!state.clubs.length) buildClubs();
+      state.rendered.fixtures = true;
+      renderClubs();
+    }
+  }
+
   function setTab(tab, opts) {
     const o = opts || {};
     const prev = state.tab;
@@ -817,6 +854,7 @@
       b.tabIndex = on ? 0 : -1;
     });
     TABS.forEach((t) => { $(`panel-${t}`).hidden = t !== tab; });
+    renderActiveTab();
     if (popOpen()) pop.hidePopover();
     if (o.hash !== false) history.replaceState(null, "", `#${tab}`);
     if (o.track !== false && prev !== tab) trackTab(tab);
@@ -891,31 +929,33 @@
   }
 
   /* ---------- Start ---------- */
-  async function init() {
-    buildKits();
-    wireEvents();
-    setTab(tabFromHash(), { hash: false, track: false });
-    let phase = "fetch";
-    try {
-      const [teamRes, csvRes] = await Promise.all([
-        fetch("team.json", { cache: "no-cache" }),
-        fetch("predictions.csv", { cache: "no-cache" }),
-      ]);
-      if (!teamRes.ok || !csvRes.ok) throw new Error(`HTTP error (${teamRes.status}, ${csvRes.status})`);
-      phase = "parse";
-      state.team = await teamRes.json();
-      state.gws = Array.isArray(state.team.gws) ? state.team.gws : (state.team.next_gw ? [state.team.next_gw] : []);
-      const rows = parseCSV(await csvRes.text());
-      checkSync(rows, state.team);
-      state.players = mapPlayers(rows);
+  function applyData(teamText, csvText, trackText) {
+    const team = JSON.parse(teamText);
+    const rows = parseCSV(csvText);
+    checkSync(rows, team);
+    let track = null;
+    if (trackText) {
+      try { track = JSON.parse(trackText); } catch (err) { console.warn("No track record", err); }
+    }
+    state.team = team;
+    state.track = track;
+    state.gws = Array.isArray(team.gws) ? team.gws : (team.next_gw ? [team.next_gw] : []);
+    state.players = mapPlayers(rows);
+    state.byCode = new Map(state.players.map((p) => [p.code, p]));
+    state.roles.clear();
+    if (team.status === "ok" && Array.isArray(team.starters)) {
+      for (const p of team.starters) state.roles.set(p.code, p.is_captain ? "captain" : p.is_vice ? "vice" : "start");
+      for (const p of (team.bench || [])) state.roles.set(p.code, "bench");
+    }
+    state.clubs = [];
+    // Full shade at the 98th percentile of the predicted points of every gameweek shown (a blank first week must not break it).
+    const all = state.players.flatMap((p) => state.gws.map((_, i) => p[`pred_${i}`])).filter((v) => v > 0).sort((a, b) => a - b);
+    state.heatMax = Math.max(all[Math.floor(all.length * 0.98)] || 1, 1);
+
+    if (!state.controlsReady) {
+      state.controlsReady = true;
       // Best first: by the total of the gameweeks shown, so a blank first gameweek does not matter.
       state.sortKey = !state.gws.length ? "price" : state.gws.length >= 2 ? "pred_total" : "pred_0";
-      state.byCode = new Map(state.players.map((p) => [p.code, p]));
-      // Full shade at the 98th percentile of the predicted points of every gameweek shown (a blank first week must not break it).
-      const all = state.players.flatMap((p) => state.gws.map((_, i) => p[`pred_${i}`])).filter((v) => v > 0).sort((a, b) => a - b);
-      state.heatMax = Math.max(all[Math.floor(all.length * 0.98)] || 1, 1);
-      buildClubs();
-
       const prices = state.players.map((p) => p.price).filter((v) => v > 0);
       if (prices.length) {
         const input = $("max-price");
@@ -924,22 +964,56 @@
         input.value = input.max;
       }
       updatePriceLabel();
-      const n = state.gws.length;
-      $("players-lede").textContent = n
-        ? `Predicted points for ${n === 1 ? "the next gameweek" : `the next ${n} gameweeks`}. Tap a player for details, or a column title to sort.`
-        : "There are no upcoming gameweeks to predict.";
+    }
+    const n = state.gws.length;
+    $("players-lede").textContent = n
+      ? `Predicted points for ${n === 1 ? "the next gameweek" : `the next ${n} gameweeks`}. Tap a player for details, or a column title to sort.`
+      : "There are no upcoming gameweeks to predict.";
 
+    state.ready = true;
+    state.rendered = { squad: false, players: false, fixtures: false };
+    renderMasthead();
+    renderActiveTab();
+  }
+
+  async function init() {
+    buildKits();
+    wireEvents();
+    setTab(tabFromHash(), { hash: false, track: false });
+
+    const cached = readCache();
+    let shown = false;
+    if (cached) {
       try {
-        const trackRes = await fetch("track.json", { cache: "no-cache" });
-        if (trackRes.ok) state.track = await trackRes.json();
-      } catch (err) {
-        console.warn("No track record", err);
+        applyData(cached.team, cached.csv, cached.track || "");
+        shown = true;
+      } catch { /* ignore stale or broken cache */ }
+    }
+
+    let phase = "fetch";
+    try {
+      const pref = window.__fplData || {};
+      const [teamRes, csvRes, trackRes] = await Promise.all([
+        pref.team || fetch("team.json"),
+        pref.csv || fetch("predictions.csv"),
+        (pref.track || fetch("track.json")).catch(() => null),
+      ]);
+      if (!teamRes.ok || !csvRes.ok) throw new Error(`HTTP error (${teamRes.status}, ${csvRes.status})`);
+      const [teamText, csvText, trackText] = await Promise.all([
+        teamRes.text(),
+        csvRes.text(),
+        trackRes && trackRes.ok ? trackRes.text() : Promise.resolve(""),
+      ]);
+      phase = "parse";
+      if (!shown || !cached || cached.team !== teamText || cached.csv !== csvText || (cached.track || "") !== trackText) {
+        applyData(teamText, csvText, trackText);
       }
-      renderMasthead();
-      renderSquad();
-      renderPlayers();
-      renderClubs();
+      writeCache(teamText, csvText, trackText);
     } catch (err) {
+      if (shown) {
+        console.warn("Could not refresh predictions", err);
+        return;
+      }
       state.heading = "No predictions";
       renderTitle();
       showMsg("error-box", phase === "fetch"
