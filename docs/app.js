@@ -800,8 +800,15 @@
   });
 
   /* ---------- Tabs and events ---------- */
+  function trackTab(tab) {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: `${location.pathname}#${tab}` });
+    }
+  }
+
   function setTab(tab, opts) {
     const o = opts || {};
+    const prev = state.tab;
     state.tab = tab;
     renderTitle();
     document.querySelectorAll(".tab-btn").forEach((b) => {
@@ -812,6 +819,7 @@
     TABS.forEach((t) => { $(`panel-${t}`).hidden = t !== tab; });
     if (popOpen()) pop.hidePopover();
     if (o.hash !== false) history.replaceState(null, "", `#${tab}`);
+    if (o.track !== false && prev !== tab) trackTab(tab);
     if (o.focus) $(`tab-${tab}`).focus();
   }
 
@@ -886,7 +894,7 @@
   async function init() {
     buildKits();
     wireEvents();
-    setTab(tabFromHash(), { hash: false });
+    setTab(tabFromHash(), { hash: false, track: false });
     let phase = "fetch";
     try {
       const [teamRes, csvRes] = await Promise.all([
