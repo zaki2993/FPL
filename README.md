@@ -92,7 +92,6 @@ Without the data and a trained model, `live.py` stops at once and names the miss
 
 - To report a bug in the site or the code, [open an issue](https://github.com/zaki2993/fpl-forecast/issues/new).
 - To ask for a feature, open an issue too. Ideas from FPL players are welcome.
-- Issues with the label [good first issue](https://github.com/zaki2993/fpl-forecast/labels/good%20first%20issue) are small tasks for a first contribution. Most of them are in the site (`docs/`), so you do not need the data.
 
 To run the site on your computer, start a local web server in `docs/`:
 
