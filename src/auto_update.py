@@ -102,8 +102,22 @@ def retry_publish():
         push_pending()
 
 
+def sync_master():
+    """Fast-forward local master to origin/master when local has no unpushed commits."""
+    git("fetch", "origin", "master")
+    behind = int(git("rev-list", "--count", "master..origin/master"))
+    ahead = int(git("rev-list", "--count", "origin/master..master"))
+    if behind > 0 and ahead == 0:
+        if git("status", "--porcelain", "--untracked-files=no"):
+            raise SystemExit("Local master is behind GitHub and has uncommitted edits. "
+                             "Commit or stash them first. Stop.")
+        git("merge", "--ff-only", "origin/master")
+        print("Pulled origin/master.")
+
+
 def run_and_publish(message):
     check_checkout()
+    sync_master()
     subprocess.run([sys.executable, str(ROOT / "src" / "live.py")], cwd=ROOT, check=True)
     check_master()  # the run takes minutes: the checkout can change in that time
     git("add", "--", "docs")
