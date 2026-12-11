@@ -595,8 +595,11 @@
       }
       case "price":
         return h("td", { class: cls }, money(p.price));
-      case "start":
-        return h("td", { class: cls }, p.start === null ? "–" : `${p.start}%`);
+      case "start": {
+        // Only a rotation risk stands out: regular starters sit at 90-99%, bench players under 50%.
+        const risk = p.start === null || p.start >= 90 ? "start-ok" : p.start >= 50 ? "start-doubt" : "";
+        return h("td", { class: [cls, risk].filter(Boolean).join(" ") }, p.start === null ? "–" : `${p.start}%`);
+      }
       default: {
         if (col.heat) {
           const v = p[col.key];
@@ -878,6 +881,11 @@
   }
 
   function wireEvents() {
+    // The skip link moves focus to the content. A hash change would switch the tab.
+    $("skip-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      $("main").focus();
+    });
     const tabs = Array.from(document.querySelectorAll(".tab-btn"));
     tabs.forEach((btn, idx) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
